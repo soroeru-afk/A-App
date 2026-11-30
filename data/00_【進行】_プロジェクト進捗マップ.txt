@@ -3193,3 +3193,12 @@ ar(--theme-albumArt-bg, var(--theme-bg)) へ連動接続。
       - 保存値サニタイズ & バグ修正: selectedCategoryFilter / cascadeColWidths / cascadeHeight / cascadeFrostLevel の null/NaN ガード、handleLocateCurrentTrack の null 代入バグ解消（'__ALL__' 化）、HTML ネスト修正。
       - 先祖返り絶対防衛規定の完全遵守（ウィンドウサイズ復元、動的theme-color同期、MINIモード幅660px、CARDSのCD操作コンソール、T-BLACKテーマを100%保持）。
     - 本番ビルド（npm run build）検証完了、個別リポジトリ（origin/main）および親リポジトリ（A-App gitlink）へプッシュ完了。GitHub Actions デプロイ完了確認済み。
+
+- 2026/11/28:
+  - 【SOLID AUDIO MUSIC PLAYER (v2.0.70)】:
+    - 無彩色シリーズ2種の新規テーマ（WHITE / GRAY）を追加:
+      - WHITE（純白・高コントラスト）: 外側・パネル・ヘッダー・ボタン・検索枠・リスト背景を純白（#ffffff）統一、#8c8c8c/#525252 枠線、#0a0a0a 文字、#111111 アクセント。
+      - GRAY（無彩色ニュートラルグレー＋白パネル）: 外枠・検索枠を #c7c7c7、ヘッダー帯 #d9d9d9、白パネル #ffffff、文字 #111111、アクセント #1c1c1c。
+    - 全12テーマの並び順を統一（WHITE → LIGHT → GRAY → NAVY → BLACK → TRUE BLACK → PINK → BROWN → MOCHA → PAPER → OLIVE → RED）。
+    - 細部UI調整: 検索入力枠専用変数（--theme-searchInput-bg）、フェーダーつまみ統一、白ドット枠線（#525252）、LISTシャッフルバッジ・ツリー全展開・CAT第3列の視認性調整、meta[name="theme-color"] の WHITE/GRAY/T-BLACK 対応。
+    - TypeScript型チェック（tsc --noEmit）＆本番ビルド検証完了、個別リポジトリ・親リポジトリへプッシュ完了。
