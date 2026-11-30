@@ -55,14 +55,15 @@
   ● 優先度   : 💤 【低】
   ● 最終更新 : 2026-11-30
   ● 開発パス : SOLID-SQUARE-EDITOR/
-  ● PWA対応   : 🟢 完了 (キャッシュv98更新・PWA化済み)
+  ● PWA対応   : 🟢 完了 (キャッシュv101更新・PWA化済み)
   ● 次のアクション / 主要未完了タスク :
      1. バックアップJSONインポート時の「タブマージ＆移動マネージャー（TabMergeModal）」実装完了。
      2. 左右デュアル比較・ワンタッチ切替（localStorage保存）・文字サイズ可変調整（10-24px）・選択枠ズレ防止・スクロールバーテーマ同期を完了。
      3. 「別窓プレビュー（POP-OUT PREVIEW）」機能追加（Eyeアイコン/ダブルクリック起動、COPY/CLOSEボタン設置、テーマ連動配色・文字潰れ完全防止、文字サイズ連動）。
      4. ドキュメントマネージャー（DocManagerModal）一覧テーブルのヘッダー常時固定（Sticky対応）およびスクロールコンテナ構成最適化（二重スクロール防止）。
      5. 可変列ヘッダー（th.resizable-th）のSticky両立、不透明背景＋シャドウ境界線設定完了。
-     6. 新テーマ2種追加（GRAY: イメージビューアーGRAY準拠、MONO: 輪郭重視WHITE準拠）による全8テーマ化（上4・下4配置）、明色テーマ判定・文字白抜き・枠線コントラスト最適化、TabMergeModal連動、およびPWA Service Workerキャッシュ（v98）更新・GitHub Pagesデプロイ完了。
+     6. 新テーマ2種追加（GRAY: イメージビューアーGRAY準拠、MONO: 輪郭重視WHITE準拠）による全8テーマ化（上4・下4配置）、明色テーマ判定・文字白抜き・枠線コントラスト最適化、TabMergeModal連動完了。
+     7. 全テーマ共通のサイドバースクロール幅統一（.sidebar-scroll / .sidebar-status-box に scrollbar-color: var(--border-strong) transparent; 適用による右端枠線ラインズレ完全解消、MONOテーマ薄グレー維持）、およびPWA Service Workerキャッシュ（v101）更新・GitHub Pagesデプロイ完了。
 
 ========================================================================
 【No.15】 SOLID K-NAVIGATOR (株式ポートフォリオ管理)
@@ -1977,6 +1978,11 @@ avicon.ico, pwa-icon.jpg を生成・適用）。
 
 ▼ 03. Solid Square Editor (ソリッドスクエア・エディター)
 ------------------------------------------------------------------------
+  【完了】進捗ログ (2026-11-30 22:14)
+    [x] 全テーマ共通のサイドバースクロール幅統一（.sidebar-scroll および .sidebar-status-box に scrollbar-color: var(--border-strong) transparent; を追加）
+    [x] 右側スクロールバーによる 02 THEME BANK 以下の枠内側押し込みズレを解消し、上部 01 STATUS・CONTROLS | TAB BANK と下部各コントロール枠の横幅・右端ラインを全8テーマで完全一致
+    [x] MONOテーマの薄グレー（scrollbar-color: #cccccc transparent;）状態を維持
+    [x] PWAキャッシュ（Service Worker: CACHE_NAME）を v101 へ更新し、GitHub Pagesへデプロイ完了
   【完了】進捗ログ (2026-11-30 21:35)
     [x] 新テーマ2種追加（GRAY: 外枠#c0c0c0/パネル#d4d4d4/エディタ#ffffff、MONO: 輪郭重視ホワイト#ffffff/枠線#555555・#181818）
     [x] THEME BANKボタングリッドを3列から4列（repeat(4, minmax(0, 1fr))）に変更し、全8テーマを上4・下4で均等配置（サイドバー最小幅360px対応）
