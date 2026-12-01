@@ -1859,6 +1859,10 @@ avicon.ico, pwa-icon.jpg を生成・適用）。
 
 ▼ 02. SUPER FOLDER LOG VIEWER (フォルダログビューアー)
 ------------------------------------------------------------------------
+  【完了】進捗 (2026-12-01 20:22)
+    [x] PEPER テーマのサイドバー位置ズレ解消（全10箇所：ヘッダー下線・ソート/ツール枠線・更新ボタン枠線・設定/画像ボタン下枠・カテゴリー/ファイル項目余白・TODAYバッジ枠等を基準値へ統一しズレ0px化）。
+    [x] 全9テーマ横断の微細ズレ（0.5px〜1px）統一（#sidebar 境界線幅の統一、設定内 .theme-btn 枠幅2px統一、二分割エディタヘッダー下線1px＆ミニボタン枠1.5px統一、主要ボタン font-weight 統一）。
+    [x] 先祖返り防止マージ（theme.ts の meta theme-color 動的同期維持）、PWAキャッシュ更新（sw.js v3.7.16）、本番ビルド（npm run build）成功確認、独立リポジトリ（origin/main）および親リポジトリへのプッシュ完了。
   【完了】進捗 (2026-12-01 19:22)
     [x] テーマ並び順の変更（src/theme.ts を Image Viewer 準拠の WHITE / LIGHT / MONO / GRAY / NAVY / BLACK / OBSIDIAN / PEPER / RED 順に統一し、プルダウン・順次切替・設定3×3グリッドへ反映）。
     [x] 先祖返り防止マージ（theme.ts の meta theme-color 動的同期維持）、PWAキャッシュ更新（sw.js v3.7.15）、本番ビルド（npm run build）成功確認、独立リポジトリ（origin/main）および親リポジトリへのプッシュ完了。
