@@ -1,4 +1,4 @@
-進捗マップ／更新日時 2026-12-01 02:56 (月曜日)
+進捗マップ／更新日時 2026-12-02 23:38
 =======================================================================
    00_【進行】_プロジェクト進捗マップ
 =======================================================================
@@ -1742,6 +1742,10 @@ px tsc --noEmit（型チェック0エラー）の完全通過、ならびにPlay
 
 ▼ 23. SOLID LOGO & TYPOGRAPHY CREATOR (ロゴ＆タイポグラフィックリエイター)
 ------------------------------------------------------------------------
+  【完了】進捗 (2026-12-02 23:38)
+    [x] リロード時に一瞬 PEPER テーマが表示されてから選択テーマ（LIGHT 等）に切り替わるテーマフラッシュ現象を修正（index.html <head> 内同期スクリプトによる data-theme・初期背景色即時適用、App.tsx uiTheme 初期化時同期および useEffect 内初期背景色クリア）。
+    [x] Service Worker キャッシュ 1.0.8 へ更新、本番ビルド確認（5.13s）、ならびに GitHub（origin/main d599d1b / A-App gitlink）への同期・プッシュ完了。
+
   【完了】進捗 (2026-10-10 23:00)
     [x] PWAおよびアプリ全体アイコンの差し替え完了（C:\Users\soroe\A-App\data\2026 TYPOGRAPHY CREATOR.jpg から pwa-192x192.png, pwa-512x512.png, pple-touch-icon.png, 
 avicon.ico, pwa-icon.jpg を生成・適用）。
@@ -1865,6 +1869,11 @@ avicon.ico, pwa-icon.jpg を生成・適用）。
 
 ▼ 02. SUPER FOLDER LOG VIEWER (フォルダログビューアー)
 ------------------------------------------------------------------------
+  【完了】進捗 (2026-12-03 03:47)
+    [x] ローカル Edge-TTS 音声読み上げエンジン（src/localEdgeTts.ts）の新規実装（Web Audio API 再生、文分割＋先行プリフェッチ、即時停止、音量リアルタイム反映、127.0.0.1:5055 疎通確認）。
+    [x] Microsoft Nanami（七海）＆ Microsoft Keita（啓太）の2種ローカルボイスをボイス一覧先頭に常時追加、ボイス別3項目（速度・音程・音量）個別保存、および推奨プリセット設定。
+    [x] 音声設定タブ（SettingsPanel.tsx）への疎通確認・再確認ボタン・step 0.05 速度スライダー・変換値併記・テスト再生/停止連携、および本文読み上げ・クリック停止の完全統合（MainContent.tsx）。
+    [x] 先祖返り防止マージ（theme.ts の meta theme-color 動的同期維持）、PWAキャッシュ更新（sw.js v3.7.17）、本番ビルド（npm run build）成功確認、独立リポジトリ（origin/main）および親リポジトリへのプッシュ完了。
   【完了】進捗 (2026-12-01 20:22)
     [x] PEPER テーマのサイドバー位置ズレ解消（全10箇所：ヘッダー下線・ソート/ツール枠線・更新ボタン枠線・設定/画像ボタン下枠・カテゴリー/ファイル項目余白・TODAYバッジ枠等を基準値へ統一しズレ0px化）。
     [x] 全9テーマ横断の微細ズレ（0.5px〜1px）統一（#sidebar 境界線幅の統一、設定内 .theme-btn 枠幅2px統一、二分割エディタヘッダー下線1px＆ミニボタン枠1.5px統一、主要ボタン font-weight 統一）。
@@ -3429,7 +3438,8 @@ ar(--theme-albumArt-bg, var(--theme-bg)) へ連動接続。
 
 - **[2026-12-01 10:44] SOLID STUDIO AI SEARCH アップデート完了（MONO/GRAYテーマ追加・AIロゴ差し替え・ヘッダー最適化）**:
   - テーマ追加＆レイアウト整理: src/index.css / src/App.tsx に MONO・GRAY テーマ（専用スライダー・スクロールバー・	heme-color連動・localStorage復元）を追加し、テーマ選択パネルを4列×2段（全8色）にコンパクト化。
-  - ヘッダー刷新: >_ 記号を public/assets/aistudio/imageAI_cd257cfb.jpg（./assets/aistudio/imageAI_cd257cfb.jpg 相対パス指定・ライト/ダーク自動ブレンド切替）へ差し替え、左余白縮小＆検索窓 lex-1 min-w-0 による全体バランス調整を適用。
+  - ヘッダー刷新: >_ 記号を public/assets/aistudio/imageAI_cd257cfb.jpg（./assets/aistudio/imageAI_cd257cfb.jpg 相対パス指定・ライト/ダーク自動ブレンド切替）へ差し替え、左余白縮小＆検索窓 
+lex-1 min-w-0 による全体バランス調整を適用。
   - 保護ロジック維持＆デプロイ: AI Studio側ZIPの旧ベースによる先祖返りを防ぎ、ウィンドウ位置記憶・センタリングおよびGroq公式API直接通信（CORS対応・llama-3.3-70b-versatile優先）を完全保持。
 pm run lint・
 pm run build 通過後、-SOLID-STUDIO-AI-SEARCH の main ブランチ（76e5f6d）へプッシュ完了。
