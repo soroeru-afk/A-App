@@ -1,6 +1,6 @@
 import React, { useState, useRef } from 'react';
 import { FolderSearch, Plus, Upload, FolderOpen, HardDrive, Check, AlertCircle } from 'lucide-react';
-import { Category, VideoInfo, Language } from '../types';
+import { Category, VideoInfo, Language, Theme } from '../types';
 import { t } from '../translations';
 
 interface DataRegistrationProps {
@@ -8,6 +8,7 @@ interface DataRegistrationProps {
   onAddBatchVideos: (newCats: Category[], newVideos: VideoInfo[]) => void;
   onAddSingleVideo: (video: VideoInfo, categoryId: string) => void;
   lang: Language;
+  theme?: Theme;
 }
 
 const cleanUnicode = (str: string) => {
@@ -20,6 +21,7 @@ export default function DataRegistration({
   onAddBatchVideos,
   onAddSingleVideo,
   lang,
+  theme = 'onyxblack',
 }: DataRegistrationProps) {
   const txt = t(lang).dataReg;
   const [activeTab, setActiveTab] = useState<'scan' | 'manual' | 'browser'>('scan');
@@ -258,7 +260,7 @@ export default function DataRegistration({
             onClick={() => setActiveTab('scan')}
             className={`flex items-center gap-1.5 pb-1 border-b-2 transition-colors ${
               activeTab === 'scan'
-                ? 'border-text-bright text-text-bright font-bold'
+                ? (theme === 'paper' ? 'border-[#D95430] text-[#D95430] font-bold' : 'border-text-bright text-text-bright font-bold')
                 : 'border-transparent text-text-dim hover:text-text-normal'
             }`}
           >
@@ -270,7 +272,7 @@ export default function DataRegistration({
             onClick={() => setActiveTab('manual')}
             className={`flex items-center gap-1.5 pb-1 border-b-2 transition-colors ${
               activeTab === 'manual'
-                ? 'border-text-bright text-text-bright font-bold'
+                ? (theme === 'paper' ? 'border-[#D95430] text-[#D95430] font-bold' : 'border-text-bright text-text-bright font-bold')
                 : 'border-transparent text-text-dim hover:text-text-normal'
             }`}
           >
@@ -282,7 +284,7 @@ export default function DataRegistration({
             onClick={() => setActiveTab('browser')}
             className={`flex items-center gap-1.5 pb-1 border-b-2 transition-colors ${
               activeTab === 'browser'
-                ? 'border-text-bright text-text-bright font-bold'
+                ? (theme === 'paper' ? 'border-[#D95430] text-[#D95430] font-bold' : 'border-text-bright text-text-bright font-bold')
                 : 'border-transparent text-text-dim hover:text-text-normal'
             }`}
           >
@@ -302,15 +304,24 @@ export default function DataRegistration({
                   onChange={(e) => setFolderPathInput(e.target.value)}
                   onKeyDown={(e) => e.key === 'Enter' && handleScanFolder()}
                   placeholder={txt.folderPathPlaceholder}
-                  className="w-full bg-base-bg border border-border-main px-3 py-1.5 text-xs text-text-bright font-mono focus:border-text-dim"
+                  style={{ backgroundColor: (theme === 'paper' || theme === 'paperlight' || theme === 'gray') ? '#ffffff' : undefined }}
+                  className={`w-full border border-border-main px-3 py-1.5 text-xs text-text-bright font-mono focus:border-text-dim ${
+                    (theme === 'paper' || theme === 'paperlight' || theme === 'gray') ? 'bg-white' : 'bg-base-bg'
+                  }`}
                 />
               </div>
               <button
                 onClick={handleScanFolder}
                 disabled={isScanning}
-                className="px-4 py-1.5 bg-border-main hover:bg-border-light text-text-bright text-xs font-mono font-bold flex items-center justify-center gap-2 border border-border-light disabled:opacity-50"
+                className={`px-4 py-1.5 text-xs font-mono font-bold flex items-center justify-center gap-2 border disabled:opacity-50 transition-colors ${
+                  theme === 'paper'
+                    ? 'bg-[#D95430] hover:bg-[#c24523] text-white border-[#c24523] shadow-xs'
+                    : (theme === 'paperlight' || theme === 'gray')
+                      ? 'bg-[#171717] hover:bg-[#333333] text-white border-[#171717] shadow-xs'
+                      : 'bg-border-main hover:bg-border-light text-text-bright border-border-light'
+                }`}
               >
-                <FolderSearch size={14} />
+                <FolderSearch size={14} className={(theme === 'paper' || theme === 'paperlight' || theme === 'gray') ? 'text-white' : undefined} />
                 <span>{isScanning ? txt.scanning : txt.startScan}</span>
               </button>
             </div>
