@@ -1,4 +1,4 @@
-進捗マップ／更新日時 2026-12-02 23:38
+﻿進捗マップ／更新日時 2026-12-03 11:19 (木曜日)
 =======================================================================
    00_【進行】_プロジェクト進捗マップ
 =======================================================================
@@ -53,18 +53,17 @@
 ------------------------------------------------------------------------
   ● 開発状態 : 🟢 最新機能反映・安定稼働 (v2最新データ同期完了)
   ● 優先度   : 💤 【低】
-  ● 最終更新 : 2026-11-30
+  ● 最終更新 : 2026-12-02
   ● 開発パス : SOLID-SQUARE-EDITOR/
-  ● PWA対応   : 🟢 完了 (キャッシュv101更新・PWA化済み)
+  ● PWA対応   : 🟢 完了 (キャッシュv105更新・PWA化済み)
   ● 次のアクション / 主要未完了タスク :
      1. バックアップJSONインポート時の「タブマージ＆移動マネージャー（TabMergeModal）」実装完了。
      2. 左右デュアル比較・ワンタッチ切替（localStorage保存）・文字サイズ可変調整（10-24px）・選択枠ズレ防止・スクロールバーテーマ同期を完了。
      3. 「別窓プレビュー（POP-OUT PREVIEW）」機能追加（Eyeアイコン/ダブルクリック起動、COPY/CLOSEボタン設置、テーマ連動配色・文字潰れ完全防止、文字サイズ連動）。
      4. ドキュメントマネージャー（DocManagerModal）一覧テーブルのヘッダー常時固定（Sticky対応）およびスクロールコンテナ構成最適化（二重スクロール防止）。
-     5. 可変列ヘッダー（th.resizable-th）のSticky両立、不透明背景＋シャドウ境界線設定完了。
-     6. 新テーマ2種追加（GRAY: イメージビューアーGRAY準拠、MONO: 輪郭重視WHITE準拠）による全8テーマ化（上4・下4配置）、明色テーマ判定・文字白抜き・枠線コントラスト最適化、TabMergeModal連動完了。
-     7. 全テーマ共通のサイドバースクロール幅統一（.sidebar-scroll / .sidebar-status-box に scrollbar-color: var(--border-strong) transparent; 適用による右端枠線ラインズレ完全解消、MONOテーマ薄グレー維持）、およびPWA Service Workerキャッシュ（v101）更新・GitHub Pagesデプロイ完了。
-
+     5. 新テーマ2種追加（GRAY / MONO）による全8テーマ化（上4・下4配置）、サイドバースクロール幅統一完了。
+     6. A4印刷レイアウト編集＆専用プレビュー画面（PrintPreviewModal）実装完了（実寸比率A4縦横ライブプレビュー、リアルタイムはみ出し検知＆ページ境界バー、01 AUTO FIT二分探索による1枚自動フィット、余白・段組・タイポグラフィ・印字オプション調整＆localStorage保存、非表示iframe経由の1ページ固定/複数ページ印刷・PDF保存）。
+     7. フッター6ボタン化（PRINTボタン追加・アクティブタブ名自動引継）、全8テーマ対応スタイル適用、複数ページ自動分割エンジン（2段組対応）・2/3/4枚指定フィット・ページ番号印字・複数ページ縦スクロールプレビュー実装、PWA Service Workerキャッシュ（v105）更新・GitHub Pagesデプロイ完了。
 ========================================================================
 【No.15】 SOLID K-NAVIGATOR (株式ポートフォリオ管理)
 ------------------------------------------------------------------------
@@ -513,7 +512,7 @@
 【No.11】 SOLID SQUARE CALENDAR + (カレンダーログビューアー)
   ● 状態: 🟢 完了・同期済      ● 完了時期: 2026-06-11    ● パス: SOLID-SQUARE-CALENDAR-/
   ● PWA対応: 🟢 完了 (PWA化済み)
-  ● 概要: テキスト表示時のPAPERモード（ベージュ背景・黒文字）、Prev/Nextファイル移動、j/kショートカット、およびPWAアイコン（pwa-icon.jpg）の適用・同期完了。(2026-09-07) Markdown/GFMテーブル描画対応（縦書き対応）、VIEW/EDIT切り替え、スクロールジャンプ。(2026-09-09) 「今日」セルの斜線テクスチャ・ミニバッジ追加、1px罫線トーン最適化、日付デフォルト54PX・Arial Black化および既存設定自動マイグレーションの実装・同期完了。ミニカレンダー背景への当月数字ウォーターマーク（表示ON/OFF、フォールバック連動、文字サイズ・不透明度・上下位置・初期値リセット制御）および日付数字輪郭ハロー効果の実装・同期完了。(2026-09-14) サイドパネル構成（02 FORMATION ENGINE / 03 DATA SETS）完全復元・同期完了。(2026-09-18) テキストプレビュー読み上げ機能の強化：クリック位置のキャレットからプレビュー末尾までのDOM Range生成による連続音声読み上げ＆フォールバック処理を完全同期・適用完了。(2026-09-23) 新アイコン（SQUARE CALENDAR.jpg）の適用（pwa-icon.jpgおよびPWA 192x192/512x512/favicon.icoアセット更新）、JAPANテーマ配色保持、ならびにブラウザ/PWAタブタイトルの「SOLID SQUARE CALENDAR」大文字完全統一（小文字重複タイトルの除去）＆PWA本番ビルド・GitHub Pages（main）への同期完了。
+  ● 概要: テキスト表示時のPAPERモード（ベージュ背景・黒文字）、Prev/Nextファイル移動、j/kショートカット、およびPWAアイコン（pwa-icon.jpg）の適用・同期完了。(2026-09-07) Markdown/GFMテーブル描画対応（縦書き対応）、VIEW/EDIT切り替え、スクロールジャンプ。(2026-09-09) 「今日」セルの斜線テクスチャ・ミニバッジ追加、1px罫線トーン最適化、日付デフォルト54PX・Arial Black化および既存設定自動マイグレーションの実装・同期完了。ミニカレンダー背景への当月数字ウォーターマーク（表示ON/OFF、フォールバック連動、文字サイズ・不透明度・上下位置・初期値リセット制御）および日付数字輪郭ハロー効果の実装・同期完了。(2026-09-14) サイドパネル構成（02 FORMATION ENGINE / 03 DATA SETS）完全復元・同期完了。(2026-09-18) テキストプレビュー読み上げ機能の強化：クリック位置のキャレットからプレビュー末尾までのDOM Range生成による連続音声読み上げ＆フォールバック処理を完全同期・適用完了。(2026-09-23) 新アイコン（SQUARE CALENDAR.jpg）の適用（pwa-icon.jpgおよびPWA 192x192/512x512/favicon.icoアセット更新）、JAPANテーマ配色保持、ならびにブラウザ/PWAタブタイトルの「SOLID SQUARE CALENDAR」大文字完全統一（小文字重複タイトルの除去）＆PWA本番ビルド・GitHub Pages（main）への同期完了。(2026-12-03) ローカル Edge-TTS（127.0.0.1:5055 / 七海・啓太）接続対応：src/localEdgeTts.ts（Web Audio API 再生・段落/句点単位プリフェッチ・即時停止・リアルタイム音量反映）の追加、AUDIO タブでの疎通確認・クイック選択・ボイス別設定保存（速度/音程/音量）・再生テスト/停止ボタン実装、および EditorModal の読み上げ・停止連携を完了（PWAタイトル大文字統一およびテーマ連動 meta theme-color を保護しつつ本番ビルド・GitHub Pages 同期完了）。さらに EditorModal ツールバーVOICEボタン横にローマ字ボイス切替プルダウンを追加し、読み上げ途中のボイス変更で続きの位置からリレー再生する機能（splitTextChunksWithOffsets・文字位置追跡）、一郎/遥の初期プリセット値、AUDIOタブの個別/全ボイス初期設定リセットボタン、未接続時コンソール警告抑制およびフォント選択Reactキー重複修正を同期完了（コミット: ffe27ca）。さらに旧 LIGHT テーマを廃止し純白の WHITE テーマ・無彩色ニュートラルの GRAY テーマ（today-stripe-white/gray・isLightSurfaceTheme 白抜きコントロール・4列テーマグリッド・THEME_OPTIONS 7種並び替え・LIGHT→WHITE 自動移行・WHITE/GRAY 用 meta theme-color 連動）へ刷新・同期完了。
 ------------------------------------------------------------------------
 【No.12】 SOLID MOVIE MAKER (映画プレイヤー連携マネージャー)
   ● 状態: 🟢 完了・バックアップ同期済 ● 完了時期: 2026-10-02 ● パス: SOLID-MOVIE-MAKER/
@@ -524,6 +523,15 @@
 
 ■ 3. 各プロジェクトの時系列詳細進捗ログ（※新しい進捗が上）
 ========================================================================
+
+▼ 17. SOLID GRAPHIC ART DESIGNER (画像ベクター＆モザイクアート変換)
+------------------------------------------------------------------------
+  【完了】進捗 (2026-12-02 23:14)
+    [x] LIGHTテーマのニュートラルグレー化（青み完全排除）＆ヘッダー色同期：
+        - src/index.css の LIGHT テーマCSS変数を彩度0のニュートラルグレー／チャコールグレーへ刷新（--bg-app: #eaeaea, --bg-panel: #ffffff, --bg-panel-header: #f3f3f3, --border-panel: #d4d4d4, --border-inner: #a3a3a3, --text-main: #1f1f1f, --text-sub: #4a4a4a, --text-dim: #6e6e6e, --accent: #4a4a4a, ボタン配色を #f7f7f7 / #4a4a4a 系に統一）。
+        - src/App.tsx の THEME_OPTIONS（LIGHT dotColor #737373）、タイトル色（#1f1f1f）、言語切替トグル（EN/JP アクティブ時 #4a4a4a 白文字・非アクティブ時 #ffffff）、および動的ブラウザヘッダー色（THEME_HEADER_COLORS.LIGHT: '#f3f3f3'）を更新。
+        - Vite本番ビルド成功検証、独立リポジトリ（1a6198e）同期プッシュ完了。
+
 
 ▼ 00. ENJOY DESIGN TOOLS ライブドアブログ投稿原稿作成
 ------------------------------------------------------------------------
@@ -537,6 +545,24 @@
 
 ▼ 12. SOLID MOVIE MAKER (映画プレイヤー連携マネージャー)
 ------------------------------------------------------------------------
+  【完了】進捗 (2026-12-02 17:55)
+    [x] 1号機PCへの「LIGHTテーマ刷新（WHITE準拠高コントラスト）＆ GRAYテーマ新設」同期展開および先祖返り防止統合完了：
+        - Google Drive 最新マスターZIP（ 2_ツール＆アプリ（ローカル単体版）\SOLID-MOVIE-MAKER\SOLID-MOVIE-MAKER.zip）より、ONYX / LIGHT / GRAY / PAPER の4テーマ対応コード一式をローカル作業フォルダーおよびデータ保管庫へ完全展開。
+        - 1号機側で実装済みだった「映画データ削除時の確認ダイアログ（deletingVideo モーダル）」を最新コードへ先祖返りなく統合。
+        - 
+pm run lint（型チェック）および 
+pm run build（本番ビルド：index-Cgj4AlXB.js / index-DTKOdve0.css）成功、Port 3009 通信エンジンからの即時配信を確認。
+        - 統合済みの最新マスターZIPを Google Drive およびローカルデータ保管庫へ同期更新完了。
+  【完了】進捗 (2026-12-02 14:45)
+    [x] カオルさまご要望「LIGHTテーマのWHITE準拠高コントラスト化（文字くっきり） ＆ GRAYテーマ新設」の完全実装：
+        1. 【LIGHTテーマ（paperlight）のWHITE準拠刷新】
+           - SOLID DESKTOP IMAGE VIEWERのWHITEテーマに準拠し、ベース背景を純白（#FFFFFF）、パネルを#F5F5F5、枠線をシャープな#A3A3A3/#525252、文字色を純黒（#000000）および濃いチャコール（#171717/#404040）へ高コントラスト化。
+           - アクティブ項目・主要ボタン（再生開始・スキャン実行・選択カテゴリ等）を黒背景（#171717）＋白抜き文字に統一し、視認性を劇的に向上。
+        2. 【GRAYテーマ（gray）の新設】
+           - SOLID DESKTOP IMAGE VIEWERのGRAYテーマと完全同一のカラーパレット（ベース背景: #C7C7C7、パネル外枠: #D2D2D2、枠線: #8C8C8C、カード・リスト・入力欄: 純白#FFFFFF、文字: 純黒#000000）を追加。
+           - テーマ切替UIを「ONYX / LIGHT / GRAY / PAPER」の4択構成へ拡張し、`<meta name="theme-color">` も連動同期（LIGHT: #ffffff / GRAY: #c7c7c7）。
+    [x] TypeScript型検査ゼロエラー・Vite本番ビルド完了、Google DriveマスターZIP（20261202版およびSOLID-MOVIE-MAKER.zip）へ完全同期完了。
+
   【完了】進捗 (2026-11-02 15:15)
     [x] カオルさまご要望「PAPERテーマにおけるK-NAVIGATOR（株探）完全準拠のコントラスト調整（選択・主要ボタンのオレンジ白抜き ＆ 枠内白背景）」の完全実装：
         1. 【赤枠指定箇所: オレンジ色背景＋白抜き文字化】
@@ -904,6 +930,19 @@
 
 ▼ 00. SOLID DESKTOP IMAGE VIEWER (デスクトップ・イメージビューアー)
 ------------------------------------------------------------------------
+【進行】 (2026-12-03 13:08)
+[x] テーマ「COOL_GRAY」をニュートラルな「LIGHT_GRAY」へ置き換え＆UI完全連動:
+1. 【テーマ定義の置き換え (src/index.css)】
+   - 従来の青みがかった COOL_GRAY を削除し、:root[data-theme="LIGHT_GRAY"] を新規定義。
+   - 外側背景 #e3e3e3、パネル・ボタン背景 #ffffff、パネルヘッダー #ededed、枠線 #c7c7c7 / #b0b0b0、文字・アクセント #1c1c1c / #333333、フォルダー標準色 #666666 のニュートラルグレー基調で設計。
+   - 選択中ハイライト（bg-accent/10〜30）も #f2f2f2〜#d1d1d1 の無彩色グレーへ統一。
+2. 【UI各所への連動 (src/App.tsx / src/components/TopHeader.tsx)】
+   - ヘッダーのテーマ切替・プルダウン（LIGHT の下・GRAY の上）へ LIGHT GRAY（ドット色 #bfbfbf、短縮表記 L-GRAY）を配置し、トグル循環順を同期。
+   - [COLOR] タブ一覧・タイトル横ロゴ・キャンバス背景・フルスクリーン・右下ジョグコントローラー・カスタム保存ボタンを LIGHT GRAY 配色へ連動。
+   - 既存の COOL_GRAY / WARM_GRAY 保存設定を自動的に LIGHT_GRAY へ引き継ぐマイグレーションを実装。
+3. 【防衛規定の保持・ビルド検証】
+   - DB_VERSION = 12、PWA固有ID、meta[name="theme-color"] (#e3e3e3) 動的同期、sidebarPosition 永続化を保持し、TS/Viteビルド・Playwright検証・GitHub Pagesデプロイ完了。
+
 【進行】 (2026-11-28 11:42)
 [x] 新テーマ3種（WHITE / COOL GRAY / GRAY）追加＆テーマ並び順統一（PAPERをMOCHA直下へ移動）:
 1. 【新テーマ3種の追加と配色・UI完全連動 (src/index.css / src/App.tsx / src/components/TopHeader.tsx)】
@@ -1744,7 +1783,16 @@ px tsc --noEmit（型チェック0エラー）の完全通過、ならびにPlay
 ------------------------------------------------------------------------
   【完了】進捗 (2026-12-02 23:38)
     [x] リロード時に一瞬 PEPER テーマが表示されてから選択テーマ（LIGHT 等）に切り替わるテーマフラッシュ現象を修正（index.html <head> 内同期スクリプトによる data-theme・初期背景色即時適用、App.tsx uiTheme 初期化時同期および useEffect 内初期背景色クリア）。
-    [x] Service Worker キャッシュ 1.0.8 へ更新、本番ビルド確認（5.13s）、ならびに GitHub（origin/main d599d1b / A-App gitlink）への同期・プッシュ完了。
+    [x] Service Worker キャッシュ 
+1.0.8 へ更新、本番ビルド確認（5.13s）、ならびに GitHub（origin/main d599d1b / A-App gitlink）への同期・プッシュ完了。
+
+  【完了】進捗 (2026-12-02 22:52)
+    [x] Gemini API呼び出しのサーバーサイド移行（Express + Vite構成 server.ts 新設、POST /api/gemini/generate-marks 実装、ブラウザ側APIキーUI廃止、@google/genai ^3.6.1 導入、metadata.json / package.json / .env.example 更新）を完了。
+    [x] 無料枠対応モデル（gemini-3.1-flash-lite Thinkingオフ優先 ＋ gemini-4-hydrogen 自動フォールバック）による白黒ベクターSVG生成方式および厳格SVGサニタイズ・XML正規化（512×512）を統合完了。
+    [x] AbortController による生成中断対応・エラー表示自動クリアおよびUI/ストック機能の完全維持を適用。
+    [x] LIGHT / WHITE テーマの無彩色ニュートラルグレー化（index.css 変数刷新＋専用コンポーネント上書き、および App.tsx スウォッチ・背景グラデーション更新）を統合完了。
+    [x] 既存のPWA設定（ase: './'・index.html マニフェスト類）・公式アプリアイコン設定・meta theme-color 動的連動を保持し、Service Worker 
+1.0.7 へバンプ、本番ビルド確認およびGitHub（origin/main / A-App gitlink）へ同期完了。
 
   【完了】進捗 (2026-10-10 23:00)
     [x] PWAおよびアプリ全体アイコンの差し替え完了（C:\Users\soroe\A-App\data\2026 TYPOGRAPHY CREATOR.jpg から pwa-192x192.png, pwa-512x512.png, pple-touch-icon.png, 
@@ -1869,6 +1917,10 @@ avicon.ico, pwa-icon.jpg を生成・適用）。
 
 ▼ 02. SUPER FOLDER LOG VIEWER (フォルダログビューアー)
 ------------------------------------------------------------------------
+  【完了】進捗 (2026-12-03 10:16)
+    [x] 本文上部ツールバー（再生ボタン横）へのボイス切替プルダウン（#voice-quick-select）追加、および読み上げ途中のボイス変更時に該当声の設定で続きからシームレスにリレー再生する機能（getLocalEdgeTtsChunkProgress / playChunksFromIndex / switchVoiceAndContinue）を反映。
+    [x] 全ボイス初期プリセット定数（DEFAULT_TTS_VOICE_PRESETS: ローカル七海 1.25x/1.2/80%、ローカル啓太 1.15x/0.5/100%、一郎 2.0x/1.3/100%、遥 1.6x/1.4/100%）の統一と、設定パネル音声タブへの「個別リセット（初期設定）」「全ボイス初期設定」ボタン追加（SettingsPanel.tsx / AppContext.tsx）。
+    [x] 先祖返り防止マージ（theme.ts の meta theme-color サイドバー背景色優先同期・GRAYテーマ・PEPER位置ズレ解消等すべて維持）、PWA Service Worker（public/sw.js v3.7.18）キャッシュ更新＆ローカルEdge-TTS (127.0.0.1:5055) fetch 素通り対応、本番ビルド（npm run build）成功確認、origin/main へプッシュ完了。
   【完了】進捗 (2026-12-03 03:47)
     [x] ローカル Edge-TTS 音声読み上げエンジン（src/localEdgeTts.ts）の新規実装（Web Audio API 再生、文分割＋先行プリフェッチ、即時停止、音量リアルタイム反映、127.0.0.1:5055 疎通確認）。
     [x] Microsoft Nanami（七海）＆ Microsoft Keita（啓太）の2種ローカルボイスをボイス一覧先頭に常時追加、ボイス別3項目（速度・音程・音量）個別保存、および推奨プリセット設定。
@@ -2012,6 +2064,25 @@ avicon.ico, pwa-icon.jpg を生成・適用）。
 
 ▼ 03. Solid Square Editor (ソリッドスクエア・エディター)
 ------------------------------------------------------------------------
+  【完了】進捗ログ (2026-12-02 14:18)
+    [x] 複数ページ自動分割エンジン（paginateTextToColumns / groupColumnsIntoPages）の実装（2段組でも 1P左→1P右→2P左→2P右 の順序で精密分割）
+    [x] 複数ページの縦スクロールプレビュー（PAGE 1 / N 〜）およびステータスバー TOTAL: N PAGES 表示対応
+    [x] 01 AUTO FIT に「2枚フィット / 3枚フィット / 4枚フィット」の枚数指定フィットボタン追加
+    [x] 05 PRINT OPTIONS に「ページ番号を印字（複数ページ時）」チェックボックス追加（下部 1/3 等＆2ページ目以降ヘッダー右上へ日付/PAGE表示）、プレビュー完全一致の複数ページ印刷＆PDF出力対応
+    [x] 複数ページ表示・2段組プレビュー用スタイル更新（src/editor.css）、PWAキャッシュ v105 更新・GitHub Pagesデプロイ完了（コミット: 923d062）
+
+  【完了】進捗ログ (2026-12-02 14:00)
+    [x] PRINTボタンをフッター最左端へ移動（[プリンターアイコン + PRINT] / COPY / CLEAR / OPEN / OVERWRITE / SAVE AS）し、SAVE ASを右端位置へ復元（誤押下防止）
+    [x] PRINTボタン内に lucide-react の Printer アイコン（13px, gap: 6px）を追加
+    [x] PWAキャッシュ（Service Worker: CACHE_NAME）を v104 へ更新し GitHub Pages デプロイ完了（コミット: ec70047）
+
+  【完了】進捗ログ (2026-12-02 13:40)
+    [x] A4印刷プレビュー専用コンポーネント（src/components/PrintPreviewModal.tsx）の新規作成（実寸比率A4縦横モノクロライブプレビュー、AUTO/手動ズーム対応）
+    [x] リアルタイムはみ出し検知＆ページ数表示（1 PAGE / OVERFLOW表示、紙面下端の赤いページ境界バー）および二分探索による「01 AUTO FIT（A4 1枚に自動フィット）」機能実装
+    [x] 印刷レイアウト調整パネル実装（縦横・1/2段組、余白プリセット8/15/22mm＋5〜30mmスライダー、フォントサイズ5.5〜22pt/行間/太さ/フォント選択、ヘッダー・外枠・余白ガイド線オプション、localStorage: solid-square-print-settings-v1 保存）
+    [x] 非表示iframe＋@pageルールによるプリンター直接印刷＆PDF保存対応（1ページ時0.8mm安全マージン固定、タイトル自動ファイル名引継）
+    [x] フッター6列化（PRINTボタン追加）および全8テーマ対応インダストリアル調スタイル追加、PWAキャッシュ v103 更新・GitHub Pagesデプロイ完了
+
   【完了】進捗ログ (2026-11-30 22:14)
     [x] 全テーマ共通のサイドバースクロール幅統一（.sidebar-scroll および .sidebar-status-box に scrollbar-color: var(--border-strong) transparent; を追加）
     [x] 右側スクロールバーによる 02 THEME BANK 以下の枠内側押し込みズレを解消し、上部 01 STATUS・CONTROLS | TAB BANK と下部各コントロール枠の横幅・右端ラインを全8テーマで完全一致
@@ -2079,6 +2150,19 @@ avicon.ico, pwa-icon.jpg を生成・適用）。
 
 ▼ 11. SOLID SQUARE CALENDAR + (カレンダーログビューアー)
 ------------------------------------------------------------------------
+  【完了】進捗 (2026-12-03 11:19)
+    [x] lib/theme.ts・src/index.css を更新し、旧 LIGHT を廃止して無彩色純白 WHITE テーマとニュートラル GRAY テーマ（#dcdcdc/#e5e5e5/#f8f8f8）および Today 斜線ストライプ（.today-stripe-white / .today-stripe-gray）を実装。
+    [x] src/App.tsx に 7テーマ並び順（Japan / White / Gray / Mono / Navy / Paper / Red）、旧 LIGHT→WHITE 自動移行、WHITE スウォッチ枠線、4列THEMEグリッド、isLightSurfaceTheme 白抜きコントロール、WHITE(#ffffff)/GRAY(#e5e5e5) 用 meta theme-color 連動を実装。
+    [x] components/GridSqView.tsx・components/ListView.tsx・components/Sidebar.tsx へ WHITE / GRAY ニュートラル配色と白抜きボタン対応を適用し、tsc・npm run build・GitHub Pages (main) 同期完了。
+  【完了】進捗 (2026-12-03 10:55)
+    [x] src/localEdgeTts.ts に getVoicePreset（一郎 2.0x/1.3・遥 1.6x/1.4 等）・getCompactVoiceLabel・splitTextChunksWithOffsets（リレー再生用文字位置追跡）を追加。
+    [x] components/EditorModal.tsx のツールバー VOICE ボタン横にボイス切替プルダウンを新設し、読み上げ途中のボイス変更で再生位置から続きを新ボイス・個別設定でシームレスにリレー再生する機能を実装。
+    [x] src/App.tsx に AUDIO タブの「（選択中ボイス）を初期設定」「全ボイス初期設定」リセットボタン、v2 プリセット初回適用（TTS_PRESETS_V2_KEY）、未接続時 console.warn 化、フォントプルダウン React キー重複（Noto Sans JP）修正を適用。
+    [x] 既存の PWA 大文字タイトル統一およびテーマ連動 meta theme-color（PEPER #EBE4D5 等）を保護したまま tsc 型チェック・npm run build・GitHub Pages (main / コミット ffe27ca) 同期完了。
+  【完了】進捗 (2026-12-03 04:13)
+    [x] src/localEdgeTts.ts を統合し、ローカル Edge-TTS (http://127.0.0.1:5055) の疎通確認 (/health)、Web Audio API 再生・文分割プリフェッチ・即時停止・リアルタイム音量反映を実装。
+    [x] src/App.tsx にローカル七海 (ja-JP-NanamiNeural)・啓太 (ja-JP-KeitaNeural) プリセットおよびボイス別設定保存、AUDIO タブ疎通ステータス・クイック選択・再生テスト/停止UIを統合。
+    [x] components/EditorModal.tsx の VOICE ボタン・クリック位置読み上げ・自動停止をローカル Edge-TTS と連携（既存の PWA 大文字タイトル・PEPER テーマ等の meta theme-color 同期を保護したままビルド・GitHub Pages 同期完了）。
   【完了】進捗 (2026-06-11 15:40)
     [x] 「SOLID-SQUARE-CALENDAR-」を「A-App」フォルダ内に新規クローンし、依存関係の解決と「.env.local」の設定を実施
     [x] PWA用アイコン画像「pwa-icon.jpg」の配置（ローカル・アップロード先の両方に保存）
@@ -3465,3 +3549,80 @@ pm run build 通過後、-SOLID-STUDIO-AI-SEARCH の main ブランチ（76e5f6d
       - G:\マイドライブ\00_AI-SEARCH\00_AIエージェント専用\05_Tampermonkey\---------- GeminiManager_v14618 ＜自動読み上げ：長文スレッド＆音声入力完全対応版＞-14.6.18fix34.txt
       - C:\Users\soroe\Documents\A-App\data\05_Tampermonkey\---------- GeminiManager_v14618 ＜自動読み上げ：長文スレッド＆音声入力完全対応版＞-14.6.18fix34.txt
     - ステータス: 【動作確認OK】AI検索版 v3.10.8・Gemini版 fix34 ともに長文スレッドでの自動読み上げ実機確認完了（2026-12-01）。
+
+
+- 2026/12/02 (2号機同期):
+  - 【SOLID MOVIE MAKER (2号機環境)】:
+    - 1号機（事務所PC）にて実施されたテーマ色の追加・刷新（「GRAY」テーマ新設、WHITE準拠「LIGHT」テーマ高コントラスト刷新、4択切替 ONYX / LIGHT / GRAY / PAPER、純白入力欄化）を含む最新マスターZIP（`02_ツール＆アプリ（ローカル単体版）\SOLID-MOVIE-MAKER\SOLID-MOVIE-MAKER.zip`）を2号機ローカル作業フォルダーへ展開・同期完了。
+    - 2号機固有の最適化仕様を先祖返りなくマージ統合：
+      1) `solid_movie_maker.py` / `server.ts` / `App.tsx` の KMPlayer 最優先設定および `allow_reuse_address = True` 維持。
+      2) `index.html` の初回即時 `<meta name="theme-color">` 同期スクリプトおよび `App.tsx` のヘッダーカラー同期を全4テーマ（`onyxblack`: `#0a0a0a`, `paperlight`: `#ffffff`, `gray`: `#d2d2d2`, `paper`: `#EBE4D5`）へ拡張対応。
+      3) 2号機向けサイレント起動＆1440×900ウィンドウ指定ランチャー（`launch_pwa.vbs` / `起動.vbs`）維持。
+    - `npm run lint`・`npm run build` 正常完了、Port 3009 通信エンジン再起動および配信確認完了。
+    - ローカルデータ保管庫（`data/■ SOLID MOVIE MAKER （DATA SYSTEM）`）および Google Drive マスターZIPへ最新統合版を同期完了。
+- **[2026-12-03 00:35] GeminiManager v14.6.18fix35 完了（ローカル七海・啓太初期値最適化＆動画完全同期・初回高速化）**:
+  - 出力: `05_Tampermonkey/---------- GeminiManager_v14618 ＜Chrome対応：ローカル七海・啓太初期値最適化＆動画完全同期・高速化版＞-14.6.18fix35.txt`
+  - 修正①（初期値プリセット最適化）: ローカル Nanami（速度 `1.25` / 高さ `1.2` / 音量 `1.0`）、ローカル Keita（速度 `1.15` / 高さ `0.5` / 音量 `1.0`）を設定（選択時・初期値リセット時とも適用）。
+  - 修正②（口パク動画と音声の完全同期）: ローカル音声時は先に動画を動かさず、実際の音声再生開始（`audio.onplaying` / `play().then`）に合わせて動画を同期スタートするよう修正。
+  - 修正③（初回待ち時間短縮）: 開始ディレイ撤廃（`0ms`）＋初回チャンクのみ先頭句読点（〜36文字）で短く先行生成し、2チャンク目以降を裏で先読み。
+  - 検証: `node --check` 構文OK、Node VMにて初期値（`+25%/+8Hz`, `+15%/-20Hz`）・動画先行発火0・`AUDIO_PLAY` 直後に `VID_PLAY` 同期・初回短文分割を確認。
+- **[2026-12-03 00:53] Tampermonkey 3スクリプト共通アップデート完了（ローカル七海音量0.8・啓太初期値・動画4スロット拡張＆完全同期）**:
+  - GeminiManager: `05_Tampermonkey/---------- GeminiManager_v14618 ＜Chrome対応：ローカル七海音量0.8＆動画4スロット拡張版＞-14.6.18fix36.txt`
+  - Google検索AIモード: `05_Tampermonkey/---------- Google検索AIモード コントロールパネル v3.10.8 ＜Chrome対応：ローカル七海・啓太ボイス＆動画4スロット拡張版＞-3.10.8.txt`
+  - ChatGPTManager: `05_Tampermonkey/---------- ChatGPTManager_v14618 ＜Chrome対応：ローカル七海・啓太ボイス＆動画4スロット拡張版＞-14.6.18fix43.txt`
+  - 共通仕様: ローカル七海（速度 `1.25` / 高さ `1.2` / 音量 `0.8(80%)`）・ローカル啓太（速度 `1.15` / 高さ `0.5` / 音量 `1.0(100%)`）、動画＆音声連動スロット4つ（女性2・男性2対応）、音声開始同期の口パク動画制御、初回短文分割＋次チャンク先行プリフェッチ。
+  - 検証: 3スクリプトすべて `node --check` 構文OK＋全必須項目クロスチェックOK。
+- **[2026-12-03 01:21] Google検索AIモード v3.10.9（Web Audio API化）＆ Gemini fix37 / ChatGPT fix44（動画速度0.1刻み統一）完了**:
+  - Google検索AIモード: `05_Tampermonkey/---------- Google検索AIモード コントロールパネル v3.10.9 ＜Chrome対応：ローカル七海・啓太WebAudio確実再生版＞-3.10.9.txt`（`www.google.com` の `media-src blob:` CSP制限を完全回避するため、`arraybuffer` + `AudioContext.decodeAudioData` + `GainNode` 再生へ刷新）。
+  - GeminiManager: `05_Tampermonkey/---------- GeminiManager_v14618 ＜Chrome対応：動画速度0.1刻み・4スロット＆ローカル七海・啓太版＞-14.6.18fix37.txt`（動画速度スライダーを `0.5〜2.0 / 0.1刻み` に細分化）。
+  - ChatGPTManager: `05_Tampermonkey/---------- ChatGPTManager_v14618 ＜Chrome対応：動画速度0.1刻み・4スロット＆ローカル七海・啓太版＞-14.6.18fix44.txt`（動画速度スライダーを `0.5〜2.0 / 0.1刻み` に細分化）。
+  - 検証: 3スクリプトすべて `node --check` 構文OK。
+- **[2026-12-03 01:29] Google検索AIモード v3.10.10 完了（ローカル七海・啓太無音バグ根本修正）**:
+  - 出力: `05_Tampermonkey/---------- Google検索AIモード コントロールパネル v3.10.10 ＜Chrome対応：ローカル七海・啓太TypeError修正＆確実発声版＞-3.10.10.txt`
+  - 根本原因と修正: `speakChunk` 内でローカル分岐より前に `utter.voice = activeVoice` が実行され、仮想ボイスオブジェクト代入による Chrome WebIDL `TypeError` で停止していた不具合を修正。ローカル分岐を `SpeechSynthesisUtterance` 生成より前へ移動＋`!activeVoice._localEdgeId` ガード追加。
+  - 検証: `node --check` 構文OK、実行順序検証OK。
+- **[2026-12-03 01:35] Google検索AIモード v3.10.11 完了（ローカル音声先頭無音カット＆動画完全同期）**:
+  - 出力: `05_Tampermonkey/---------- Google検索AIモード コントロールパネル v3.10.11 ＜Chrome対応：ローカル七海・啓太先頭無音カット＆動画完全同期版＞-3.10.11.txt`
+  - 修正: ローカル音声待機中は動画を確実に一時停止（スロット切替時の先行再生もガード）、`AudioBuffer` の先頭無音パディングを自動スキップして `srcNode.start(0, trimSec)` と同時に `gaiPlayAvatarVideo()` を開始、さらに開始前 `120ms` 待機も撤廃。
+  - 検証: `node --check` 構文OK。
+- **[2026-12-03 01:52] SOLID-TTS-CLIPBOARD-READER（PWA）ローカル七海・啓太＆4スロット対応デプロイ完了**:
+  - 対象リポジトリ: `C:\Users\soroe\A-App\SOLID-TTS-CLIPBOARD-READER`（`main` コミット `164e94d` プッシュ済 / `gh-pages` Published）。
+  - 変更: `src/App.tsx` にローカル Edge-TTS（`http://127.0.0.1:5055/tts`）連携を追加。Web Audio API（`AudioContext.decodeAudioData` + MP3先頭無音カット + 次チャンク先行プリフェッチ + 口パク動画完全同期）で Chrome PWA からも七海（速度 `1.25` / 高さ `1.2` / 音量 `80%`）・啓太（速度 `1.15` / 高さ `0.5` / 音量 `100%`）を再生可能に。あわせてキャラクタースロットを4つへ拡張・話速スライダーを `0.05` 刻みへ細分化。
+  - 検証: `npx tsc --noEmit` 型エラー0、`npm run build` 成功、`git push origin main` および `gh-pages` デプロイ完了。
+- **[2026-12-03 02:07] SOLID-TTS-CLIPBOARD-READER（PWA）動画先行再生ガード修正デプロイ（`360f747`）**:
+  - 修正: `localAudioPlayingRef` を導入し、`playAvatarVideo()` 側で「ローカル音声選択中かつ実再生開始前」の動画再生（`useEffect`・`onCanPlay`・スロット切替等からの先行発火）を完全ブロック。`srcNode.start(0, trimSec)` の瞬間のみ同期スタート。
+  - 検証: `npx tsc --noEmit` OK、`npm run build` (`index-CnAa2euD.js`) OK、`main` (`360f747`) プッシュ＆`gh-pages` (`.nojekyll`付) Published。
+- **[2026-12-03 02:20] EdgeTTS_LocalServer スタートアップ登録＆Drive共通マスター梱包完了（Chrome用七海・啓太4ツール統合マイルストーン完了）**:
+  - 現PCスタートアップ登録: `C:\Users\soroe\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup\EdgeTTS_LocalServer.lnk`
+  - Drive共有マスター: `ツール＆アプリ（ローカル単体版）/EdgeTTS_LocalServer.zip` および `20261203_EdgeTTS_LocalServer_完全安定動作版(1・2号機共通マスター).zip`
+  - 同梱: `server.py` / `初回セットアップ(1回だけ実行).bat`（pip導入＋スタートアップ登録＋自動起動） / `起動.vbs` / `停止.vbs` / `スタートアップ解除.bat` / `起動(確認用).bat` / `使い方メモ.txt`
+  - 構築完了ログ: `20261203_0220_- EdgeTTS_LocalServer_Chrome用七海啓太4ツール統合＆共通マスター完成.txt`
+- **[2026-12-03 02:35] SOLID-TTS-CLIPBOARD-READER（PWA）再起動時のスロットボイス上書きバグ修正（`a14f4b6`）**:
+  - 原因と修正: `voices` 初期値に `LOCAL_EDGE_VOICES` を入れていたため、初回マウント時に保存 `useEffect` が `voices[0]`（七海）で保存済みスロットボイス（啓太等）を上書きしていた不具合を修正。`voices` 初期値を空配列に戻し、`voicesLoadedRef` で初回復元完了前の保存を完全ブロック。
+  - 検証: `npx tsc --noEmit` OK、`npm run build` (`index-BbNMI0Yf.js`) OK、`main` (`a14f4b6`) プッシュ＆`gh-pages` Published。
+- **[2026-12-03 02:45] EdgeTTS_LocalServer 2号機PC セットアップ・動作確認完了**:
+  - Drive共通マスター（`ツール＆アプリ（ローカル単体版）\EdgeTTS_LocalServer.zip`）を `C:\Users\soroe\A-App\EdgeTTS_LocalServer` へ展開。
+  - `edge-tts`（`7.4.2` / `aiohttp 3.14.5`）を Python 3.14.3 環境へ導入し、Windows スタートアップ（`EdgeTTS_LocalServer.lnk` → `起動.vbs`）を登録・起動完了。
+  - 疎通・音声合成確認：`GET http://127.0.0.1:5055/health`（`{"ok":true,"port":5055}`）および `POST /tts` にて `ja-JP-NanamiNeural`（七海）・`ja-JP-KeitaNeural`（啓太）ともに `200 / audio/mpeg`（`11232` bytes）で正常生成を確認。
+  - あわせて `C:\Users\soroe\A-App\SOLID-TTS-CLIPBOARD-READER` を `git pull origin main`（`26edd52..a14f4b6`）で最新化完了。
+- **[2026-12-03 08:22] EdgeTTS_LocalServer 事務所PC セットアップ・動作確認完了**:
+  - Drive共通マスター（ツール＆アプリ（ローカル単体版）\EdgeTTS_LocalServer.zip）を C:\Users\soroe\Documents\A-App\EdgeTTS_LocalServer へ展開。
+  - edge-tts（7.4.2 / iohttp 3.14.5）を Python 3.14.3 環境へ導入し、Windows スタートアップ（EdgeTTS_LocalServer.lnk → 起動.vbs）を登録・サイレント起動完了。
+  - 疎通・音声合成確認：GET http://127.0.0.1:5055/health（{"ok":true,"port":5055,"voices":["ja-JP-KeitaNeural","ja-JP-NanamiNeural"]}）および POST /tts にて ja-JP-NanamiNeural（七海 / 12960 bytes）・ja-JP-KeitaNeural（啓太 / 13968 bytes）ともに 200 / audio/mpeg で正常生成を確認。
+  - あわせて C:\Users\soroe\Documents\A-App\SOLID-TTS-CLIPBOARD-READER（14f4b6）・SUPER-FOLDER-LOG-VIEWER-（7125e6）の git pull origin main および最新Tampermonkeyスクリプト3種のローカル同期を完了。
+- **[2026-12-03 08:41] ChatGPTManager v14.6.18fix45 完了（動画ファイル選択ボタンを下部操作列へコンパクト移設）**:
+  - 出力:  5_Tampermonkey/---------- ChatGPTManager_v14618 ＜Chrome対応：動画選択ボタン下部コンパクト化・4スロット＆ローカル七海・啓太版＞-14.6.18fix45.txt
+  - 修正: スロットタブ（スロット1〜4）と動画プレビューの間に大きく表示されていた 📂 動画ファイルを選択 ボタンを上段から撤去し、下部の × 削除 ボタン横（idRow）へ lex:1・ont-size:11px のコンパクトボタンとして移設（ネイティブ <input type="file"> 表示は非表示化）。動画プレビューが上詰めになり表示位置がスッキリ向上。
+  - 検証: 
+ode --check 構文OK、Drive・ローカル双方へ同期完了。
+
+  - 【Tampermonkey 3種一括アップデート：スロット別テーマ色記憶対応】(2026-12-03):
+    - PWA「SOLID TTS CLIPBOARD READER」と同様に、スロット1〜4ごとにテーマ色（パネル色）を個別記憶し、スロット切替時に自動でそのスロットのテーマ色へ切り替わる機能を追加（初回起動時は現在のアクティブスロット色を自動シード）。
+    - 成果物（Googleドライブ正マスター＆ローカル同期・構文検証済み）:
+      1) ChatGPT版: ---------- ChatGPTManager_v14618 ＜スロット別テーマ色記憶・4スロット＆ローカル七海・啓太版＞-14.6.18fix46.txt
+      2) Gemini版 : ---------- GeminiManager_v14618 ＜スロット別テーマ色記憶・4スロット＆ローカル七海・啓太版＞-14.6.18fix38.txt
+      3) AI検索版 : ---------- Google検索AIモード コントロールパネル v3.10.12 ＜スロット別テーマ色記憶・4スロット＆ローカル七海・啓太版＞-3.10.12.txt
+    - テーマ選択UIボタン化アップデート（ChatGPT fix47 / Gemini fix39）:
+      - プルダウンを廃止し、カラー丸チップ付きの2×2ボタン（LIGHT / DARK / SOLID BLACK / DUSTY PINK）へ刷新（AI検索版 v3.10.12 は既存ボタン式を維持）。スロット切替時にも選択中ボタンの強調表示を自動同期。
+      - ChatGPT版: ---------- ChatGPTManager_v14618 ＜テーマボタン選択＆スロット別テーマ色記憶・4スロット＆ローカル七海・啓太版＞-14.6.18fix47.txt
+      - Gemini版 : ---------- GeminiManager_v14618 ＜テーマボタン選択＆スロット別テーマ色記憶・4スロット＆ローカル七海・啓太版＞-14.6.18fix39.txt
