@@ -2496,6 +2496,14 @@ avicon.ico, pwa-icon.jpg を生成・適用）。
     [x] TypeScript型チェック（npx tsc --noEmit）および Vite本番ビルド検証（11.14s / 0エラー）成功、独立リポジトリ (SOLID-SQUARE-PROMPT-MIXER-) への GitHub (main) プッシュ完了 (commit 31fcc01)。
     [x] 親リポジトリ (A-App) の gitlink 更新・プッシュ完了 (commit eb36d63)。
 
+【完了】進捗 (2026-12-06 00:25)
+    [x] 右側ツールレール初期配列の変更（src/components/PreviewColumn.tsx）（v1.2.6）：
+        - DEFAULT_TOOL_RAIL_ORDER の初期順序を「整形・整理（format）→ 強調・倍率（weight）→ テキスト加工（text）→ 区切り線（divider）→ 順序移動（order）→ 表示設定（display）→ 操作（actions）」へ変更。
+        - 従来の初期配列のまま localStorage に保存されていた場合も自動的に新しい初期配列へ切り替わり、カスタム並び替え済みの環境ではその順序を維持（PREVIOUS_DEFAULT_TOOL_RAIL_ORDERS 判定）。
+        - 先祖返り絶対防衛ロジックを100%保持し、PWAキャッシュを v1.2.6 へ更新。
+    [x] TypeScript型チェック（npx tsc --noEmit）および Vite本番ビルド検証（6.59s / 0エラー）成功、独立リポジトリ (SOLID-SQUARE-PROMPT-MIXER-) への GitHub (main) プッシュ完了。
+    [x] 親リポジトリ (A-App) の gitlink 更新・進捗マップ追記・プッシュ完了。
+
 ▼ SOLID MOVIE MAKER
 ------------------------------------------------------------------------
   【完了】進捗 (2026-10-02 08:46)
