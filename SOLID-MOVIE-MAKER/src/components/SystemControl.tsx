@@ -114,7 +114,7 @@ export default function SystemControl({
           {/* 設定方法 */}
           <button
             onClick={() => setShowGuideModal(true)}
-            className="flex items-center gap-1 text-[10px] text-text-normal hover:text-text-bright border border-border-main px-2 py-0.5 bg-panel-bg"
+            className={`flex items-center gap-1 text-[10px] text-text-normal hover:text-text-bright border border-border-main px-2 py-0.5 ${(theme === 'paper' || theme === 'paperlight' || theme === 'gray') ? 'bg-white' : 'bg-panel-bg'}`}
           >
             <span>⚙ 設定方法</span>
           </button>
@@ -122,7 +122,7 @@ export default function SystemControl({
           {/* 直結モード表示 */}
           <div 
             onClick={() => setShowGuideModal(true)}
-            className="flex items-center gap-1.5 cursor-pointer hover:opacity-90 bg-panel-bg px-2 py-0.5 border border-border-main"
+            className={`flex items-center gap-1.5 cursor-pointer hover:opacity-90 px-2 py-0.5 border border-border-main ${(theme === 'paper' || theme === 'paperlight' || theme === 'gray') ? 'bg-white' : 'bg-panel-bg'}`}
             title="KM / PotPlayer 直結モード (クリックで詳細)"
           >
             <span className={`w-2 h-2 rounded-full ${connectionStatus === 'connected' ? 'bg-emerald-400 animate-pulse' : 'bg-emerald-500'}`} />
@@ -154,7 +154,7 @@ export default function SystemControl({
           ) : (
             <button
               onClick={() => setShowClearConfirm(true)}
-              className="flex items-center gap-1 text-[10px] text-red-400 hover:text-red-300 border border-red-900/60 hover:border-red-600 px-2 py-0.5 bg-panel-bg transition-colors"
+              className={`flex items-center gap-1 text-[10px] text-red-400 hover:text-red-300 border border-red-900/60 hover:border-red-600 px-2 py-0.5 transition-colors ${(theme === 'paper' || theme === 'paperlight' || theme === 'gray') ? 'bg-white' : 'bg-panel-bg'}`}
               title="登録された映画リストのみを全消去します（カテゴリはそのまま残ります）"
             >
               <span>⟲ 映画全クリア (カテゴリ保持)</span>
@@ -164,7 +164,7 @@ export default function SystemControl({
           {/* ヘルプ */}
           <button
             onClick={() => setShowGuideModal(true)}
-            className="flex items-center gap-1 text-[10px] text-text-dim hover:text-text-bright border border-border-main px-2 py-0.5 bg-panel-bg"
+            className={`flex items-center gap-1 text-[10px] text-text-dim hover:text-text-bright border border-border-main px-2 py-0.5 ${(theme === 'paper' || theme === 'paperlight' || theme === 'gray') ? 'bg-white' : 'bg-panel-bg'}`}
           >
             <HelpCircle size={10} />
             <span>ヘルプ</span>
@@ -184,7 +184,7 @@ export default function SystemControl({
         {/* Left: Player Target */}
         <div className="flex items-center gap-2">
           <span className="text-[10px] text-text-dim font-bold tracking-wider">TARGET PLAYER:</span>
-          <div className="flex bg-base-bg p-0.5 border border-border-main">
+          <div className={`flex p-0.5 border border-border-main ${(theme === 'paper' || theme === 'paperlight' || theme === 'gray') ? 'bg-white' : 'bg-base-bg'}`}>
             {(['kmplayer', 'potplayer', 'auto'] as PreferredPlayer[]).map((p) => {
               const isActive = preferredPlayer === p;
               const label = p === 'auto' ? 'AUTO' : p === 'potplayer' ? 'PotPlayer' : 'KMPlayer';
@@ -194,8 +194,14 @@ export default function SystemControl({
                   onClick={() => onPlayerChange(p)}
                   className={`px-2 py-0.5 text-[10px] font-mono transition-colors ${
                     isActive 
-                      ? 'bg-border-light text-text-bright font-bold' 
-                      : 'text-text-dim hover:text-text-normal'
+                      ? (theme === 'paper' 
+                          ? 'bg-[#D95430] text-white font-bold shadow-xs' 
+                          : (theme === 'paperlight' || theme === 'gray')
+                            ? 'bg-[#171717] text-white font-bold shadow-xs'
+                            : 'bg-border-light text-text-bright font-bold')
+                      : (theme === 'paper'
+                          ? 'bg-white text-text-dim hover:text-text-normal'
+                          : 'text-text-dim hover:text-text-normal')
                   }`}
                 >
                   {label}
@@ -239,10 +245,10 @@ export default function SystemControl({
         {/* Right: Sync & Lang & Theme */}
         <div className="flex items-center gap-2">
           {/* DB Export / Import (Google Drive sync for PC1 & PC2) */}
-          <div className="flex items-center gap-1 border border-border-main p-0.5 bg-base-bg">
+          <div className={`flex items-center gap-1 border border-border-main p-0.5 ${(theme === 'paper' || theme === 'paperlight' || theme === 'gray') ? 'bg-white' : 'bg-base-bg'}`}>
             <button
               onClick={onExportDb}
-              className="px-1.5 py-0.5 text-[9px] text-text-dim hover:text-text-bright transition-colors"
+              className={`px-1.5 py-0.5 text-[9px] transition-colors ${theme === 'paper' ? 'text-text-dim hover:text-text-bright bg-white' : 'text-text-dim hover:text-text-bright'}`}
               title="PC1号機・2号機で共有できるJSONバックアップファイルを出力します"
             >
               💾 DB書出
@@ -250,7 +256,7 @@ export default function SystemControl({
             <span className="text-border-main">|</span>
             <button
               onClick={() => fileInputRef.current?.click()}
-              className="px-1.5 py-0.5 text-[9px] text-text-dim hover:text-text-bright transition-colors"
+              className={`px-1.5 py-0.5 text-[9px] transition-colors ${theme === 'paper' ? 'text-text-dim hover:text-text-bright bg-white' : 'text-text-dim hover:text-text-bright'}`}
               title="JSONファイルを読み込んで映画・カテゴリデータを一瞬で同期します"
             >
               📂 DB読込
@@ -267,11 +273,13 @@ export default function SystemControl({
           <div className="w-[1px] h-3 bg-border-main" />
 
           {/* Language Switch */}
-          <div className="flex bg-base-bg p-0.5 border border-border-main">
+          <div className={`flex p-0.5 border border-border-main ${(theme === 'paper' || theme === 'paperlight' || theme === 'gray') ? 'bg-white' : 'bg-base-bg'}`}>
             <button
               onClick={() => onLangChange('ja')}
               className={`px-1.5 py-0.5 text-[10px] font-bold transition-colors ${
-                lang === 'ja' ? 'bg-text-bright text-base-bg' : 'text-text-dim hover:text-text-normal'
+                lang === 'ja'
+                  ? (theme === 'paper' ? 'bg-[#73634F] text-white' : 'bg-text-bright text-base-bg')
+                  : (theme === 'paper' ? 'bg-white text-text-dim hover:text-text-normal' : 'text-text-dim hover:text-text-normal')
               }`}
             >
               JP
@@ -279,28 +287,53 @@ export default function SystemControl({
             <button
               onClick={() => onLangChange('en')}
               className={`px-1.5 py-0.5 text-[10px] font-bold transition-colors ${
-                lang === 'en' ? 'bg-text-bright text-base-bg' : 'text-text-dim hover:text-text-normal'
+                lang === 'en'
+                  ? (theme === 'paper' ? 'bg-[#73634F] text-white' : 'bg-text-bright text-base-bg')
+                  : (theme === 'paper' ? 'bg-white text-text-dim hover:text-text-normal' : 'text-text-dim hover:text-text-normal')
               }`}
             >
               EN
             </button>
           </div>
 
-          {/* Theme Switch */}
+          {/* Theme Switch (ONYX / LIGHT / PAPER) */}
           <div className="flex items-center gap-1">
-            {(['onyxblack', 'paperlight'] as Theme[]).map((thm) => (
-              <button
-                key={thm}
-                onClick={() => onThemeChange(thm)}
-                className={`px-1.5 py-0.5 border text-[10px] ${
-                  theme === thm
-                    ? 'bg-border-light text-text-bright border-border-light font-bold'
-                    : 'border-border-main text-text-dim hover:border-text-dim'
-                }`}
-              >
-                {thm === 'onyxblack' ? 'ONYX' : 'LIGHT'}
-              </button>
-            ))}
+            {[
+              { key: 'onyxblack', label: 'ONYX', dot: '#171717' },
+              { key: 'paperlight', label: 'LIGHT', dot: '#ffffff' },
+              { key: 'gray', label: 'GRAY', dot: '#737373' },
+              { key: 'paper', label: 'PAPER', dot: '#D95430' },
+            ].map((thm) => {
+              const isSelected = theme === thm.key;
+              const isBrightTheme = theme === 'paper' || theme === 'paperlight' || theme === 'gray';
+              return (
+                <button
+                  key={thm.key}
+                  onClick={() => onThemeChange(thm.key as Theme)}
+                  className={`flex items-center gap-1.5 px-2 py-0.5 border text-[10px] transition-colors ${
+                    isSelected
+                      ? (theme === 'paper' && thm.key === 'paper'
+                          ? 'bg-[#D95430] text-white border-[#c24523] font-bold shadow-xs'
+                          : (theme === 'paperlight' || theme === 'gray')
+                            ? 'bg-[#171717] text-white border-[#171717] font-bold shadow-xs'
+                            : 'bg-border-light text-text-bright border-border-light font-bold shadow-xs')
+                      : (isBrightTheme
+                          ? 'border-border-main text-text-normal hover:border-border-light bg-white'
+                          : 'border-border-main text-text-dim hover:border-text-dim bg-base-bg')
+                  }`}
+                  title={`${thm.label} テーマに切替`}
+                >
+                  <span
+                    className="w-2 h-2 rounded-full shrink-0"
+                    style={{
+                      backgroundColor: thm.dot,
+                      border: thm.key === 'paperlight' ? '1px solid #cbd5e1' : undefined,
+                    }}
+                  />
+                  <span>{thm.label}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
       </div>

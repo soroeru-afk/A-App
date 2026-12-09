@@ -1,4 +1,4 @@
-進捗マップ／更新日時 2026-11-30 10:48 (月曜日)
+﻿進捗マップ／更新日時 2026-12-07 21:38 (月曜日)
 =======================================================================
    00_【進行】_プロジェクト進捗マップ
 =======================================================================
@@ -53,17 +53,19 @@
 ------------------------------------------------------------------------
   ● 開発状態 : 🟢 最新機能反映・安定稼働 (v2最新データ同期完了)
   ● 優先度   : 💤 【低】
-  ● 最終更新 : 2026-11-30
+  ● 最終更新 : 2026-12-07
   ● 開発パス : SOLID-SQUARE-EDITOR/
-  ● PWA対応   : 🟢 完了 (キャッシュv101更新・PWA化済み)
+  ● PWA対応   : 🟢 完了 (キャッシュv110更新・PWA化済み)
   ● 次のアクション / 主要未完了タスク :
      1. バックアップJSONインポート時の「タブマージ＆移動マネージャー（TabMergeModal）」実装完了。
      2. 左右デュアル比較・ワンタッチ切替（localStorage保存）・文字サイズ可変調整（10-24px）・選択枠ズレ防止・スクロールバーテーマ同期を完了。
      3. 「別窓プレビュー（POP-OUT PREVIEW）」機能追加（Eyeアイコン/ダブルクリック起動、COPY/CLOSEボタン設置、テーマ連動配色・文字潰れ完全防止、文字サイズ連動）。
      4. ドキュメントマネージャー（DocManagerModal）一覧テーブルのヘッダー常時固定（Sticky対応）およびスクロールコンテナ構成最適化（二重スクロール防止）。
      5. 可変列ヘッダー（th.resizable-th）のSticky両立、不透明背景＋シャドウ境界線設定完了。
-     6. 新テーマ2種追加（GRAY: イメージビューアーGRAY準拠、MONO: 輪郭重視WHITE準拠）による全8テーマ化（上4・下4配置）、明色テーマ判定・文字白抜き・枠線コントラスト最適化、TabMergeModal連動完了。
-     7. 全テーマ共通のサイドバースクロール幅統一（.sidebar-scroll / .sidebar-status-box に scrollbar-color: var(--border-strong) transparent; 適用による右端枠線ラインズレ完全解消、MONOテーマ薄グレー維持）、およびPWA Service Workerキャッシュ（v101）更新・GitHub Pagesデプロイ完了。
+     6. 新テーマ2種追加（GRAY / MONO）による全8テーマ化（上4・下4配置）、全テーマ共通サイドバースクロール幅統一完了。
+     7. A4印刷レイアウトエディタ＆プレビュー（PrintPreviewModal、複数ページ自動改ページエンジン・2/3/4ページフィットプリセット・ページ番号表示：v103〜v105）完了。
+     8. Markdown分割プレビュー正式対応（marked+dompurify HTML変換描画、ヘッダーMD PREVIEWボタン独立配置）、CLEANERパネル新設（HTML除去/MD除去/空白・改行整理/一括クリーン＋文字数変化表示）、EN | JP表記切替ボタン追加、HTML/OFF・HTML/ON貼り付けモード明確化完了。
+     9. フッター6ボタン並び順変更（COPY → CLEAR → PRINT → OPEN → OVERWRITE → SAVE AS）、確認ダイアログOKボタンのGRAY/MONOテーマ白抜き文字(#ffffff)修正、PWA Service Workerキャッシュ（v110）更新・GitHub Pagesデプロイ完了。
 
 ========================================================================
 【No.15】 SOLID K-NAVIGATOR (株式ポートフォリオ管理)
@@ -81,8 +83,14 @@
 ------------------------------------------------------------------------
   ● 開発状態 : 🟢 最新機能反映・安定稼働 (テーマシステム共通化・ヘッダーテーマ連動修復・Folder Manager機能拡充)
   ● 優先度   : 🔥 【高】
-      ● 最終更新 : 10/28
+      ● 最終更新 : 12/02
   ● 開発パス : SOLID-BOOKMARK-LINK-MANAGER/
+        ● 最新アップデート内容 (2026-12-02):
+       - 【新テーマ「GRAY」追加＆「LIGHT」青み完全除去】
+         1. 新テーマ「GRAY」追加: SOLID DESKTOP IMAGE VIEWER 準拠の完全無彩色ソリッドグレー（`[data-theme="gray"]`、ベース `#dcdcdc` / パネル `#ffffff` / 入力 `#f5f5f5` / 枠線 `#a3a3a3`・`#525252` / アクセント `#4a4a4a`）を追加し、ヘッダードロップダウン（ドット色 `#6b6b6b`）から選択・localStorage永続化可能に。
+         2. 従来「LIGHT」テーマの青み除去: `:root` 初期値および `[data-theme="light"]` のスレート系ブルーグレーを排除し、ニュートラルな無彩色ライト（ベース `#efefef` / 枠線 `#c4c4c4`・`#666666` / アクセント `#525252` / ドット色 `#d4d4d4`）へ調整。
+         3. 防衛規定厳守: `<meta name="theme-color">` 動的同期（`gray`=`#dcdcdc`, `light`=`#efefef`）、`IconModal`、Antigravity直結タイトル取得、固有Manifest ID（`solid-bookmark-link-manager-app`）を100%保持。
+         4. 成果物: コミット `f38e69d`（本番ビルド検証・GitHub Pagesデプロイ完了）
         ● 最新アップデート内容 (2026-11-22):
        - 【ストックリスト／ブックマーク分離完成版】
          1. サイドバーの2タブ分離と件数整合: [ すべてのデータ ] の下に [ ★ ストックリスト ]（日常作業スペース）と [ ブックマーク ]（大容量アーカイブ階層）の2つのタブを配置。ストックリスト件数 ＋ ブックマーク件数（未割り当て含む） ＝ すべてのデータ総件数となるよう統一。
@@ -149,12 +157,24 @@
   ● 概要: 2階層ツリーナビ、DnDタブ並び替え、サイドバー文字サイズ可変調整（TEXTスライダー）、精密幅調整（WIDTHスライダー 1px単位/ソリッドスクエア統一）、ヘッダーLOCATION表示＆THEMEプレフィックス除去・固定幅化、左右配置切り替え・開閉ハンドル追従を完全同期。
 ------------------------------------------------------------------------
 【No.06】 SOLID STUDIO AI SEARCH (検索アシスト)
-  ● 状態: 🟢 完了・デプロイ済  ● 完了時期: 2026-10-30    ● パス: -SOLID-STUDIO-AI-SEARCH/
+  ● 状態: 🟢 完了・デプロイ済  ● 完了時期: 2026-12-07    ● パス: -SOLID-STUDIO-AI-SEARCH/
   ● PWA対応: 🟢 完了 (PWA化済み)
   ● 概要: PAPERテーマ新設＆全体階層配色設計（サンドベージュ背面 #F2EFE6 / トープベージュ見出し #EBE4D5 / ホワイトパネル・カード #FFFFFF / テラコッタレッド選択枠 #D9532F）、上部ツールバー行間・文字サイズスライダー枠の白化、インダストリアル・フェーダーノブ静音化（白〜薄グレー微細グラデーションノブ）、縦書きスクロール安定化、PWA動的theme-color連動を完全実装。GitHub Pages本番デプロイ完了。
       【10/30 トラブルシューティング完了】
       - 原因特定: GitHub Pagesホスティング環境において、存在しない/api/groqへのPOSTがHTTP 405 (Method Not Allowed)を返しフォールバックに遷移しなかった不具合、およびJSXラベル中括弧抜け（LANGUAGE === 'EN' ? ...生テキスト化）を特定。
       - 対策・復旧: Groq公式API直接通信（CORS対応済）を最優先とし、ローカルVite起動時のみ/api/groqプロキシへフォールバックする構成へ修正。JSXラベル中括弧および日本語UIを完全復元。llama-3.3-70b-versatileを先頭に追加。GitHub Pages本番再デプロイ完了。
+      【12/03 ローカル Edge-TTS（七海・啓太）連携・リレー再生更新】
+      - src/localEdgeTts.ts 新規統合（http://127.0.0.1:5055 疎通監視、Web Audio API チャンク分割＋先行プリフェッチ再生、即時停止・リアルタイム音量反映）。
+      - ボイス一覧整理（ローカル七海・ローカル啓太＋一郎・遥・Edge七海・Edge啓太／あゆみ・さやか除外）、個別初期プリセット＆自動移行（TTS_PROFILES_VERSION=3）。
+      - 本文ツールバーにボイス切替プルダウン追加（再生中切替で続きのチャンクからリレー再生）、09 音声(TTS)パネルへ疎通状態/再確認・0.05刻み速度(送信値併記)・個別/全リセット・ヘッダー「別窓で開く」ボタン実装。
+      - PWA動的theme-color、ウィンドウ位置サイズ記憶、Groq直結API（HTTP 405防止）、SWローカル通信スルー(v14)を完全保護し GitHub Pages 本番デプロイ完了。
+      【12/04 ヘッダー別窓ボタン最適化】
+      - ヘッダー右上の「別窓で開く / NEW WIN」ボタンを 30px×30px の白枠・白アイコンのみのコンパクト正方形ボタンへ変更（ホバー時透過白ハイライト・ツールチップ表示）、PWA/Groq保護維持のままデプロイ完了。
+      【12/07 TTS一時停止・再開 ＆ Spaceキー制御】
+      - ローカル Edge-TTS (src/localEdgeTts.ts): pause() / resume() / waitIfPaused() 実装により再生位置を保持した即時一時停止・再開、チャンク取得中の待機保護、停止/完了時の状態リセットに対応。
+      - Spaceキー制御 ＆ ブラウザ音声 (src/App.tsx): ttsPause / ttsResume / ttsTogglePause 新設。読み上げ中に Space キーで一時停止/再開（文字入力・編集欄等は除外、ボタン・スライダー上の誤作動は抑止）。一時停止中のボイス切替リレー再生に対応。
+      - UI連動: 上部ツールバーに「一時停止／一時停止中」＋停止ボタン表示（インジケーター静止連動）、左サイドバー（09 音声 (TTS)）の再生ボタンも一時停止・再開へ連動。
+      - 防衛対応: Groq公式API直結(HTTP 405防止)、ウィンドウ位置記憶・センタリング、PWA動的theme-color、ロゴ相対パス、SW(v15)、Run_AI_Search.html を完全保護・更新し GitHub Pages 本番デプロイ完了（Commit: 6f0ea04）。
 ------------------------------------------------------------------------
 【No.07】 Voicevox Simple Studio (ボイスボックス・シンプル)
   ● 状態: 🟢 完了・同期済    ● 完了時期: 2026-06-05    ● パス: voicevox-simple-studio/
@@ -175,6 +195,16 @@
   ● 状態: 🟢 完了・デプロイ済  ● 完了時期: 2026-06-01    ● パス: SOLID-AUDIO-MUSIC-PLAYER-/
   ● PWA対応: 🟢 完了 (PWA化済み)
   ● 超重要・先祖返り厳禁ルール: AI Studio等から最新データをインポート・更新する際は、必ず「表示モード（v2_solidViewMode）」および「手動リサイズ後のモード別ウィンドウサイズ（v2_solidWindowSizes: FULL/MINI/SLIM）」の永続保存・自動復元ロジック（window.resizeTo）が上書き除去（先祖返り）されないよう最優先で保護・再統合すること。
+  【完了・進捗】(2026-12-04 09:32)
+    [x] LIGHT テーマのカラーパレット（THEMES 内）の完全無彩色化：
+        - 青みを含んでいたスレート系カラーを撤廃し、RGBが均等なニュートラルグレーへ統一（dotColor: #a3a3a3, bg: #ebebeb, surface: #f5f5f5, border: #b5b5b5, borderActive: #737373）。
+        - 文字色（textMain: #171717 / textMuted: #4a4a4a / textDim: #737373）およびアクセント色（accent: #262626 / accentDark: #404040 / accentMuted: #dedede）をニュートラルなチャコール〜グレーへ変更。
+        - ブラウザ `<meta name="theme-color">` の LIGHT カラーマップも `#ebebeb` へ同期。
+    [x] LIGHT テーマ時のアイコン色・フェーダー周りの青み完全除去：
+        - `iconColor` を `#1a2530` から `#171717` へ変更。
+        - `faderThumbBg`（#FFFFFF → #EBEBEB → #DCDCDC）、`faderThumbBorder`（#b5b5b5）、`faderTrackBg`（#b5b5b5）から青みを除去しニュートラルグレーへ統一。
+    [x] 先祖返り絶対防衛規定の完全遵守（直近のD&D曲順並べ替え機能 v2.0.71、WHITE/GRAYテーマ、ウィンドウサイズ自動復元等を100%保持）。
+    [x] Service Workerキャッシュ（v2.0.72）繰り上げ更新、本番ビルド＆GitHub（main）同期完了。
   【完了・進捗】(2026-11-09 23:45)
     [x] 起動時クラッシュ（画面が真っ暗になる不具合）の緊急修正：
         - 原因: getEffectiveDropCategory の配置位置が、参照先である activePlaylist や categories の初期化コードよりも前方にあったため、実行時に JavaScript の TDZ（Temporal Dead Zone）による ReferenceError が発生し、Reactのコンポーネントレンダリングが停止していた。
@@ -507,7 +537,7 @@
 【No.11】 SOLID SQUARE CALENDAR + (カレンダーログビューアー)
   ● 状態: 🟢 完了・同期済      ● 完了時期: 2026-06-11    ● パス: SOLID-SQUARE-CALENDAR-/
   ● PWA対応: 🟢 完了 (PWA化済み)
-  ● 概要: テキスト表示時のPAPERモード（ベージュ背景・黒文字）、Prev/Nextファイル移動、j/kショートカット、およびPWAアイコン（pwa-icon.jpg）の適用・同期完了。(2026-09-07) Markdown/GFMテーブル描画対応（縦書き対応）、VIEW/EDIT切り替え、スクロールジャンプ。(2026-09-09) 「今日」セルの斜線テクスチャ・ミニバッジ追加、1px罫線トーン最適化、日付デフォルト54PX・Arial Black化および既存設定自動マイグレーションの実装・同期完了。ミニカレンダー背景への当月数字ウォーターマーク（表示ON/OFF、フォールバック連動、文字サイズ・不透明度・上下位置・初期値リセット制御）および日付数字輪郭ハロー効果の実装・同期完了。(2026-09-14) サイドパネル構成（02 FORMATION ENGINE / 03 DATA SETS）完全復元・同期完了。(2026-09-18) テキストプレビュー読み上げ機能の強化：クリック位置のキャレットからプレビュー末尾までのDOM Range生成による連続音声読み上げ＆フォールバック処理を完全同期・適用完了。(2026-09-23) 新アイコン（SQUARE CALENDAR.jpg）の適用（pwa-icon.jpgおよびPWA 192x192/512x512/favicon.icoアセット更新）、JAPANテーマ配色保持、ならびにブラウザ/PWAタブタイトルの「SOLID SQUARE CALENDAR」大文字完全統一（小文字重複タイトルの除去）＆PWA本番ビルド・GitHub Pages（main）への同期完了。
+  ● 概要: テキスト表示時のPAPERモード（ベージュ背景・黒文字）、Prev/Nextファイル移動、j/kショートカット、およびPWAアイコン（pwa-icon.jpg）の適用・同期完了。(2026-09-07) Markdown/GFMテーブル描画対応（縦書き対応）、VIEW/EDIT切り替え、スクロールジャンプ。(2026-09-09) 「今日」セルの斜線テクスチャ・ミニバッジ追加、1px罫線トーン最適化、日付デフォルト54PX・Arial Black化および既存設定自動マイグレーションの実装・同期完了。ミニカレンダー背景への当月数字ウォーターマーク（表示ON/OFF、フォールバック連動、文字サイズ・不透明度・上下位置・初期値リセット制御）および日付数字輪郭ハロー効果の実装・同期完了。(2026-09-14) サイドパネル構成（02 FORMATION ENGINE / 03 DATA SETS）完全復元・同期完了。(2026-09-18) テキストプレビュー読み上げ機能の強化：クリック位置のキャレットからプレビュー末尾までのDOM Range生成による連続音声読み上げ＆フォールバック処理を完全同期・適用完了。(2026-09-23) 新アイコン（SQUARE CALENDAR.jpg）の適用（pwa-icon.jpgおよびPWA 192x192/512x512/favicon.icoアセット更新）、JAPANテーマ配色保持、ならびにブラウザ/PWAタブタイトルの「SOLID SQUARE CALENDAR」大文字完全統一（小文字重複タイトルの除去）＆PWA本番ビルド・GitHub Pages（main）への同期完了。(2026-12-03) ローカル Edge-TTS（127.0.0.1:5055 / 七海・啓太）連携・ツールバーボイス切替リレー再生、WHITE/GRAYテーマ刷新＆meta theme-color対応完了。(2026-12-07) Spaceキー音声読み上げ一時停止／再開（AudioContext suspend/resume＆ブラウザ音声位置保持再開）、ヘッダー外部リンクボタン（別タブ開き）追加、ダークテーマ（MONO/NAVY/RED）時のエディター上部コントロール視認性修正を完了（コミット: 8ef6da4）。
 ------------------------------------------------------------------------
 【No.12】 SOLID MOVIE MAKER (映画プレイヤー連携マネージャー)
   ● 状態: 🟢 完了・バックアップ同期済 ● 完了時期: 2026-10-02 ● パス: SOLID-MOVIE-MAKER/
@@ -1558,6 +1588,16 @@ px tsc --noEmit（型チェック0エラー）の完全通過、ならびにPlay
 
 ▼ 05. SOLID SUPER GATE ESCAPER (ゲートエスケーパー)
 ------------------------------------------------------------------------
+  【完了】進捗 (2026-12-04 10:04)
+    [x] AI Studio最新データの完全統合（WHITE/GRAYテーマ新設・LIGHT無彩色化・テーマ順統一・NAVYテーマ刷新）：
+        1. 「WHITE」テーマの新設（純白 #ffffff と無彩色グレースケールのみで構築、青み完全排除・高コントラストライン）。
+        2. 「LIGHT」テーマの薄いニュートラルグレー化（メイン背景 #efefef、表面 #fafafa、枠線 #cccccc / #bdbdbd、チャコールアクセント #262626）。
+        3. 「GRAY」テーマの新設（一段濃いニュートラルグレー #d2d2d2 / #cfcfcf、表面 #e8e8e8 / #f2f2f2、枠線 #a8a8a8 / #949494）。
+        4. プルダウン・設定モーダルのテーマ並び順を統一（WHITE → LIGHT → GRAY → NAVY → DARK → ROSE → MOCHA → LATTE → PAPER → RED）。
+        5. 「NAVY」テーマの配色・アクセント刷新（スクエアエディター準拠 #6c93d6 ブルーアクセント、#0a0f18 ミッドナイトネイビー背景、#0f1623 ヘッダー）。
+    [x] 先祖返り絶対防衛プロトコル（新テーマヘッダー色に応じた meta[name="theme-color"] 動的同期の再適用：white #ffffff / light #efefef / gray #cfcfcf / navy #0f1623）。
+    [x] 依存インストール（vite-plugin-pwa等）＆本番ビルド検証（Vite 6.4.3 / 5.07s、PWA SW生成含む）成功、個別リポジトリ（SOLID-SUPER-GATE-ESCAPER- / 0d19273）へプッシュ完了。
+
   【完了】進捗 (2026-10-30 09:55)
     [x] AI Studio最新データの完全統合（PAPERパレット刷新・UI白背景化・透明度同期・テーマ別プルダウン連動）：
         1. 「PAPER（ペーパー）」テーマのカラーパレット刷新（メイン背景: #F2EFE6、ヘッダー・境界: #EBE4D5、テキスト: #7D7265、アクセント: #D95430）。
@@ -1736,6 +1776,11 @@ px tsc --noEmit（型チェック0エラー）の完全通過、ならびにPlay
 
 ▼ 23. SOLID LOGO & TYPOGRAPHY CREATOR (ロゴ＆タイポグラフィックリエイター)
 ------------------------------------------------------------------------
+  【完了】進捗 (2026-12-02 23:38)
+    [x] リロード時に一瞬 PEPER テーマが表示されてから選択テーマ（LIGHT 等）に切り替わるテーマフラッシュ現象を修正（index.html <head> 内同期スクリプトによる data-theme・初期背景色即時適用、App.tsx uiTheme 初期化時同期および useEffect 内初期背景色クリア）。
+    [x] Service Worker キャッシュ 
+1.0.8 へ更新、本番ビルド確認（5.13s）、ならびに GitHub（origin/main d599d1b / A-App gitlink）への同期・プッシュ完了。
+
   【完了】進捗 (2026-10-10 23:00)
     [x] PWAおよびアプリ全体アイコンの差し替え完了（C:\Users\soroe\A-App\data\2026 TYPOGRAPHY CREATOR.jpg から pwa-192x192.png, pwa-512x512.png, pple-touch-icon.png, 
 avicon.ico, pwa-icon.jpg を生成・適用）。
@@ -1859,6 +1904,35 @@ avicon.ico, pwa-icon.jpg を生成・適用）。
 
 ▼ 02. SUPER FOLDER LOG VIEWER (フォルダログビューアー)
 ------------------------------------------------------------------------
+  【完了】進捗 (2026-12-07 09:43)
+    [x] ローカル Edge-TTS 音声エンジンへの一時停止・再開機能（pauseLocalEdgeTts / resumeLocalEdgeTts / waitWhileLocalPaused / 状態購読）を追加（src/localEdgeTts.ts）。
+    [x] Spaceキーによる一時停止／再開トグル（IME・編集モード・入力フォーカス・長押しガード＆キャプチャフェーズ制御）、ブラウザ標準 Web Speech API ポーズ・チャンク位置復元再開対応、およびツールバー「一時停止 / ▶ 再開」ボタン（#pause-audio-btn）実装（MainContent.tsx / index.css）。
+    [x] 設定パネル「再生テスト」「■ 停止」時の paused 解除・ttsStoppedExternally イベント同期（SettingsPanel.tsx）。
+    [x] 先祖返り防止マージ（theme.ts の meta theme-color 動的同期・過去のテーマ/TTS全機能維持）、PWAキャッシュ更新（sw.js v3.7.19）、本番ビルド（npm run build）成功確認、origin/main へプッシュ完了。
+  【完了】進捗 (2026-12-03 03:47)
+    [x] ローカル Edge-TTS 音声読み上げエンジン（src/localEdgeTts.ts）の新規実装（Web Audio API 再生、文分割＋先行プリフェッチ、即時停止、音量リアルタイム反映、127.0.0.1:5055 疎通確認）。
+    [x] Microsoft Nanami（七海）＆ Microsoft Keita（啓太）の2種ローカルボイスをボイス一覧先頭に常時追加、ボイス別3項目（速度・音程・音量）個別保存、および推奨プリセット設定。
+    [x] 音声設定タブ（SettingsPanel.tsx）への疎通確認・再確認ボタン・step 0.05 速度スライダー・変換値併記・テスト再生/停止連携、および本文読み上げ・クリック停止の完全統合（MainContent.tsx）。
+    [x] 先祖返り防止マージ（theme.ts の meta theme-color 動的同期維持）、PWAキャッシュ更新（sw.js v3.7.17）、本番ビルド（npm run build）成功確認、独立リポジトリ（origin/main）および親リポジトリへのプッシュ完了。
+  【完了】進捗 (2026-12-01 20:22)
+    [x] PEPER テーマのサイドバー位置ズレ解消（全10箇所：ヘッダー下線・ソート/ツール枠線・更新ボタン枠線・設定/画像ボタン下枠・カテゴリー/ファイル項目余白・TODAYバッジ枠等を基準値へ統一しズレ0px化）。
+    [x] 全9テーマ横断の微細ズレ（0.5px〜1px）統一（#sidebar 境界線幅の統一、設定内 .theme-btn 枠幅2px統一、二分割エディタヘッダー下線1px＆ミニボタン枠1.5px統一、主要ボタン font-weight 統一）。
+    [x] 先祖返り防止マージ（theme.ts の meta theme-color 動的同期維持）、PWAキャッシュ更新（sw.js v3.7.16）、本番ビルド（npm run build）成功確認、独立リポジトリ（origin/main）および親リポジトリへのプッシュ完了。
+  【完了】進捗 (2026-12-01 19:22)
+    [x] テーマ並び順の変更（src/theme.ts を Image Viewer 準拠の WHITE / LIGHT / MONO / GRAY / NAVY / BLACK / OBSIDIAN / PEPER / RED 順に統一し、プルダウン・順次切替・設定3×3グリッドへ反映）。
+    [x] 先祖返り防止マージ（theme.ts の meta theme-color 動的同期維持）、PWAキャッシュ更新（sw.js v3.7.15）、本番ビルド（npm run build）成功確認、独立リポジトリ（origin/main）および親リポジトリへのプッシュ完了。
+  【完了】進捗 (2026-12-01 19:00)
+    [x] GRAY（グレー）テーマの新規追加および ROSE テーマの削除・3×3（全9テーマ）配置の最適化（Image Viewer 準拠の無彩色インダストリアル配色、既存 rose 設定の gray への安全な自動移行）。
+    [x] WHITE（ホワイト）テーマの枠線コントラスト強化（#8C8C8C / #9E9E9E へ引き締め）。
+    [x] GRAY テーマでメインエリア表示位置が3px下にずれる不具合の修正（.explorer-header の不要 border-bottom 削除と検索枠線の統一）。
+    [x] 縦書き表示で末尾側（左側）の枠線が途切れる不具合の修正（.vertical-scroll-content への左右2px安全余白追加と .markdown-container.vertical-mode の width: auto 明示）。
+    [x] 先祖返り防止マージ（theme.ts の meta theme-color 動的同期維持）、PWAキャッシュ更新（sw.js v3.7.14）、本番ビルド（npm run build）成功確認、独立リポジトリ（origin/main）および親リポジトリへのプッシュ完了。
+  【完了】進捗 (2026-12-01 01:50)
+    [x] ファイルマーク機能の全面刷新（フラットSVG 12種化・4×3共通グリッド選択UI統一・マーク種別ごとの任意カラー設定・一括単色＆リセット機能、既存マーク互換）。
+    [x] 大容量ファイル・再読み込み時の表示速度大幅改善（直近20ファイルの全文IndexedDBキャッシュ recent_file_contents 自動保存、現在表示ファイルのダイレクト最優先読み込み）。
+    [x] フォルダー走査の並列化（Promise.all）と初期ロードの軽量化（先頭512バイトスニペット取得、同期頻度最適化）。
+    [x] 本文解析・描画の最適化（話者モード不要ループスキップ、MarkdownView の React.memo 化と直近25件LRUパースキャッシュ、長文ブロック段階描画、content-visibility: auto 適用）。
+    [x] PWAキャッシュ更新（sw.js v3.7.13）、本番ビルド（npm run build）成功確認、独立リポジトリ（origin/main）および親リポジトリへのプッシュ完了。
   【完了】進捗 (2026-11-17 23:10)
     [x] ダーク系テーマ＋白背景モード併用時のパネル内文字配色不具合修正（モーダル・パネル内要素へ var(--panel-text) を明示適用し、注意書き・移動元フォルダー名・検索アイコン・作成先ラベルの黒飛び解消）。
     [x] パネル内ボタン（＋/－、×、+00_）の配色修正（背景色を var(--panel-item-bg) に修正し、白背景に白文字化する現象を防止）。
@@ -1978,6 +2052,18 @@ avicon.ico, pwa-icon.jpg を生成・適用）。
 
 ▼ 03. Solid Square Editor (ソリッドスクエア・エディター)
 ------------------------------------------------------------------------
+  【完了】進捗ログ (2026-12-07 21:38)
+    [x] CONFIRM DIALOG（確認ダイアログ）の OK ボタン文字色修正（GRAY #1f1f1f / MONO #111111 テーマ時に背景と同化して読めなかった現象を、activeTheme === 'gray' || activeTheme === 'mono' の場合のみ #ffffff 白抜き文字に切り替え、その他テーマは #000 を維持することで解消）
+    [x] PWAキャッシュ（Service Worker: CACHE_NAME）を v110 へ繰り上げ、GitHub Pagesデプロイ完了（commit: f5e0531）
+  【完了】進捗ログ (2026-12-07 21:27)
+    [x] フッターボタン（.footer）並び順の調整（PRINTボタンを左端から2つ右へ移動し、COPY → CLEAR → PRINT → OPEN → OVERWRITE → SAVE AS の配列へ最適化）
+    [x] PWAキャッシュ（Service Worker: CACHE_NAME）を v109 へ繰り上げ、GitHub Pagesデプロイ完了（commit: bd3eb19）
+  【完了】進捗ログ (2026-12-07 21:21)
+    [x] Markdown分割プレビューの正式対応・ボタン独立化（marked + dompurify による見出し/太字/斜体/箇条書き/インラインコード/コードブロック/引用/テーブル/水平線HTML変換描画、ヘッダーFOCUS MODE横への MD PREVIEW ボタン独立配置）
+    [x] CLEANER（テキスト整形）パネルの新設（ドラッグ並び替え・ミニバー対応、HTML除去/STRIP HTML、MD除去/STRIP MD、空白・改行整理/CLEAN SPACE、一括クリーン/ALL CLEAN、処理後文字数変化・NO CHANGES表示）
+    [x] EN | JP 表記切替ボタンの追加（CONTROL PANELヘッダーに設置、初期値JP、localStorage保存、ツールチップ日本語説明維持）
+    [x] HTML貼り付けモード（HTML/OFF・HTML/ON）の明確化（OFF時はリッチHTML・テキスト内タグ自動除去、ON時は不要コメントのみ除去してHTML保持）
+    [x] Vite本番ビルド（npm install にて marked / dompurify 導入）および PWAキャッシュ（Service Worker: CACHE_NAME）v108 更新・GitHub Pagesデプロイ完了（commit: e9344a8）
   【完了】進捗ログ (2026-11-30 22:14)
     [x] 全テーマ共通のサイドバースクロール幅統一（.sidebar-scroll および .sidebar-status-box に scrollbar-color: var(--border-strong) transparent; を追加）
     [x] 右側スクロールバーによる 02 THEME BANK 以下の枠内側押し込みズレを解消し、上部 01 STATUS・CONTROLS | TAB BANK と下部各コントロール枠の横幅・右端ラインを全8テーマで完全一致
@@ -2045,6 +2131,10 @@ avicon.ico, pwa-icon.jpg を生成・適用）。
 
 ▼ 11. SOLID SQUARE CALENDAR + (カレンダーログビューアー)
 ------------------------------------------------------------------------
+  【完了】進捗 (2026-12-07 10:09)
+    [x] src/localEdgeTts.ts に AudioContext suspend()/resume() による pauseLocalEdgeTts / resumeLocalEdgeTts・waitIfPaused・subscribeLocalEdgeTtsPauseState を追加（TypeScript AudioContextState 型チェック対応含む）。
+    [x] components/EditorModal.tsx にプレビュー読み上げ中の Space キー一時停止／再開、Pause アイコン切替、VOICE ボタン・プルダウン blur() による誤操作防止、およびダークテーマ（MONO/NAVY/RED）時の上部コントロール配色修正（controlBoxClass / inactiveButtonClass / disabledNavButtonClass）を実装。
+    [x] src/App.tsx のヘッダー右側フルスクリーンボタン左隣に ExternalLink ボタン（target=_blank 別ウィンドウ／別タブ開き）を追加し、既存の PWA 大文字タイトル統一およびテーマ連動 meta theme-color を保護したまま tsc・npm run build・GitHub Pages (main / コミット 8ef6da4) 同期完了。
   【完了】進捗 (2026-06-11 15:40)
     [x] 「SOLID-SQUARE-CALENDAR-」を「A-App」フォルダ内に新規クローンし、依存関係の解決と「.env.local」の設定を実施
     [x] PWA用アイコン画像「pwa-icon.jpg」の配置（ローカル・アップロード先の両方に保存）
@@ -2427,6 +2517,48 @@ avicon.ico, pwa-icon.jpg を生成・適用）。
            - PWAキャッシュを v1.2.3 へ更新。
     [x] Vite本番ビルド検証（7.08s / 0エラー）成功、独立リポジトリ (SOLID-SQUARE-PROMPT-MIXER-) への GitHub (main) プッシュ完了 (commit ab28e3d)。
     [x] 親リポジトリ (A-App) の gitlink 更新・プッシュ完了 (commit 8963f05)。
+
+【完了】進捗 (2026-11-30 23:58)
+    [x] エディタ右側常時表示・縦型ツールレール新設 ＆ 上部バー1行化 ＆ 複数行・メモ順序移動対応（v1.2.4）：
+        1. 【エディタ右側の常時表示・縦型ツールレールの新設】
+           - これまでエディタ上部に2段にわたって配置されていたツール群を撤去し、タブバー・PROMPT・NEGATIVE PROMPTの縦方向編集領域を大幅拡大。
+           - エディタ右端（サイドバー開閉ボタンのすぐ左）に、タブ切り替えなしで全ツールを常時操作できる幅204pxの縦型ツールレールを新設。
+           - 装飾を抑えた罫線見出しで、上から7セクション（操作、整形・整理、強調・倍率、順序移動、テキスト加工、区切り線、表示設定）に整理。
+        2. 【上部ツールバーのスリム化】
+           - 操作系ボタンおよびテキスト整理を右レールへ集約したことで、上部バーを「検索・置換」と「COPY（メイン／ネガティブ／全て）」のみのすっきりした1行構成へ刷新。
+        3. 【順序移動のメモ・複数行文章対応（レイアウト崩れ修正）】
+           - プロンプトメモタブ、または空行・日本語・区切り線を含む複数行テキストの場合に行単位移動モード（isDocumentLineMode / moveLinesInDocument）として動作。空行や段落構成を壊さず行単位で先頭／末尾／上下移動が可能に。
+           - 通常の横並び・縦リスト英語プロンプトでは従来通りのトークン単位移動を安定維持。
+        4. 【先祖返り完全防衛】
+           - タイムスタンプ保護マージ（mergeMixerData）、エディター構文ハイライト完全同期、全体インポート確認モーダル（タブ復元トグル）、外部ツール誤インポート防止ガード（importGuard）、LocalStorage更新タイムスタンプ記録、セーブ完了トースト通知、全8テーマ対応の動的theme-color同期、シンプルなタイトル設定を100%保持。
+           - PWAキャッシュを v1.2.4 へ更新。
+    [x] Vite本番ビルド検証（9.60s / 0エラー）成功、独立リポジトリ (SOLID-SQUARE-PROMPT-MIXER-) への GitHub (main) プッシュ完了 (commit 594b3a1)。
+    [x] 親リポジトリ (A-App) の gitlink 更新・プッシュ完了 (commit 2d9a10c)。
+
+【完了】進捗 (2026-12-05 23:33)
+    [x] 右側縦型ツールレール7セクションのドラッグ＆ドロップ並び替え ＆ 自動保存対応（v1.2.5）：
+        1. 【7つの操作項目セクションの並び順管理と自動保存（src/components/PreviewColumn.tsx）】
+           - 右側ツールレールの7セクション（操作 / 整形・整理 / 強調・倍率 / 順序移動 / テキスト加工 / 区切り線 / 表示設定）を配列（DEFAULT_TOOL_RAIL_ORDER）で動的に描画する構造へ刷新。
+           - 入れ替えた順序はブラウザの localStorage（editor_tool_rail_order）へ自動保存され、リロード後も維持。
+        2. 【ドラッグ＆ドロップ操作性と誤動作防止】
+           - 各項目の見出し行左端にグリップアイコン（GripVertical）を添え、見出し行全体（cursor-grab）をドラッグハンドル化。
+           - ボタン押下や「表示設定」内スライダー操作との競合を防ぐため、見出し行からのみドラッグ開始可能とし、ドラッグイメージにはセクション全体（setDragImage）を指定。
+           - ドラッグ中に他セクション上を通過する際、上半分なら上側、下半分なら下側に挿入位置ラインを表示し、セクション間の隙間ドロップ時も直前の挿入位置へ反映。
+        3. 【移動先に応じたプルダウン位置の自動調整】
+           - 「テキスト加工」セクションが下から2番目以内に配置されている場合は、「テキスト整理...」のプルダウンが上向きに展開するよう自動調整し、画面下端での見切れを防止。ドラッグ開始時はメニューを自動クローズ。
+        4. 【先祖返り完全防衛】
+           - タイムスタンプ保護マージ（mergeMixerData）、AttributeMixer更新タイムスタンプ記録、エディター構文ハイライト完全同期、全体インポート確認モーダル（タブ復元トグル）、外部ツール誤インポート防止ガード（importGuard）、セーブ完了トースト通知、全8テーマ対応の動的theme-color同期、シンプルなタイトル設定を100%保持。
+           - PWAキャッシュを v1.2.5 へ更新。
+    [x] TypeScript型チェック（npx tsc --noEmit）および Vite本番ビルド検証（11.14s / 0エラー）成功、独立リポジトリ (SOLID-SQUARE-PROMPT-MIXER-) への GitHub (main) プッシュ完了 (commit 31fcc01)。
+    [x] 親リポジトリ (A-App) の gitlink 更新・プッシュ完了 (commit eb36d63)。
+
+【完了】進捗 (2026-12-06 00:25)
+    [x] 右側ツールレール初期配列の変更（src/components/PreviewColumn.tsx）（v1.2.6）：
+        - DEFAULT_TOOL_RAIL_ORDER の初期順序を「整形・整理（format）→ 強調・倍率（weight）→ テキスト加工（text）→ 区切り線（divider）→ 順序移動（order）→ 表示設定（display）→ 操作（actions）」へ変更。
+        - 従来の初期配列のまま localStorage に保存されていた場合も自動的に新しい初期配列へ切り替わり、カスタム並び替え済みの環境ではその順序を維持（PREVIOUS_DEFAULT_TOOL_RAIL_ORDERS 判定）。
+        - 先祖返り絶対防衛ロジックを100%保持し、PWAキャッシュを v1.2.6 へ更新。
+    [x] TypeScript型チェック（npx tsc --noEmit）および Vite本番ビルド検証（6.59s / 0エラー）成功、独立リポジトリ (SOLID-SQUARE-PROMPT-MIXER-) への GitHub (main) プッシュ完了。
+    [x] 親リポジトリ (A-App) の gitlink 更新・進捗マップ追記・プッシュ完了。
 
 ▼ SOLID MOVIE MAKER
 ------------------------------------------------------------------------
@@ -3375,3 +3507,159 @@ ar(--theme-albumArt-bg, var(--theme-bg)) へ連動接続。
 
   - 【Superwhisper 設定名称変更パッチ】:
     - ステータス: 【動作確認OK】自宅PC側で作成されたパッチを事務所PCでも適用・動作確認し、正常動作を確認完了（2026-11-30）。
+- **[2026-12-01 02:49] GeminiManager v14.6.18fix32 完了（自動読み上げ：最新回答専用・スレッド切替誤爆防止対応）**:
+  - 出力: `05_Tampermonkey/---------- GeminiManager_v14618 ＜自動読み上げ（最新回答専用・スレッド切替誤爆防止）対応＞-14.6.18fix32.txt`
+  - 追加: Google検索AIモード（v3.10.7）の自動読み上げ設計をGeminiManagerへ移植。`音声設定` タブに `🔊 自動読み上げ ON/OFF` トグル＋状態表示を追加（`mgr_auto_read` 保存・動画連動 `vidLinkEnabled` 対応）。
+  - 誤爆防止ガード: 質問送信時（Enter／送信ボタン）のみアームし、既存回答スナップショット除外・サイドバー/別スレッド切替時の即時解除・生成中（停止ボタン表示中）待機・1.5秒安定後に最新1件のみ再生（新規チャット `/app` → `/app/<id>` 自動遷移も正常許可）。
+  - 検証: `node --check` 構文OK、Node VMにて全5シナリオ（初期ロード無音・別スレッド切替無音・生成中待機・完了後1回再生・新規チャット自動遷移後再生）すべてパス。
+- **[2026-12-01 02:56] GeminiManager v14.6.18fix33 完了（自動読み上げ：「生成中...」停止バグ修正）**:
+  - 出力: `05_Tampermonkey/---------- GeminiManager_v14618 ＜自動読み上げ：生成完了判定修正版＞-14.6.18fix33.txt`
+  - 原因と修正: GeminiのDOM上に常駐する `.stop-icon` / `停止` ボタンを `isGeminiGeneratingNow()` が生成中と誤判定し続けていたため該当チェックを削除。Google検索AIモード（v3.10.7）と同じく「テキストが1.5秒（500ms×3回）変化せず安定したら生成完了」で確実に再生開始するよう修正。
+  - 検証: `node --check` 構文OK、Node VMにて常駐 `停止` ボタン存在下でもストリーミング完了後に1回だけ自動読み上げ開始することを確認。
+
+- **[2026-12-01 10:44] SOLID STUDIO AI SEARCH アップデート完了（MONO/GRAYテーマ追加・AIロゴ差し替え・ヘッダー最適化）**:
+  - テーマ追加＆レイアウト整理: src/index.css / src/App.tsx に MONO・GRAY テーマ（専用スライダー・スクロールバー・	heme-color連動・localStorage復元）を追加し、テーマ選択パネルを4列×2段（全8色）にコンパクト化。
+  - ヘッダー刷新: >_ 記号を public/assets/aistudio/imageAI_cd257cfb.jpg（./assets/aistudio/imageAI_cd257cfb.jpg 相対パス指定・ライト/ダーク自動ブレンド切替）へ差し替え、左余白縮小＆検索窓 
+lex-1 min-w-0 による全体バランス調整を適用。
+  - 保護ロジック維持＆デプロイ: AI Studio側ZIPの旧ベースによる先祖返りを防ぎ、ウィンドウ位置記憶・センタリングおよびGroq公式API直接通信（CORS対応・llama-3.3-70b-versatile優先）を完全保持。
+pm run lint・
+pm run build 通過後、-SOLID-STUDIO-AI-SEARCH の main ブランチ（76e5f6d）へプッシュ完了。
+
+  - 【Google検索AIモード コントロールパネル (Tampermonkeyスクリプト v3.10.8)】(2026-12-01):
+    - 長文スレッドで質問後に自動読み上げが発火しない根本原因を特定＆完全改善：
+      1) URL監視で「質問送信から5秒以上経過したURL/タイトル更新」で強制解除（gaiClearArmed）していた処理が、応答に5秒以上かかる長文スレッドのURLパラメータ更新時に誤解除していた問題を修正（質問待ち中は解除せず、サイドバークリック／ブラウザ戻る進む(popstate)／AIモード離脱時のみ解除）。
+      2) 待機タイムアウトを60秒→180秒（3分）へ延長し、生成中（ストリーミング中）はタイムアウトしないよう保護。
+      3) 自動読み上げの最新回答検出を20文字以上に対応（短い返答の見逃し防止）。
+      4) 音声入力(Superwhisper)・ペースト入力対応＆送信ボタンクリック許容時間を15秒→120秒＋入力欄の実テキスト確認へ拡張。質問送信時に前回の読み上げが残っていれば自動停止して新規回答をブロックしないよう改善。
+    - 成果物:
+      - G:\マイドライブ\00_AI-SEARCH\00_AIエージェント専用\05_Tampermonkey\---------- Google検索AIモード コントロールパネル v3.10.8 ＜長文スレッド自動読み上げ完全対応＆URL更新誤解除修正＞-3.10.8.txt
+      - C:\Users\soroe\Documents\A-App\data\05_Tampermonkey\---------- Google検索AIモード コントロールパネル v3.10.8 ＜長文スレッド自動読み上げ完全対応＆URL更新誤解除修正＞-3.10.8.txt
+
+  - 【GeminiManager v14.6.18fix34 (Tampermonkeyスクリプト)】(2026-12-01):
+    - 自宅PC作成の fix32 / fix33 をローカルへ同期した上で、長文スレッド＆音声入力での自動読み上げ漏れ原因を特定・改善：
+      1) 新規質問送信時（armAutoReadForQuestion）に前回の読み上げ状態が残っていれば自動停止して新規回答ブロックを防止。
+      2) 待機タイムアウトを90秒→180秒（3分）へ延長し、生成中（ストリーミング中）はタイムアウトしないよう保護。
+      3) 同一スレッド内のクエリ/ハッシュ変化やGemチャット遷移（/gem/<id>→/gem/<id>/<chatId>）で誤解除しないよう遷移判定を改善。
+      4) 音声入力(Superwhisper)・IME確定(compositionend)・ペースト対応＆送信ボタンクリック許容時間を15秒→120秒＋入力欄の実テキスト確認へ拡張。
+      5) 非表示（0x0）要素を除外し、常に表示中の最新回答を確実に検出。
+    - 成果物:
+      - G:\マイドライブ\00_AI-SEARCH\00_AIエージェント専用\05_Tampermonkey\---------- GeminiManager_v14618 ＜自動読み上げ：長文スレッド＆音声入力完全対応版＞-14.6.18fix34.txt
+      - C:\Users\soroe\Documents\A-App\data\05_Tampermonkey\---------- GeminiManager_v14618 ＜自動読み上げ：長文スレッド＆音声入力完全対応版＞-14.6.18fix34.txt
+    - ステータス: 【動作確認OK】AI検索版 v3.10.8・Gemini版 fix34 ともに長文スレッドでの自動読み上げ実機確認完了（2026-12-01）。
+
+- 2026/12/03:
+  - 【SOLID AUDIO MUSIC PLAYER (v2.0.71)】:
+    - Tracks表示（トラック一覧）のドラッグ＆ドロップ曲順入れ替え対応:
+      - 各曲行の左端にグリップハンドル（GripVertical）追加、ヘッダー行スペーサー配置。
+      - ドロップ位置ガイド表示（上端/下端2pxアクセントライン）、ドラッグ中半透明化。
+      - 複数選択時のまとめて移動・自動ソート解除・再生キュー＆再生中インデックス追従。
+      - 外部ファイルD&D誤作動防止（isExternalFileDrag 判定・stopPropagation）。
+      - 各曲行右端（操作列）の1つ上(▲)・1つ下(▼)ボタン削除と幅統一（w-24）。先頭(⏫)・末尾(⏬)および上部一括移動ボタンは維持。
+    - アルバム表示（ALBUM / 上部拡大 / CARDS / LIST展開 各モード）での曲順ドラッグ＆ドロップ対応:
+      - アルバム内トラック行左側にグリップハンドル追加（onReorderTrackInAlbum）。
+      - アルバム自体のD&D移動と競合しないイベント制御（data-track-drag-handle / application/x-solid-album-track）。
+      - アルバム内相対順を保ったままプレイリスト全体・ライブラリ・再生キューへ即座に反映・永続化。
+    - 先祖返り絶対防衛規定の完全遵守（ウィンドウサイズ復元、動的theme-color同期、CARDSのCD操作コンソール、CATプルダウンPortal分離、WHITE/GRAY/T-BLACKテーマ）。
+    - TypeScript型チェック（tsc --noEmit）＆本番ビルド検証完了、個別リポジトリ・親リポジトリへプッシュ完了。
+
+- 2026/12/04:
+  - 【SOLID SUPER GATE ESCAPER】:
+    - WHITEテーマ新設（純白 #ffffff ＋ 無彩色グレースケール）、LIGHTテーマ変更（薄いグレー #efefef / #fafafa）、GRAYテーマ追加（濃いめグレー #d2d2d2 / #e8e8e8）。
+    - プルダウンおよび設定モーダル内のテーマ並び順を統一（WHITE → LIGHT → GRAY → NAVY → DARK → ROSE → MOCHA → LATTE → PAPER → RED）。
+    - NAVYテーマ配色・アクセント刷新（スクエアエディター準拠 #6c93d6 ブルー、#0a0f18 ミッドナイトネイビー背景、#0f1623 ヘッダー、#253147 枠線）。
+    - 動的 `meta[name="theme-color"]` 同期（white/light/gray/navy新配色対応）を維持・再適用。
+    - `npm install` ＆ 本番ビルド検証（Vite 6.4.3 / 5.07s / PWA v1.3.0）完了、個別リポジトリ（origin/main `0d19273`）へプッシュ完了。
+- **[2026-12-04 20:23] EdgeTTS_LocalServer `再起動.vbs` ＆デスクトップ再起動ショートカット作成**:
+  - 追加: `C:\Users\soroe\A-App\EdgeTTS_LocalServer\再起動.vbs`（停止→残留pythonプロセス強制終了→サイレント起動→ヘルスチェック確認・2秒自動消滅ポップアップ通知）。
+  - ショートカット: デスクトップへ `EdgeTTS 再起動.lnk` を作成済。
+  - 検証: `再起動.vbs` 実行により PID 切替と `http://127.0.0.1:5055/health` 正常応答を確認。Drive 共有マスターZIP（`EdgeTTS_LocalServer.zip` 等）も更新済。
+
+  - 【NeeView ブックマーク・プレイリスト同期 (2号機・自宅PC) (2026-12-05 23:21)】:
+    - 最新エクスポートデータ NeeView44.1-20261205.nvzip（23:17更新）より、2号機の既存データ（ブックマーク16件・プレイリスト35項目）をすべて包含していることを確認した上で、最新のブックマーク（20件）およびプレイリスト（55項目）を AppData および OneDrive\ドキュメント\NeeLaboratory\NeeView\Playlists\Default.nvpls へ反映完了。
+    - うち17冊は F:\■コミック・マンガ\ 配下に実在確認済み。未所持の植物・園芸本3冊（よくわかる多肉植物.zip / 珍奇植物 ビザールプランツと生きる.zip / 多肉植物サボテン語辞典.zip）も同一パス体系のまま保持済み。
+- **[2026-12-05 23:28] EdgeTTS_LocalServer 2号機PC `再起動.vbs` 同期＆デスクトップ再起動ショートカット作成完了**:
+  - Drive最新マスター（`EdgeTTS_LocalServer.zip` 2026-12-04更新版）を展開し、`C:\Users\soroe\A-App\EdgeTTS_LocalServer\再起動.vbs` を反映。
+  - デスクトップ（`C:\Users\soroe\OneDrive\デスクトップ\EdgeTTS 再起動.lnk`）を作成（`wscript.exe` → `再起動.vbs`、アイコン `shell32.dll,238`）。
+  - `再起動.vbs` の再起動動作および `http://127.0.0.1:5055/health`（`version: "1.4-script-dist"`）の正常応答を確認済み。
+- **[2026-12-07 00:36] Superwhisper_VoiceTrigger（音声＆マウスホイール操作トリガー）完成・1・2号機共有マスター同期**:
+  - ローカル配置: `C:\Users\soroe\A-App\Superwhisper_VoiceTrigger\`（2号機にて実機動作確認済み・`pythonw` 裏常駐稼働中）。
+  - 機能要点: 声（「ロックオン」/「録音」開始、「送信」自動Enter、「停止」確認待ち→確認後「送信」/「キャンセル」）、マウスホイール押し込み専用トグル（Win32 `WH_MOUSE_LL`）、手動 `F1` 同期、`performance.json` 完了検知待ち、マイク自動再接続ウォッチドッグ、多重起動防止ミューテックス。
+  - ランチャー一式: `起動.vbs`（画面なし）/ `停止.vbs` / `再起動.vbs` / `起動.bat`（確認用）/ `初回セットアップ.bat`（`vosk`, `sounddevice`, `keyboard`, `vosk-model-small-ja-0.22` 自動導入）/ `使い方メモ.txt`。
+  - Drive共有マスター: `ツール＆アプリ（ローカル単体版）\Superwhisper_VoiceTrigger.zip` および `20261207_Superwhisper_VoiceTrigger_完全安定動作版(1・2号機共通マスター).zip` 作成済み。
+  - 完了ログ: `20261207_0036_- Superwhisper_VoiceTrigger_音声＆ホイールトリガー完成・1・2号機共有マスター同期.txt` 出力済み。
+  - **[2026-12-07 00:41] スタートアップ登録完了**: 2号機PCの Windows スタートアップへ `Superwhisper_VoiceTrigger.lnk`（`wscript.exe` → `起動.vbs`）を登録し、`初回セットアップ.bat` の自動登録＋`スタートアップ解除.bat` を共通マスターZIPへ反映済み。
+  - **[2026-12-07 01:00] Tampermonkey 3種 × 音声＆Space 一時停止／再開連携完了**:
+    - `EdgeTTS_LocalServer/server.py` へ `/tts-control`・`/tts-control/poll` を追加。
+    - Tampermonkey 3種（`GeminiManager` v14.6.18.42 / `ChatGPTManager` v14.6.18.49 / `GoogleAISearchManager` v3.10.14）へ `Space` キー一時停止・再開＆口パク動画同期およびサーバー制御ポーリングを実装（`_確定版配信`＋版数 `.txt` 同期済）。
+    - `Superwhisper_VoiceTrigger` へ待機中の「ストップ／停止／一時停止」→ pause、「再開／再生」→ resume、「ロックオン／録音／ホイール押し／F1」開始時の読み上げ自動一時停止を追加し、両ツールの共有マスターZIPを更新済み。
+  - **[2026-12-07 01:16] 方針整理（干渉防止・Space専用化）**: 音声でのTampermonkey停止は「ロックオン」との干渉を避けるため撤去し、Tampermonkey 3種（v14.6.18.43 / v14.6.18.50 / v3.10.15）は **`Space` キー一時停止／再開のみ**、音声＆ホイールトリガーは **Superwhisper 専用** としてシンプル化・共有マスター再同期完了。
+  - **[2026-12-07 01:27] 別PC（GRTX-NO3）への同期・セットアップ完了**:
+    - Drive 共有マスター `Superwhisper_VoiceTrigger.zip` を `C:\Users\soroe\A-App\Superwhisper_VoiceTrigger\` へ展開済み。
+    - Python 3.14 環境へ `vosk`, `sounddevice`, `keyboard` および日本語モデル `vosk-model-small-ja-0.22` を導入し、Windows スタートアップ（`Superwhisper_VoiceTrigger.lnk`）へ登録完了。
+    - Superwhisper 側の `toggleRecordingShortcut: "F1"` を確認し、`pythonw` によるバックグラウンド常駐起動と `voice_trigger.log` での【待機中】到達（使用マイク：`マイク (USB PnP Audio Device)`）を検証完了。
+  - **[2026-12-07 01:34] 「ロックオン」認識救済（「六甲」追加）＆ Win32 SendInput 化**: `voice_trigger.py` の `START_WORDS` へ Vosk 聞き違い上位の「六甲」を追加、キー送信を Win32 `SendInput` へ切替、完了待機上限を 20秒→10秒へ短縮し、共有マスターZIPを再同期済み。
+  - **[2026-12-07 01:37] GRTX-NO3 側 Superwhisper プロンプト除外設定＆ 01:34 最新版同期完了**:
+    - Superwhisper カスタムモード6種（`Superwhisper 文字起こし` / `Gemini` / `Chat GPT` / `Claude Sonnet` / `Grok` / `Llama`）のプロンプトへ、文末の音声操作コマンド（「送信」「停止」「ストップ」「キャンセル」）除外ルールを追記・バックアップ保存のうえ再起動反映完了。
+    - Drive 共有マスター `Superwhisper_VoiceTrigger.zip`（01:34更新版：`六甲` 追加 / `SendInput` 化 / 10秒待機）もローカルへ反映し、`pythonw` 再起動・待機到達を確認済み。
+  - **[2026-12-07 01:48] ハイブリッド認識（通常辞書＋コマンド特化文法）導入による「ストップ／停止／ロックオン」聞き違い解消**:
+    - `voice_trigger.py` にコマンド特化 `KaldiRecognizer`（`ロックオン`/`録音`/`送信`/`停止`/`ていし`/`ストップ`/`キャンセル`/`[unk]`）を並列実装し、通常モデルで `トップ`/`てし`/`ロッカー` へ聞き違えるケースを救済（実録音6件の検証で全コマンド100%検知・誤爆0件を確認）。
+    - 稼働プロセス（PID `7268`）再起動・待機確認および Drive 共有マスター `Superwhisper_VoiceTrigger.zip` 更新完了。
+  - **[2026-12-07 08:26] 別PC（RTX-NO2PC）への同期・セットアップ完了**:
+    - Drive 共有マスター `Superwhisper_VoiceTrigger.zip`（01:48 ハイブリッド認識最新版）を `C:\Users\soroe\Documents\A-App\Superwhisper_VoiceTrigger\` へ展開済み。
+    - Python 3.14.3 環境へ `vosk` / `sounddevice` / `keyboard` および日本語モデル `vosk-model-small-ja-0.22` を導入し、Windows スタートアップ（`Superwhisper_VoiceTrigger.lnk`）へ登録完了。
+    - Superwhisper 側の `toggleRecordingShortcut: "F1"` 確認に加え、カスタムモード6種（`Superwhisper 文字起こし` / `Gemini` / `Chat GPT` / `Claude Sonnet` / `Grok` / `Llama`）へ文末の音声操作コマンド（「送信」「停止」「ストップ」「キャンセル」）除外ルールを追記・バックアップ保存のうえ再起動反映完了。
+    - `pythonw`（PID `21960`）による常駐稼働と `voice_trigger.log` での【待機中】到達（使用マイク：`マイク (Realtek(R) Audio)`、ホイール押し有効）を確認済み。
+  - **[2026-12-07 08:46] CoreAudio 実録音状態自動同期＆状態逆転防止の実装（共有マスター反映）**:
+    - `voice_trigger.py` へ `SuperwhisperMicMonitor`（Windows CoreAudio `IAudioSessionManager2` 純粋 `ctypes` 監視、`preferences.json` の `disableMicrophoneBetweenSessions` 参照＋張り付き自己防衛ガード付き）を追加。
+    - 連続操作・タイムアウト・手動 `F1` 併用時に Superwhisper 本体の録音状態とトリガー状態がズレて「ロックオン」「ストップ」が効かなくなる問題を解消（0.35秒稼働検知で【録音中】同期、2.5秒猶予後1.5秒停止検知で【待機中】自動復帰、開始／停止時の重複 `F1` 自動スキップ）。
+    - `START_WORDS` へ `ろっくおん`/`ロッコン`、`STOP_ONLY_WORDS` へ `すとっぷ` を補強し、単体テスト全5シナリオ＋実機 CoreAudio 100回監視（0.162秒）合格後、Drive 共有マスター `Superwhisper_VoiceTrigger.zip` を更新済み。
+  - **[2026-12-07 08:54] `[unk]` 救済強化＆エッジ検出 CoreAudio 同期＆デスクトップ再起動ショートカット作成**:
+    - 特化認識 (`_match_cmd_grammar_start` / `_match_cmd_grammar_confirm`) が前後の `[unk]` により `endswith` 不発となっていた問題を `[unk]` 除去＋部分一致へ修正し、録音末尾の単発 `[unk]` 救済および `START_WORDS`（`六今` 含む）補強を実施。
+    - CoreAudio 監視を停止後の `Inactive` 確認（立ち上がりエッジ検出：`mic_need_inactive_reset`）方式へ改め、確認待ち直後のマイク残り火による誤同期と4秒自動無効化バグを解消。
+    - 実音声 WAV 5件（`1796600950` / `1796601007` / `1796600871` / `1796600656` / `1796600700`）のリプレイ＋エッジ検出テスト全件合格を確認し、Drive 共有マスター `Superwhisper_VoiceTrigger.zip` を更新済み。
+    - RTX-NO2PC のデスクトップへ `Superwhisper 音声トリガー再起動.lnk`（`wscript.exe` → `再起動.vbs`、アイコン `shell32.dll,238`）を作成済み。
+    - 【2026-12-07 追記】自宅PCの最新エクスポートデータ（NeeView44.1-20261205.nvzip）から未登録差分（珍奇植物・多肉植物関連のブックマーク+4件／プレイリスト+20件）をマージ反映完了（ブックマーク計20件、プレイリスト計56件）。
+  - **[2026-12-07 10:19] 開始合言葉3種追加（「ウィスパー」「スタンバイ」「ボイス」）＆複合語誤爆除外ガード実装**:
+    - `START_WORDS` およびコマンド特化文法 (`_CMD_GRAMMAR_WORDS`) へ「ウィスパー」「スタンバイ」「ボイス」を追加し、`CONFIRM_SEND_WORDS` へ「エンダー」を追加（`使い方メモ.txt` も更新）。
+    - `START_EXCLUDE_WORDS`（`スーパーウィスパー` / `スーパーウイスパー` / `ボイスボックス` / `ボイスチャット` / `ボイスメモ` 等）および特化認識側複合語チェック (`_is_excluded_cmd_start`) を導入し、通常会話の複合語による誤爆を除外。
+    - テスト全5項目（5ワード両認識発火・複合語除外・分割除外＆直後再トリガー・確認待ち`エンダー`・実WAVリプレイ）合格後、Drive 共有マスター `Superwhisper_VoiceTrigger.zip` を更新済み。
+  - **[2026-12-07 10:26] 自宅PC（2号機 / GRTX-NO3）同期用：再起動ショートカット標準化＆完全安定マスター更新**:
+    - `初回セットアップ.bat`（CP932）の `[3/4]` へデスクトップショートカット **`Superwhisper 音声トリガー再起動.lnk`**（`wscript.exe` → `再起動.vbs`、アイコン `shell32.dll,238`）の自動作成を追加し、テスト検証完了。
+    - Drive 共有マスター `Superwhisper_VoiceTrigger.zip` および `20261207_Superwhisper_VoiceTrigger_完全安定動作版(1・2号機共通マスター).zip` の両方を最新安定版へ同期済み。
+    - 完了ログ `20261207_1026_- Superwhisper_VoiceTrigger_事務所同期・CoreAudio同期・開始ワード拡張・再起動ショートカット標準化完了.txt` を出力済み。
+    - **【自宅PC向け申し送り】**: 自宅PCへ戻ったら最新 ZIP を展開して `初回セットアップ.bat` を実行（またはデスクトップへ `Superwhisper 音声トリガー再起動.lnk`（アイコン `shell32.dll,238`）を作成して再起動）すれば、事務所PCと完全同一環境（5系統開始ワード＋除外ガード＋CoreAudio同期＋再起動ショートカット）になる。
+  - **[2026-12-07 10:46] 「ボイス」→「ボイスオン」変更＆文字起こし完了待機上限 20秒化（共有マスター同期）**:
+    - 読み上げ中の単体「ボイス」での誤起動を解消するため、開始ワードおよび特化文法 (`"ボイス オン"`) を **`ボイスオン`**（救済：`ボイス音` / `ぼいすおん`）へ変更。
+    - 実測で文字起こし完了まで 10.20秒かかったケースにより確認待ち移行前にタイムアウトし「送信」が無効化されていた問題を解消するため、`WAIT_FOR_PASTE_TIMEOUT` を `10.0秒 → 20.0秒` へ延長し、`CONFIRM_SEND_WORDS` に `投信` / `とうしん` / `増進` / `ぞうしん` / `そうし` を補強。
+    - 実音声リプレイ（`1796607807` の「ボイスオン」検知 / `1796607636` の前半単体「ボイス」完全スルー）合格後、Drive 共有マスター 2種を更新済み。
+  - **[2026-12-07 13:15] チャット入力欄自動フォーカス＆Google AI Studio送信アシスト追加（共有マスター同期）**:
+    - `VoiceTriggerChatAssist.user.js` を新規作成（`Superwhisper_VoiceTrigger` 同梱＋`05_Tampermonkey\_確定版配信\` 配置）。Chrome 複数プロフィール対応で AI Studio（サイドバー含む）／Gemini／ChatGPT／Google AI 検索の入力欄へタブ切替・トリガー時に自動フォーカスし、AI Studio の `"submit"` 時は送信/実行ボタンを自動押下する。
+    - `voice_trigger.py` に `ChatAssistBridge` (`127.0.0.1:5056`) を追加し、録音開始・手動 `F1`・貼り付け直前の前面自動フォーカス（ブラウザ：`"focus"`、Antigravity：`Ctrl+Alt+F12`）、および AI Studio 前面時の送信ルーティング（Tampermonkey ボタンクリック → 未応答時 `Ctrl+Enter` フォールバック）を実装。
+    - `C:\Users\soroe\AppData\Roaming\Antigravity\User\keybindings.json` へ `ctrl+alt+f12` → `antigravity.agentSidePanel.focus` を登録済み。
+    - 構文検証（`py_compile` / `node --check`）・HTTP/Ack・送信/フォーカスルーティング・開始ワード/除外ワード・CoreAudio 監視の全テスト合格後、共有マスター ZIP 2種・`使い方メモ.txt`・完了ログ（セクション6追記）を同期完了。
+  - **[2026-12-07 13:36] 既存Tampermonkey 4本本体への自動フォーカス統合＆AI Studio v4.7統合**:
+    - 別スクリプト運用を廃止し、既存の `GeminiManager` (`14.6.18.44`)・`ChatGPTManager` (`14.6.18.51`)・`GoogleAISearchManager` (`3.10.16`)・`Google AI Studio チャット文字サイズ自動切り替え（AI Studio専用・Gemini干渉解消版）` (`4.7` / `AIStudioChatAssist.user.js`) 本体へ自動フォーカス＆ブリッジ連携を直接統合。
+    - Chrome タブ切替時の `visibilitychange` が `document.hasFocus()` 未定着時点で発火して取りこぼす問題を解消（`!document.hidden` ベースでリトライフォーカス＋`window.focus()`＋SPA 遷移フック）。
+    - `voice_trigger.py` `/poll` へ前面ウィンドウ情報 (`fg_exe`, `fg_title`) を追加し、`_確定版配信/*.user.js` の配信および AI Studio 送信ボタンリトライ押下に対応。共有マスター ZIP 2種（10ファイル構成）を更新完了。
+  - **[2026-12-07 14:01] Antigravity ヘッダークリック/切替UIAフォーカス＆【確認待ち】IME編集Enter維持追加**:
+    - Antigravity 2.0 デスクトップアプリ（Electron製）の仕様に合わせて Windows UI Automation (`WindowsUIAFocusHelper`) を実装。ウィンドウ切替・上部ヘッダークリック/ドラッグ解放時・録音開始時にチャット入力欄を直接検出してフォーカスするよう対応。
+    - 【確認待ち】中のテキスト修正で日本語 IME 変換確定 `Enter` / `Shift+Enter` / AI Studio 単体 `Enter` を押した際に待機中へ誤解除されていた問題を解消（非修飾編集キー入力から 25秒以内の `Enter` や改行・AI Studio 通常 `Enter` は `[確認維持]` で維持＋期限延長し、カーソル移動後の声「送信」が確実に通るよう修正）。
+    - 全 8 テスト（UIAライブテスト・Antigravityヘッダー/切替・IME Enterガード・Bridge・AI Studio送信等）合格後、共有マスター ZIP 2種・`使い方メモ.txt`・完了ログ（セクション8）を更新同期完了。
+    - 【自宅PC再現手順確定 (14:07)】 20261207_1026_- Superwhisper_VoiceTrigger_...txt 第9項へ「ZIP展開＋起動＋Chromeプロフィール別4本更新（AIStudioChatAssist v4.7含む）＋実機稼働確認済みチェックリスト」を追記完了。自宅PC再開時は同ログ＋進捗マップ参照で即同一構成を再現可能。
+- **[2026-12-07 18:22] Superwhisper_VoiceTrigger 2号機PC 最新マスター同期＆デスクトップ再起動ショートカット作成完了**:
+  - 旧 `voice_trigger.py` (PID `7268`) を停止し、Drive 最新マスター（`Superwhisper_VoiceTrigger.zip` 2026-12-07 14:00版）を `C:\Users\soroe\A-App\Superwhisper_VoiceTrigger` へ上書き展開（`EdgeTTS_LocalServer` は全8ファイル SHA256 一致・最新確認済、Superwhisper カスタムモード6種もコマンド除外ルール適用済を確認）。
+  - デスクトップへ `C:\Users\soroe\OneDrive\デスクトップ\Superwhisper 音声トリガー再起動.lnk`（`wscript.exe` → `再起動.vbs`、アイコン `shell32.dll,238`）を作成。
+  - `%APPDATA%\Antigravity\User\keybindings.json` へ `ctrl+alt+f12` (`antigravity.agentSidePanel.focus`) を登録。
+  - `再起動.vbs` で起動し、`voice_trigger.log` にて5系統開始ワード（`ロックオン / 録音 / ウィスパー / スタンバイ / ボイスオン`）・`状態自動同期 : 有効 (CoreAudio)`・`UIオートフォーカス: 有効 (Windows UIA)`・`入力欄アシスト : 有効 (http://127.0.0.1:5056)`・`【待機中】` 到達（PID `5760`）、および `127.0.0.1:5056/poll` と `127.0.0.1:5055/health` の正常応答を確認。
+- **[2026-12-07 18:50] Superwhisper_VoiceTrigger 2号機PC デスクトップ停止ショートカット作成完了**:
+  - デスクトップへ `C:\Users\soroe\OneDrive\デスクトップ\Superwhisper 音声トリガー停止.lnk`（`wscript.exe` → `停止.vbs`、アイコン `shell32.dll,27`）を作成。
+  - `停止.vbs` での完全停止（稼働プロセス 0 件）および `再起動.vbs` での再起動復帰（`【待機中】` 到達、`127.0.0.1:5056/poll` `200 OK`）を検証完了。
+- **[2026-12-07 18:56] Superwhisper_VoiceTrigger 手動F1停止後の【確認待ち】移行修正＆確認待ち保護延長**:
+  - 原因と修正: `voice_trigger.log`（`18:52:52`）より、手動 `F1` 停止時に `STATE_IDLE` へ直行していたため、その後の修正後に「送信」と言っても無視されていた不具合を修正。`stop_recording_and_wait(..., send_f1=False)` を導入し、手動 `F1` 停止時も `performance.json` 完了後に `STATE_CONFIRM_WAIT` へ移行するよう改修。
+  - あわせて `CONFIRM_IME_EDIT_GUARD_SECONDS` を `25.0s → 60.0s` へ延長し、確認待ち中のマウスクリック時にも期限（120s）を更新、さらに2回目ホイール押し切替用フラグ `WHEEL_STOP_CANCELS`（初期値 `False`）を準備。
+  - 検証: `py_compile` 合格・単体テスト全3ケース合格（手動F1停止→確認待ち→送信／IME Enter 40秒後維持／`WHEEL_STOP_CANCELS`）・実機 `127.0.0.1:5056/poll` `200 OK` 確認。Drive 共有マスター `Superwhisper_VoiceTrigger.zip` も同期済み。
+- **[2026-12-07 19:00] Superwhisper_VoiceTrigger 2回目ホイール押し＝キャンセル化＆1号機同期用マスター更新**:
+  - `voice_trigger.py` の `WHEEL_STOP_CANCELS = True` を有効化（録音中の2回目ホイール押しで `Esc` キャンセルしパネル・文字を残さない仕様へ変更）、`使い方メモ.txt`・コンソール表示も同期。
+  - `初回セットアップ.bat`（CP932）へデスクトップ `Superwhisper 音声トリガー停止.lnk`（`shell32.dll,27`）自動作成を追加し、Drive 共有マスター 2種（`Superwhisper_VoiceTrigger.zip` / `20261207_Superwhisper_VoiceTrigger_完全安定動作版(1・2号機共通マスター).zip`）を更新済み。
+  - 検証: `py_compile` 合格・単体テスト（ホイール開始→2回目キャンセル `esc`・手動 `F1` 停止→確認待ち→送信）合格・実機 `127.0.0.1:5056/poll` `200 OK` 確認。
+  - **【1号機同期用メモ】**: 1号機でも Drive の最新 `Superwhisper_VoiceTrigger.zip` を上書き展開し、`初回セットアップ.bat`（または `再起動.vbs` ＋デスクトップ停止ショートカット追加）を実行すれば 2号機と完全同一仕様（第10項追記済み）になります。

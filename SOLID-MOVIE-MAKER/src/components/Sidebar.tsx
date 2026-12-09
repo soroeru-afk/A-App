@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Folder, Plus, Edit2, Trash2, Clapperboard, ChevronUp, ChevronDown, GripVertical } from 'lucide-react';
-import { Category, VideoInfo, Language } from '../types';
+import { Category, VideoInfo, Language, Theme } from '../types';
 import { t } from '../translations';
 
 interface SidebarProps {
@@ -18,6 +18,7 @@ interface SidebarProps {
   onResizeStart: (e: React.MouseEvent) => void;
   lang: Language;
   actionToast?: { message: string; isError?: boolean } | null;
+  theme?: Theme;
 }
 
 export default function Sidebar({
@@ -35,6 +36,7 @@ export default function Sidebar({
   onResizeStart,
   lang,
   actionToast,
+  theme = 'onyxblack',
 }: SidebarProps) {
   const txt = t(lang).sidebar;
 
@@ -95,7 +97,7 @@ export default function Sidebar({
             <span>00</span>
             <span className="uppercase">{txt.systemStatus}</span>
           </div>
-          <div className="border border-border-main p-2 bg-base-bg font-mono text-xs flex flex-col gap-1">
+          <div className={`border border-border-main p-2 font-mono text-xs flex flex-col gap-1 ${(theme === 'paper' || theme === 'paperlight' || theme === 'gray') ? 'bg-white' : 'bg-base-bg'}`}>
             <div className="flex justify-between items-center text-[11px]">
               <span className="text-text-dim">{txt.totalVideos}</span>
               <span className="font-bold text-text-bright">{totalVideos}</span>
@@ -120,7 +122,7 @@ export default function Sidebar({
 
             <button
               onClick={onAddCategory}
-              className="w-full py-1 mb-2 border border-border-main hover:bg-base-bg flex items-center justify-center gap-1.5 text-xs transition-colors text-text-normal bg-panel-bg"
+              className={`w-full py-1 mb-2 border border-border-main flex items-center justify-center gap-1.5 text-xs transition-colors text-text-normal ${(theme === 'paper' || theme === 'paperlight' || theme === 'gray') ? 'bg-white hover:bg-neutral-100' : 'bg-panel-bg hover:bg-base-bg'}`}
             >
               <Plus size={12} />
               <span>{txt.newCategoryDefault}</span>
@@ -133,16 +135,32 @@ export default function Sidebar({
                 style={{ fontSize: `${listSize}px` }}
                 className={`flex items-center gap-2 px-2 py-1.5 text-left transition-colors ${
                   activeCategoryId === null
-                    ? 'bg-border-main text-text-bright font-bold'
-                    : 'text-text-normal hover:bg-base-bg'
+                    ? (theme === 'paper'
+                        ? 'bg-[#D95430] text-white font-bold border border-[#c24523] shadow-xs'
+                        : (theme === 'paperlight' || theme === 'gray')
+                          ? 'bg-[#171717] text-white font-bold border border-[#171717] shadow-xs'
+                          : 'bg-border-main text-text-bright font-bold')
+                    : (theme === 'paper' ? 'text-text-normal hover:bg-white/60' : 'text-text-normal hover:bg-base-bg')
                 }`}
               >
                 <Clapperboard
                   size={Math.max(12, listSize - 2)}
-                  className={activeCategoryId === null ? 'text-text-bright' : 'text-text-dim shrink-0'}
+                  className={
+                    activeCategoryId === null
+                      ? ((theme === 'paper' || theme === 'paperlight' || theme === 'gray') ? 'text-white' : 'text-text-bright')
+                      : 'text-text-dim shrink-0'
+                  }
                 />
                 <span className="truncate">{txt.allData}</span>
-                <span className="ml-auto text-[10px] text-text-dim shrink-0">{totalVideos}</span>
+                <span
+                  className={`ml-auto text-[10px] shrink-0 ${
+                    activeCategoryId === null && (theme === 'paper' || theme === 'paperlight' || theme === 'gray')
+                      ? 'text-white bg-black/20 px-1 py-0.2 rounded-xs border border-white/30 font-bold'
+                      : 'text-text-dim'
+                  }`}
+                >
+                  {totalVideos}
+                </span>
               </button>
 
               {/* Category List with Up/Down and Edit/Delete */}
@@ -156,8 +174,12 @@ export default function Sidebar({
                     style={{ fontSize: `${listSize}px` }}
                     className={`flex items-center gap-1.5 px-1.5 py-1 text-left group/item cursor-pointer transition-colors ${
                       isActive
-                        ? 'bg-border-main text-text-bright font-bold'
-                        : 'text-text-normal hover:bg-base-bg'
+                        ? (theme === 'paper'
+                            ? 'bg-[#D95430] text-white font-bold border border-[#c24523] shadow-xs'
+                            : (theme === 'paperlight' || theme === 'gray')
+                              ? 'bg-[#171717] text-white font-bold border border-[#171717] shadow-xs'
+                              : 'bg-border-main text-text-bright font-bold')
+                        : (theme === 'paper' ? 'text-text-normal hover:bg-white/60' : 'text-text-normal hover:bg-base-bg')
                     }`}
                     onClick={() => onSelectCategory(cat.id)}
                   >
@@ -187,7 +209,11 @@ export default function Sidebar({
                     {/* Folder Icon (Industrial Monochrome Outline) */}
                     <Folder
                       size={Math.max(12, listSize - 2)}
-                      className={isActive ? 'text-text-bright shrink-0' : 'text-text-dim shrink-0'}
+                      className={
+                        isActive
+                          ? ((theme === 'paper' || theme === 'paperlight' || theme === 'gray') ? 'text-white shrink-0' : 'text-text-bright shrink-0')
+                          : 'text-text-dim shrink-0'
+                      }
                     />
 
                     {/* Category Name or Inline Edit */}

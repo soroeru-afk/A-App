@@ -10,7 +10,7 @@ import { checkServerStatus } from './utils/playerLauncher';
 export default function App() {
   const [theme, setTheme] = useState<Theme>(() => {
     const saved = localStorage.getItem('knav_theme');
-    if (saved === 'paperlight' || saved === 'onyxblack') return saved as Theme;
+    if (saved === 'paperlight' || saved === 'onyxblack' || saved === 'gray' || saved === 'paper') return saved as Theme;
     return 'onyxblack';
   });
 
@@ -170,6 +170,20 @@ export default function App() {
   useEffect(() => {
     localStorage.setItem('knav_theme', theme);
     document.documentElement.setAttribute('data-theme', theme);
+
+    // Dynamic meta theme-color sync for browser header/titlebar (matching theme background)
+    let themeColorHex = '#050505'; // default onyxblack
+    if (theme === 'paperlight') themeColorHex = '#ffffff';
+    else if (theme === 'gray') themeColorHex = '#c7c7c7';
+    else if (theme === 'paper') themeColorHex = '#F2EFE6';
+
+    let metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (!metaTheme) {
+      metaTheme = document.createElement('meta');
+      metaTheme.setAttribute('name', 'theme-color');
+      document.head.appendChild(metaTheme);
+    }
+    metaTheme.setAttribute('content', themeColorHex);
   }, [theme]);
 
   useEffect(() => {
@@ -480,6 +494,7 @@ export default function App() {
         sidebarWidth={sidebarWidth}
         onResizeStart={handleResizeStart}
         actionToast={actionToast}
+        theme={theme}
       />
 
       {/* Main Content Area */}
@@ -506,6 +521,7 @@ export default function App() {
 
         {/* Ingestion & Folder Scan Section */}
         <DataRegistration
+          theme={theme}
           lang={lang}
           categories={categories}
           onAddBatchVideos={handleAddBatchVideos}
@@ -514,6 +530,7 @@ export default function App() {
 
         {/* Movie Database Table */}
         <VideoList
+          theme={theme}
           lang={lang}
           videos={displayedVideos}
           categories={categories}

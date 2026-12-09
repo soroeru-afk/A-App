@@ -24,7 +24,7 @@ export type VideoInfo = {
 export type SortField = 'order' | 'title' | 'category' | 'format' | 'date';
 export type SortOrder = 'asc' | 'desc';
 
-export type Theme = 'onyxblack' | 'paperlight';
+export type Theme = 'onyxblack' | 'paperlight' | 'gray' | 'paper';
 export type Language = 'en' | 'ja';
 export type PreferredPlayer = 'potplayer' | 'kmplayer' | 'auto';
 export type ConnectionStatus = 'connected' | 'disconnected' | 'connecting';
