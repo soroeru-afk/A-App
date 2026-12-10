@@ -928,6 +928,15 @@
 
 ▼ 00. SOLID DESKTOP IMAGE VIEWER (デスクトップ・イメージビューアー)
 ------------------------------------------------------------------------
+【進行】 (2026-12-10 20:47)
+[x] エクスプローラー「A→Z（名前昇順） / Z→A（名前降順）」自然順ソートボタン追加 (src/components/CategoryExplorer.tsx):
+1. 【A→Z / Z→A ボタン配置と動作仕様】
+   - 既存の「↑↓ 反転」ボタン右隣に「A→Z」および「Z→A」ボタンを追加。
+   - 未選択時は現在フォルダー内の全フォルダー＆全データセットを名前順（昇順/降順）に並べ替えて保存。
+   - 2件以上選択時はチェックを入れた項目のみを対象に、未選択項目の位置（スロット）を保ったまま自然順ソート（大文字小文字区別なし・数値 1, 2, 10 順）で並べ替え、IndexedDB ＆左サイドバー表示順へ即時反映。
+
+
+
 【進行】 (2026-12-10 16:05)
 [x] Prompt Inspector リサイズ枠サイズの維持・保存＆開き直し時中央リセット対応:
 1. 【リサイズ枠サイズ維持＆表示位置中央リセット (PromptInspectorModal.tsx)】
@@ -1991,6 +2000,16 @@ avicon.ico, pwa-icon.jpg を生成・適用）。
         - DreamShaperXL_Lightning.smproj : Steps 10 / CFG Scale 1.5 / 832x1216 / Sampler euler_ancestral / Scheduler normal
         - NovaRealityXL.smproj           : Steps 21 / CFG Scale 5.0 / 832x1216 / Sampler euler_ancestral / Scheduler normal
         - SDXL.smproj                    : Steps 21 / CFG Scale 5.0 / 832x1216 / Sampler euler_ancestral / Scheduler normal
+<<<<<<< HEAD
+=======
+  【完了・共有基盤構築】進捗 (2026-12-10 17:34)
+    [x] Google Drive 共有専用フォルダを作成し、1号機・2号機・事務所PC共通で入れ替え共有できる初期値プロジェクト3種（添付最新設定準拠）を配備：
+        保存先: G:\マイドライブ\00_AI-SEARCH\00_AIエージェント専用\06_画像生成関連\Stability Matrix\Projects（共有用）\
+        - DreamShaperXL_Lightning.smproj : Steps 8  / CFG Scale 1.50 / 1152x896 / Euler Ancestral / Normal / HiresFix・Upscaler OFF
+        - NovaRealityXL.smproj           : Steps 20 / CFG Scale 5.00 / 832x1216 / Euler Ancestral / Normal / HiresFix・Upscaler OFF
+        - SDXL.smproj                    : Steps 20 / CFG Scale 5.00 / 832x1216 / Euler Ancestral / Normal / HiresFix・Upscaler OFF
+    [x] 同フォルダ内に1クリック入れ替え用バッチ（1_DriveからこのPCへ取り込む.bat / 2_このPCの変更をDriveへ保存.bat・CP932）を配置し、1号機（C:\StabilityMatrix\Data\Projects\）へ反映完了。
+>>>>>>> 00f23c2 (sync: update SOLID-DESKTOP-IMAGE-VIEWER gitlink and progress map for A-Z/Z-A sort)
 
   【完了】進捗 (2026-09-20 11:52)
     [x] 1号機のreForge（Stability Matrix）環境へ、PC2号機のLoRA構成（add-detail-xl, sd_xl_offset, SDXL_FILM_PHOTOGRAPHY, SweatyRealism）および密着/絡み/体位制御LoRA 3種（French_Kiss, Intimate_Kiss, Couples_Intimate_Pose）の計7ファイルをダウンロード・配置完了。
@@ -3888,3 +3907,8 @@ pm run build 通過後、-SOLID-STUDIO-AI-SEARCH の main ブランチ（76e5f6d
   - 【Superwhisper_VoiceTrigger (voice_trigger.py)：待機中「おいしそうだよねー」誤起動修正】(2026-12-10):
     - 原因特定（実ログ検証）: 「おいしそうだよねー」(8文字)や「王者ねー」(4文字)といった短い雑談時に、特化認識が「ボイスオン」へ誤分類した際、_can_trigger_cmd_start 内の「通常認識が10文字以下なら中身を問わず起動する」無条件抜け道(len(std_ref)<=10)と「帽子」等の緩い同音リストがバッティングし誤起動していた。
     - 修正: 10文字以下の無条件通過ルートを撤廃し、通常認識側に別の日本語が入っている場合は同音照合一致時のみ起動許可へ厳格化（「帽子」「ボーイさん」「ボストン」も削除）。テスト・GDrive ZIP同期完了。
+<<<<<<< HEAD
+=======
+  - **[2026-12-10 17:55] GRTX-NO3（自宅PC・2号機）へ 2026-12-10 最新マスター同期完了**:
+    - Drive 最新マスター `Superwhisper_VoiceTrigger.zip`（2026-12-10 11:19版、`voice_trigger.py` 125,296 bytes）を `C:\Users\soroe\A-App\Superwhisper_VoiceTrigger\` へ同期展開し、`py_compile`・実モデル全4テスト・`起動.vbs` 常駐再起動・`http://127.0.0.1:5056/poll` `200 OK` を確認済み。
+>>>>>>> 00f23c2 (sync: update SOLID-DESKTOP-IMAGE-VIEWER gitlink and progress map for A-Z/Z-A sort)
