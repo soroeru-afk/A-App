@@ -928,6 +928,24 @@
 
 ▼ 00. SOLID DESKTOP IMAGE VIEWER (デスクトップ・イメージビューアー)
 ------------------------------------------------------------------------
+【進行】 (2026-12-10 15:42)
+[x] Prompt Inspector（画像プロンプト詳細解析＆簡易編集モーダル）実装＆初期画像サイズ 375px 変更:
+1. 【Prompt Inspector（画像プロンプト・詳細解析モーダル）】
+   - フルスクリーン画面右側のダウンロードボタン直上のアイコン（または I キー）から開閉可能。
+   - PNG / JPEG / WebP の内部メタデータを直接読み込み、Stability Matrix / A1111 / Forge / ComfyUI / SwarmUI / NovelAI 等のポジティブ・ネガティブプロンプトおよび生成パラメータ（Model / Sampler / Steps / CFG Scale / Seed / 解像度・容量）を表示。
+2. 【モーダル操作・表示機能 (PromptInspectorModal.tsx)】
+   - ヘッダーのドラッグ移動（見切れ防止付き）、ヘッダークリックでのバー折りたたみ／展開、右下ハンドルでのリサイズ、開き直し時の位置リセットに対応。
+   - 左側にプロンプト編集・閲覧エリア、右側に生成情報サイドバーを配置（サイドバーワンタッチ非表示対応）。
+   - WHITEBOARD モード（テキストエリアのみ白背景・黒文字、テーマ変更時も維持）を搭載。
+3. 【簡易 Prompt Mixer・コピー機能】
+   - ポジティブ単体 / ネガティブ単体 / ALL（Negative prompt: 直前に破線区切り挿入）/ RAW DATA のワンクリックコピー。
+   - 縦横変換（カンマ区切り1行ずつ縦リスト⇔元の横並び）切替＆そのままコピー対応。
+   - 強調倍率操作（+0.1 / -0.1、+( ) / -( )、選択箇所の ( ) 消去、全体の ( ) 全消去、UNDO / RESET）および強調部分の緑色ハイライト表示。
+4. 【一覧画面の初期サイズ変更】
+   - SQUARE / MASONRY / UNIFORM / LIST のデフォルト画像サイズを 140px から 375px に変更。
+5. 【防衛規定の保持・ビルド検証】
+   - DB_VERSION = 12、PWA固有ID、meta[name="theme-color"] 動的同期、sidebarPosition 永続化を保持し、TS/Viteビルド・Playwright検証・GitHub Pagesデプロイ完了。
+
 【進行】 (2026-12-10 02:54)
 [x] UI非表示設定の自動保存・再現・プルダウン即時プレビュー＆フローティングバー連携実装 (src/App.tsx):
 1. 【UI非表示設定の自動保存と再現（LocalStorage永続化）】
@@ -1952,6 +1970,16 @@ avicon.ico, pwa-icon.jpg を生成・適用）。
 
 ▼ 12. Stable Diffusion & Stability Matrix
 ------------------------------------------------------------------------
+  【完了】進捗 (2026-12-10 09:26)
+    [x] 事務所PC（Stability Matrix / ComfyUI Inference）へ、自宅環境と同一の Lightning 高速生成モデル2種を導入完了：
+        1. DreamShaperXL_Lightning.safetensors (6,939,220,250 bytes) → C:\StabilityMatrix\Data\Models\StableDiffusion\
+        2. sdxl_lightning_4step_lora.safetensors (393,854,592 bytes) → C:\StabilityMatrix\Data\Models\Lora\
+    [x] ComfyUI (extra_model_paths.yaml) および Stability Matrix Inference との共有パス配置・safetensors ヘッダー整合性確認済み。
+    [x] Inference プロジェクト3種（.smproj：C:\StabilityMatrix\Data\Projects\）の設定確認・自宅同期用記録完了（いずれも Prompt・NegativePrompt 空／HiresFix OFF／Seed ランダムで保存済み）：
+        - DreamShaperXL_Lightning.smproj : Steps 10 / CFG Scale 1.5 / 832x1216 / Sampler euler_ancestral / Scheduler normal
+        - NovaRealityXL.smproj           : Steps 21 / CFG Scale 5.0 / 832x1216 / Sampler euler_ancestral / Scheduler normal
+        - SDXL.smproj                    : Steps 21 / CFG Scale 5.0 / 832x1216 / Sampler euler_ancestral / Scheduler normal
+
   【完了】進捗 (2026-09-20 11:52)
     [x] 1号機のreForge（Stability Matrix）環境へ、PC2号機のLoRA構成（add-detail-xl, sd_xl_offset, SDXL_FILM_PHOTOGRAPHY, SweatyRealism）および密着/絡み/体位制御LoRA 3種（French_Kiss, Intimate_Kiss, Couples_Intimate_Pose）の計7ファイルをダウンロード・配置完了。
     [x] 保存先: C:\StabilityMatrix\Data\Models\Lora（reForgeパッケージ models/Lora と自動同期）。
@@ -3838,3 +3866,13 @@ pm run build 通過後、-SOLID-STUDIO-AI-SEARCH の main ブランチ（76e5f6d
       - G:\マイドライブ\00_AI-SEARCH\00_AIエージェント専用\05_Tampermonkey\_確定版配信\GoogleAISearchManager.user.js (v3.10.17)
       - G:\マイドライブ\00_AI-SEARCH\00_AIエージェント専用\05_Tampermonkey\_確定版配信\GeminiManager.user.js (v14.6.18.45)
     - ステータス: 【動作確認OK】カオルさま実機確認完了（AI検索版 v3.10.17 / Gemini版 v14.6.18.45 ともに自動更新後、免責文言の非表示・読み上げ除外ともに正常動作を確認 2026-12-08）。
+
+  - 【Superwhisper_VoiceTrigger (voice_trigger.py)：録音中の誤停止・誤キャンセル根絶アップデート】(2026-12-10):
+    - 原因特定（実ログ検証）: 話している途中に突然画面が閉じる現象の主因として、①コマンド特化認識（16語制限文法）が確定(is_final)時に通常認識との照合なしで即実行していたため、関係ない会話や「ん」等を「キャンセル」「送信」「ストップ」へ誤分類してEsc/F1を発火していた点、②_STD_HOMOPHONESに「でした」「でし」「とっ」「そうし」「キャン」等の日常会話頻出語が混入していた点を特定。
+    - 修正内容:
+      1) _handle_cmd_grammar の録音中・確認待ち双方の is_final 判定でも、通常認識側の直近/部分テキスト（_std_matches_homophone）との二重照合を必須化し、通常認識でコマンド音が聞こえていない誤分類を100%ブロック。
+      2) 日常語誤爆ワード（「でした」「でし」「とっ」「てし」「消し」「そうし」「キャン」）を削除し、「トップ/とっぷ」等の短縮救済語も [unk] 混入時は単発発話のみ許可する安全ガードを追加。
+    - 成果物: C:\Users\soroe\Documents\A-App\Superwhisper_VoiceTrigger\voice_trigger.py ＆ Googleドライブ正マスター Superwhisper_VoiceTrigger.zip 同期・テスト検証済み。
+  - 【Superwhisper_VoiceTrigger (voice_trigger.py)：待機中「おいしそうだよねー」誤起動修正】(2026-12-10):
+    - 原因特定（実ログ検証）: 「おいしそうだよねー」(8文字)や「王者ねー」(4文字)といった短い雑談時に、特化認識が「ボイスオン」へ誤分類した際、_can_trigger_cmd_start 内の「通常認識が10文字以下なら中身を問わず起動する」無条件抜け道(len(std_ref)<=10)と「帽子」等の緩い同音リストがバッティングし誤起動していた。
+    - 修正: 10文字以下の無条件通過ルートを撤廃し、通常認識側に別の日本語が入っている場合は同音照合一致時のみ起動許可へ厳格化（「帽子」「ボーイさん」「ボストン」も削除）。テスト・GDrive ZIP同期完了。
