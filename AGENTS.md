@@ -192,6 +192,14 @@ AI Studioでのプロンプト改修や別端末での再構築の際、過去�
         - 株探（`kabutan.jp` → `株探 (かぶたん) [銘柄: 7203]` / `株探 (かぶたん) - 株式情報`）、Amazon（`amazon.co.jp` → `Amazon.co.jp (アマゾン)` / 商品コード抽出）、Yahoo!ファイナンス、楽天市場、メルカリ等のドメイン知識に基づくスマートな日本語フォールバック（`getSmartFallbackTitle`）を100%維持すること。
    - ブラウザの二重貼り付けバグを防ぐため、`handleUrlPaste` での `e.preventDefault()`、`sanitizeUrl` による二重化URL修復、および `isFetching` による取得中スピナー表示（`<Loader2 ... />`）を100%消去せず維持すること。
 
+4. **【SOLIDシリーズ共通・PWA初回起動時ワイドサイズ自動展開＆白抜きモノトーンアイコン標準規定】**:
+   - Web App Manifest には初期ウィンドウサイズを指定する標準仕様が存在しないため、デスクトップPWAのインストール直後に正方形／縦長寄りの窮屈な既定ウィンドウで開く現象を防ぐ目的で、以下の標準ロジックを組み込むこと（リファレンス実装: `SOLID-JAPAN-GARDEN-STUDIO/src/pwaSupport.tsx`）：
+     ① **適用条件**: デスクトップ環境（`matchMedia('(pointer: fine)').matches` かつ `screen.availWidth >= 1024`）で、`display-mode: standalone`（または `window-controls-overlay`）として起動した際のみ実行する。
+     ② **サイズと配置**: `screen.availWidth` / `availHeight` の約 92%（例: 幅 `1280〜1760px`・高さ `740〜1000px`）を算出し、`availLeft` / `availTop` を考慮して画面中央へ `window.moveTo()` + `window.resizeTo()` で展開する（既にそれ以上に広い／最大化済みの場合は縮小しない）。
+     ③ **Chromium競合対策と2回目以降の尊重**: 起動直後（`0ms` / `150ms` / `450ms`）の3段階リトライでOS側のウィンドウ復元競合を回避した上で、`localStorage` に初回リサイズ済みフラグ（例: `<app-slug>:pwa-initial-sized-v1`）を保存し、2回目以降はユーザーの手動調整サイズを尊重すること。
+     ④ **再インストール時のリセット**: `appinstalled` イベント発火時に同 `localStorage` フラグを自動削除し、アンインストール後の再インストール時も確実に初回ワイドサイズ展開が実行されるようにすること。
+   - **SOLIDシリーズ共通アイコン規格**: アプリアイコンおよびPWAアイコン（`icon.svg` / `pwa-192x192.png` / `pwa-512x512.png` / `pwa-maskable-512x512.png` / `apple-touch-icon.png`）は、原則として **純黒背景（`#000000`）＋白抜き（`#FFFFFF`）の高コントラスト・モノトーンシルエット** で統一すること（`maskable` 用は周囲約14%の安全余白を確保）。
+
 ---
 
 ## 9. A-App/data フォルダ標準整理規格（1号機・2号機共通プロトコル）
