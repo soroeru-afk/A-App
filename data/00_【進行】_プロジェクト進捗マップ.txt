@@ -928,6 +928,10 @@
 
 ▼ 00. SOLID DESKTOP IMAGE VIEWER (デスクトップ・イメージビューアー)
 ------------------------------------------------------------------------
+【進行】 (2026-12-13 20:50)
+[x] JSON出力・JSON読込ボタン表記の統一 (src/components/CategoryExplorer.tsx / src/App.tsx):
+- 一括編集（置換パターン欄）およびサイドバー下部 GENERAL タブ（システム設定・置換パターン欄）のエクスポート／インポートボタン表記を「JSON出力 / JSON読込」（英語表示：EXPORT JSON / IMPORT JSON）へ統一。
+
 【進行】 (2026-12-13 20:11)
 [x] PWA環境JSON書き出しファイル名欠落対策（showSaveFilePicker優先）＆ローカル日時入りファイル名対応 (src/lib/systemConfig.ts / CategoryExplorer.tsx / App.tsx):
 1. 【PWA環境でファイル名が空になる問題への対策】
