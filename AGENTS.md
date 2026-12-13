@@ -193,7 +193,8 @@ AI Studioでのプロンプト改修や別端末での再構築の際、過去�
    - ブラウザの二重貼り付けバグを防ぐため、`handleUrlPaste` での `e.preventDefault()`、`sanitizeUrl` による二重化URL修復、および `isFetching` による取得中スピナー表示（`<Loader2 ... />`）を100%消去せず維持すること。
 
 4. **【SOLIDシリーズ共通・PWA初回起動時ワイドサイズ自動展開＆白抜きモノトーンアイコン標準規定】**:
-   - Web App Manifest には初期ウィンドウサイズを指定する標準仕様が存在しないため、デスクトップPWAのインストール直後に正方形／縦長寄りの窮屈な既定ウィンドウで開く現象を防ぐ目的で、以下の標準ロジックを組み込むこと（リファレンス実装: `SOLID-JAPAN-GARDEN-STUDIO/src/pwaSupport.tsx`）：
+   - **今後の新規ツール作成・PWA化時の必須標準**: 小型UI専用のツールを除き、今後新しく作成・PWA化するすべてのWebツールには、初期状態からこの約90%サイズ自動展開ロジックを標準組み込みすること（既存展開の簡易テンプレート: `SOLID-BLOCKPOSE-STUDIO-BGM-/src/pwaWindowResize.ts`、インストールUI付き完全版: `SOLID-JAPAN-GARDEN-STUDIO/src/pwaSupport.tsx`）。
+   - Web App Manifest には初期ウィンドウサイズを指定する標準仕様が存在しないため、デスクトップPWAのインストール直後に正方形／縦長寄りの窮屈な既定ウィンドウで開く現象を防ぐ目的で、以下の標準ロジックを組み込むこと：
      ① **適用条件**: デスクトップ環境（`matchMedia('(pointer: fine)').matches` かつ `screen.availWidth >= 1024`）で、`display-mode: standalone`（または `window-controls-overlay`）として起動した際のみ実行する。
      ② **サイズと配置**: 上限キャップを設けず、`screen.availWidth` / `availHeight` の約 90%（最低 `1280×740`、モニター有効領域内にクランプ）を算出し、`availLeft` / `availTop` を考慮して画面中央へ `window.moveTo()` + `window.resizeTo()` で展開する（既にそれ以上に広い／最大化済みの場合は縮小しない）。
      ③ **Chromium競合対策と2回目以降の尊重**: 起動直後（`0ms` / `150ms` / `450ms`）の3段階リトライでOS側のウィンドウ復元競合を回避した上で、`localStorage` に初回リサイズ済みフラグ（例: `<app-slug>:pwa-initial-sized-v1`）を保存し、2回目以降はユーザーの手動調整サイズを尊重すること。
