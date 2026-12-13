@@ -928,6 +928,15 @@
 
 ▼ 00. SOLID DESKTOP IMAGE VIEWER (デスクトップ・イメージビューアー)
 ------------------------------------------------------------------------
+【進行】 (2026-12-13 20:11)
+[x] PWA環境JSON書き出しファイル名欠落対策（showSaveFilePicker優先）＆ローカル日時入りファイル名対応 (src/lib/systemConfig.ts / CategoryExplorer.tsx / App.tsx):
+1. 【PWA環境でファイル名が空になる問題への対策】
+   - showSaveFilePicker を優先利用して保存ダイアログへ推奨ファイル名を確実に引き継ぎ（非対応・iframe時は遅延URL解放フォールバック、キャンセル時は保存通知抑制）。
+2. 【日時・時刻入りのわかりやすいファイル名へ変更】
+   - formatLocalFileTimestamp によりローカル年月日時分秒を付与：
+     ・置換パターン書き出し: ImageViewer_Pattern_YYYY-MM-DD_HHMMSS.json
+     ・システム設定書き出し: ImageViewer_SystemConfig_YYYY-MM-DD_HHMMSS.json
+
 【進行】 (2026-12-13 19:49)
 [x] フルスクリーン枠外クリック誤閉鎖防止＆一括編集（BATCH RENAME）強化＆システム設定JSONバックアップ実装:
 1. 【フルスクリーン表示の枠外クリック誤閉鎖を防止 (src/App.tsx)】
