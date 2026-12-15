@@ -2799,6 +2799,12 @@ avicon.ico, pwa-icon.jpg を生成・適用）。
     [x] TypeScript型チェック（npx tsc --noEmit）および Vite本番ビルド検証（6.59s / 0エラー）成功、独立リポジトリ (SOLID-SQUARE-PROMPT-MIXER-) への GitHub (main) プッシュ完了。
     [x] 親リポジトリ (A-App) の gitlink 更新・進捗マップ追記・プッシュ完了。
 
+【完了】進捗 (2026-12-16 01:36)
+    [x] アプリおよびPWAアイコン一式の刷新（v1.2.9）：
+        - ご指定の素材画像（`data/03_素材・メディア/画像素材/PROMPT MIXER.jpeg`）から、PWA・Web用アイコン一式（`pwa-192x192.png` / `pwa-512x512.png` / `pwa-maskable-512x512.png` / `apple-touch-icon.png` / `favicon.png` / `PROMPT MIXER.jpg`）を生成・差し替え完了。
+        - `public/manifest.json` にアプリ固有固定ID（`solid-square-prompt-mixer-app`）および maskable アイコン定義を追加、`index.html` に favicon リンクを追加。
+        - PWAキャッシュを `prompt-mixer-cache-v1.2.9` へ更新し、本番ビルド（12.90s / 0エラー）および独立リポジトリ・親リポジトリへのプッシュ完了。
+
 ▼ SOLID MOVIE MAKER
 ------------------------------------------------------------------------
   【完了】進捗 (2026-10-02 08:46)
