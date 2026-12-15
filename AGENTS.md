@@ -192,6 +192,13 @@ AI Studioでのプロンプト改修や別端末での再構築の際、過去�
         - 株探（`kabutan.jp` → `株探 (かぶたん) [銘柄: 7203]` / `株探 (かぶたん) - 株式情報`）、Amazon（`amazon.co.jp` → `Amazon.co.jp (アマゾン)` / 商品コード抽出）、Yahoo!ファイナンス、楽天市場、メルカリ等のドメイン知識に基づくスマートな日本語フォールバック（`getSmartFallbackTitle`）を100%維持すること。
    - ブラウザの二重貼り付けバグを防ぐため、`handleUrlPaste` での `e.preventDefault()`、`sanitizeUrl` による二重化URL修復、および `isFetching` による取得中スピナー表示（`<Loader2 ... />`）を100%消去せず維持すること。
 
+4. **【SOLID STUDIO AI SEARCH ウィンドウ位置記憶・センタリング保護規定】**:
+   - AI Studioからの修正データ取り込みや別端末での再構築の際、ウィンドウ位置の記憶・配置ロジックを安易な `window.moveTo((availWidth - w)/2, ...)` へ先祖返りさせてはならない（マルチモニタやDPI環境で右端へ偏る原因となる）。
+   - 必ず `src/App.tsx` において、以下の【センタリング＆終了位置永続化ロジック】を100%保持すること：
+     ① 起動時: `localStorage`（`solid_studio_win_x`, `solid_studio_win_y`, `solid_studio_win_w`, `solid_studio_win_h`）に前回の位置・サイズがあればそれを復元し、存在しない場合のみ画面有効領域（`availLeft`, `availTop`）を考慮した安全な中央配置（1280 × 850）を実行する。
+     ② ウィンドウ移動・リサイズ時: `resize` および `beforeunload` イベントにより、最新のウィンドウ座標（X・Y）と寸法（幅・高さ）を自動で `localStorage` に更新・保存し続けること。
+     ③ 検索通信（Groq公式API直接通信 / CORS対応 / APIキー保持）および履歴アーカイブ（JSON/TXT両対応）を絶対に破壊しないこと。
+
 4. **【SOLIDシリーズ共通・PWA初回起動時ワイドサイズ自動展開＆白抜きモノトーンアイコン標準規定】**:
    - **今後の新規ツール作成・PWA化時の必須標準**: 小型UI専用のツールを除き、今後新しく作成・PWA化するすべてのWebツールには、初期状態からこの約90%サイズ自動展開ロジックを標準組み込みすること（既存展開の簡易テンプレート: `SOLID-BLOCKPOSE-STUDIO-BGM-/src/pwaWindowResize.ts`、インストールUI付き完全版: `SOLID-JAPAN-GARDEN-STUDIO/src/pwaSupport.tsx`）。
    - Web App Manifest には初期ウィンドウサイズを指定する標準仕様が存在しないため、デスクトップPWAのインストール直後に正方形／縦長寄りの窮屈な既定ウィンドウで開く現象を防ぐ目的で、以下の標準ロジックを組み込むこと：
