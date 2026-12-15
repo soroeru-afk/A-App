@@ -1,4 +1,4 @@
-進捗マップ／更新日時 2026-12-08 08:43 (火曜日)
+﻿進捗マップ／更新日時 2026-12-15 21:22
 =======================================================================
    00_【進行】_プロジェクト進捗マップ
 =======================================================================
@@ -53,9 +53,9 @@
 ------------------------------------------------------------------------
   ● 開発状態 : 🟢 最新機能反映・安定稼働 (v2最新データ同期完了)
   ● 優先度   : 💤 【低】
-  ● 最終更新 : 2026-12-07
+  ● 最終更新 : 2026-12-15
   ● 開発パス : SOLID-SQUARE-EDITOR/
-  ● PWA対応   : 🟢 完了 (キャッシュv110更新・PWA化済み)
+  ● PWA対応   : 🟢 完了 (キャッシュv113更新・PWA化済み)
   ● 次のアクション / 主要未完了タスク :
      1. バックアップJSONインポート時の「タブマージ＆移動マネージャー（TabMergeModal）」実装完了。
      2. 左右デュアル比較・ワンタッチ切替（localStorage保存）・文字サイズ可変調整（10-24px）・選択枠ズレ防止・スクロールバーテーマ同期を完了。
@@ -65,7 +65,8 @@
      6. 新テーマ2種追加（GRAY / MONO）による全8テーマ化（上4・下4配置）、全テーマ共通サイドバースクロール幅統一完了。
      7. A4印刷レイアウトエディタ＆プレビュー（PrintPreviewModal、複数ページ自動改ページエンジン・2/3/4ページフィットプリセット・ページ番号表示：v103〜v105）完了。
      8. Markdown分割プレビュー正式対応（marked+dompurify HTML変換描画、ヘッダーMD PREVIEWボタン独立配置）、CLEANERパネル新設（HTML除去/MD除去/空白・改行整理/一括クリーン＋文字数変化表示）、EN | JP表記切替ボタン追加、HTML/OFF・HTML/ON貼り付けモード明確化完了。
-     9. フッター6ボタン並び順変更（COPY → CLEAR → PRINT → OPEN → OVERWRITE → SAVE AS）、確認ダイアログOKボタンのGRAY/MONOテーマ白抜き文字(#ffffff)修正、PWA Service Workerキャッシュ（v110）更新・GitHub Pagesデプロイ完了。
+     9. フッター6ボタン並び順変更（COPY → CLEAR → PRINT → OPEN → OVERWRITE → SAVE AS）、確認ダイアログOKボタンのGRAY/MONOテーマ白抜き文字(#ffffff)修正完了。
+     10. IndexedDBストレージ移行（src/storage/idbStore）・外部ファイルD&Dインポート・文字コード自動判定（v112）に続き、フッター全6ボタンへのLucideアイコン統一配置（Copy/Eraser/Printer/Upload/Save/Folder）＆CSS整列共通化（.footer .action-btn）、PWA Service Workerキャッシュ（v113）更新・GitHub Pagesデプロイ完了。
 
 ========================================================================
 【No.15】 SOLID K-NAVIGATOR (株式ポートフォリオ管理)
@@ -144,6 +145,19 @@
   2. デスクトップショートカットをChromeの不安定なLevelDB App ID依存から、ダイレクトURL指定起動（`--app="https://soroeru-afk.github.io/SOLID-BOOKMARK-LINK-MANAGER/"`）へ更新。他アプリの起動状態に一切干渉されず、常に100%確実に本物のBOOKMARK LINK MANAGERが独立ウィンドウで立ち上がる環境を完全確立。
 ========================================================================
 
+【No.17】 SOLID STOCK BOARD (アイデア・制作管理ワークベンチ)
+------------------------------------------------------------------------
+  ● 開発状態 : 🟢 PWA構築＆GitHub Pages公開完了 / 🔵 事務所PC引き継ぎ：Drive内ログ精査＆シンプル統合運用設計
+  ● 優先度   : 🔥 【高】
+  ● 最終更新 : 2026-12-15 01:30
+  ● 開発パス : SOLID-STOCK-BOARD/ (https://github.com/soroeru-afk/SOLID-STOCK-BOARD)
+  ● PWA対応   : 🟢 完了 (固有Manifest ID: solid-stock-board-app / 初回90%ワイド展開 / theme-color動的同期 / チャットログ自動整形機能統合済み)
+  ● 次のアクション / 事務所PC引き継ぎ事項 :
+     ※ 詳細メモ: G:\マイドライブ\00_AI-SEARCH\00_AIエージェント専用\20261215_0130_- SOLID STOCK BOARD_PWA構築完了および運用整理引き継ぎメモ.txt
+     1. Drive内 G:\マイドライブ\00_AI-SEARCH\（約3,751ファイル）の既存ログ・自作ファイルを【原本無傷・読み取り専用】で精査し、SOLID STOCK BOARD向けのコピー再構成データを作成。
+     2. カテゴリーを増やしすぎないシンプル構成（6〜7枠想定：約20個の自作ツール更新・追加修正メモ／企画・Kindle／画像・アーカイブ／音楽・ストーリー／AI基盤／投資／暮らし・将来計画）に絞り込む。
+     3. 出力方式は「軽量JSON（solid-stock-board-backup-v1・media:[]）→ 比較インポート」または「ローカル作業フォルダへ .md 直接書き出し」から選択。まず事務所での方針確認後に実行する。
+========================================================================
 ■ 2. 開発完了・安定稼働プロジェクト一覧 (PWA化および完了状態)
 ========================================================================
 【No.04】 AIエージェント（ファイル仕分け）
@@ -1974,6 +1988,12 @@ px tsc --noEmit（型チェック0エラー）の完全通過、ならびにPlay
 
 ▼ 23. SOLID LOGO & TYPOGRAPHY CREATOR (ロゴ＆タイポグラフィックリエイター)
 ------------------------------------------------------------------------
+  【完了】進捗 (2026-12-14 20:48)
+    [x] マークの左右反転機能（AI MARK / IMAGE パネルに ON/OFF ボタン・リセットボタン追加、縁取り含め 2D・3D 反映、保存・履歴対応）を統合完了。
+    [x] マークの回転機能（中心基準 -180°〜+180° スライダー、-90°/-45°/+45°/+90°/180° プリセットボタン、リセットボタン、2D・3D 反映、保存・履歴対応）を統合完了。
+    [x] 3D背景色の切り替え・カスタマイズ（白・グレー・黒のワンクリックボタン＋カスタムカラーピッカー、カメラ視点リセットなしのリアルタイム UPDATE_BG 反映、保存・書き出し対応）を統合完了。
+    [x] 既存の公式アイコン機能・meta theme-color 動的連動・PWAワイドサイズ展開を保持し、Service Worker 1.0.10 へ更新、本番ビルド確認（13.19s）、ならびに GitHub（origin/main 64456a4 / A-App gitlink）への同期・プッシュ完了。
+
   【完了】進捗 (2026-12-02 23:38)
     [x] リロード時に一瞬 PEPER テーマが表示されてから選択テーマ（LIGHT 等）に切り替わるテーマフラッシュ現象を修正（index.html <head> 内同期スクリプトによる data-theme・初期背景色即時適用、App.tsx uiTheme 初期化時同期および useEffect 内初期背景色クリア）。
     [x] Service Worker キャッシュ 
@@ -2267,6 +2287,10 @@ avicon.ico, pwa-icon.jpg を生成・適用）。
 
 ▼ 03. Solid Square Editor (ソリッドスクエア・エディター)
 ------------------------------------------------------------------------
+  【完了】進捗ログ (2026-12-15 21:22)
+    [x] フッターアクションバー全6ボタンへの Lucide アイコン配置（src/App.tsx: COPY=Copy / CLEAR=Eraser / PRINT=Printer / OPEN=Upload / OVERWRITE=Save / SAVE AS=Folder、サイズ13統一・英語ラベル維持）
+    [x] フッターボタン整列スタイルのCSS共通化（src/editor.css: .footer .action-btn へ display: inline-flex / align-items: center / justify-content: center / gap: 6px を統合し、全6ボタンの間隔・中央揃えを均一化）
+    [x] PWAキャッシュ（Service Worker: CACHE_NAME）を v113 へ更新し、GitHub Pagesデプロイ完了（commit: 35f7ca0）
   【完了】進捗ログ (2026-12-07 21:38)
     [x] CONFIRM DIALOG（確認ダイアログ）の OK ボタン文字色修正（GRAY #1f1f1f / MONO #111111 テーマ時に背景と同化して読めなかった現象を、activeTheme === 'gray' || activeTheme === 'mono' の場合のみ #ffffff 白抜き文字に切り替え、その他テーマは #000 を維持することで解消）
     [x] PWAキャッシュ（Service Worker: CACHE_NAME）を v110 へ繰り上げ、GitHub Pagesデプロイ完了（commit: f5e0531）
@@ -4061,3 +4085,90 @@ pm run build 通過後、-SOLID-STUDIO-AI-SEARCH の main ブランチ（76e5f6d
     - REDテーマ: スライダーレール（#632323）・つまみ（#C43434）・BGM進捗バーの視認性向上、BGM音量下余白調整、ON時スイッチ外枠＆つまみの白（#FFFFFF）化、ポージングモデルデフォルト色を深紅（#6D0303）へ変更。
     - PWA <meta name="theme-color"> 動的同期（DARK時 #0B0C0D 等）および全永続化設定を維持。
     - 型チェック（tsc --noEmit）・本番ビルド（Vite）通過、個別リポジトリ（origin/main）および親リポジトリ（A-App gitlink）へプッシュ完了。
+
+- 2026/12/13:
+  - 【SOLID BLOCKPOSE STUDIO BGM+】:
+    - 内蔵サンプルBGM（SAMPLES）の刷新（全6曲）:
+      - ジャズ系3曲を削除し、テクノ・トランス系3曲（Seven Miles Above / Clear Morning Tide / Slow Glide to Dawn）を新規追加（After the Last Call / Last Train to Alexanderplatz / Outfoxing とあわせて全6曲構成、GitHub Pages配信用相対パス ./assets/aistudio/ 補正済み）。
+    - ポーズセッティング・ポーズライブラリーのUI／レイアウト整理:
+      - 「関節リミット」をポーズライブラリー最上部へ移動し、コンパクトな丸型ピル形状「ON / OFF」スイッチ（全6テーマ対応）へ変更。
+      - 「モデルの自動回転」を「左右交互」の下へ独立配置（ON時のみ回転速度 0.1x〜10.0x スライダー＆1.0xリセット表示）、「モデルの向き」を正面・回転方向・外向き・内向きの4ボタンへ整理。
+      - 「オプション設定」折りたたみ枠を廃止し、「シネマティックビュー」を直接配置。
+    - 型チェック（tsc --noEmit）・本番ビルド（Vite）通過、個別リポジトリ（origin/main）および親リポジトリ（A-App gitlink）へプッシュ完了。
+
+- 2026/12/13 (集団体操IIプリセット追加・RING RUN更新・言語表示修正):
+  - 【SOLID BLOCKPOSE STUDIO BGM+】:
+    - デフォルトモーションプリセットに「集団体操 Ⅱ（GROUP EXERCISE II）」を追加（Standing / 0.40s / 連動15% / ランダムON / 左右交互ON / 関節リミットON / Circle Lv.5 間隔2.0 / 正面 / カメラ自動回転 2.8x）。
+    - 「リング疾走（RING RUN）」のデフォルト数値を更新（0.40s / 鋭さ20% / カメラ回転速度2.8x）。
+    - EN/JP言語切替時のプリセット名表示を修正（過去の上書き保存データ由来の名前ズレを自動補正し、JP/EN双方で正しく切り替わるよう改善）。
+    - 型チェック（tsc --noEmit）・本番ビルド（Vite）通過、個別リポジトリ（origin/main）および親リポジトリ（A-App gitlink）へプッシュ完了。
+- 2026/12/14:
+  - 【SOLID STOCK BOARD】(https://github.com/soroeru-afk/SOLID-STOCK-BOARD):
+    - PWA化標準仕様の適用・GitHub Pages配信構成を完了:
+      - ite.config.ts: Web App Manifest の id を相対指定 './' から固有ID 'solid-stock-board-app' へ修正（同一オリジンPWA相互衝突・上書き防止規定準拠）。
+      - src/pwaWindowResize.ts / src/main.tsx: デスクトップPWA初回起動時の約90%ワイドサイズ自動展開ロジック（3段階リトライ・ppinstalled リセット対応）を組み込み。
+      - src/App.tsx: BLACK / GRAY / MONO テーマ切替に応じた <meta name="theme-color"> 動的同期を追加。
+      - .github/workflows/deploy.yml: Node 22 + Vite本番ビルドによる GitHub Pages 自動デプロイワークフローを追加。
+      - 型チェック（	sc --noEmit）・本番ビルド（ite build、Service Worker / Manifest 生成含む）通過、origin/main へプッシュ完了（コミット: 169401）。
+
+- 2026/12/15:
+  - 【SOLID STOCK BOARD】(https://github.com/soroeru-afk/SOLID-STOCK-BOARD):
+    - AI Studio最新ZIP（チャットログ自動整形機能）をPWA保護の上でマージ・デプロイ:
+      - src/lib/textTools.ts: 5段階ローカル処理のチャットログ自動整形エンジン ormatChatLog を追加。
+      - src/components/EditorPane.tsx: 選択範囲／全文切替・Undo/Redo・書式マーク位置補正対応、上部ツールバーへの CHAT ボタン追加。
+      - src/components/ControlPanel.tsx / src/lib/i18n.ts: 「03. テキスト整形」へ CHAT（日英対応）ボタンを追加（選択維持 onMouseDown 対応）。
+      - 型チェック（	sc --noEmit）・本番ビルド（ite build）通過、origin/main および A-App gitlink へプッシュ完了。
+
+- 2026/12/15 (起動時エディター即時表示・前回状態復元):
+  - 【SOLID STOCK BOARD】(https://github.com/soroeru-afk/SOLID-STOCK-BOARD):
+    - AI Studio最新ZIPの起動時ワークスペース事前読み込み・復元機能をPWA保護の上でマージ・デプロイ:
+      - src/lib/workspaceBootstrap.ts / src/main.tsx: Reactマウント前にワークスペース・カテゴリ・ノート一覧を事前読み込みし、初回描画フレームからエディター本体が即時表示されるよう改善。
+      - src/lib/kvStore.ts / src/App.tsx: LAST_SELECTION による前回開いていたカテゴリ・ノート復元および空フォルダ自動回避を実装。
+      - src/components/EditorPane.tsx: isLoadingWorkspace 判定を追加し、読み込み中の未選択カード一瞬表示を抑止。
+      - 型チェック（	sc --noEmit）・本番ビルド（ite build）通過、origin/main および A-App gitlink へプッシュ完了。
+
+- 2026/12/15 (HTMLプレビュー・音声読み上げ・カスタムカラー・縦書き修正等の最新マージ):
+  - 【SOLID STOCK BOARD】(https://github.com/soroeru-afk/SOLID-STOCK-BOARD):
+    - AI Studio最新ZIP（■-solid-stock-board.zip）をPWA設定保護（固有Manifest ID 'solid-stock-board-app'・初回90%展開・theme-color動的同期）の上でマージ・デプロイ:
+      - HTMLプレビュー表示＆.html新規作成対応、設定内「全データクリア」機能追加。
+      - カテゴリー名・メモタイトルの文字サイズ調整およびフォント「メイリオ（Meiryo）」追加。
+      - タイトル編集時の巻き戻り不具合修正、マークカラー「全単色」カスタムカラー対応。
+      - ハイブリッド音声読み上げ機能追加（ローカル Edge-TTS 七海／啓太＋Web Speech API、設定＞音声設定タブ、スペースキー一時停止/再開、プレビュークリック位置からの途中読み上げ）。
+      - GRAYテーマ（白板OFF）プレビュー背景を #EDEDED へ調整、縦書きプレビュー上部見切れ＆ジャンプボタン（最初へ/最後へ）修正。
+      - 型チェック（tsc --noEmit）・本番ビルド（vite build）通過、origin/main へプッシュ完了（コミット: a6edd53）。
+
+- 2026/12/15 (運用フォルダ構築＆直近半年分AI-SEARCH初期まとめ作成):
+  - 【SOLID STOCK BOARD】(運用環境: G:\マイドライブ\00_SOLID_STOCK_BOARD):
+    - PC3台同期用の作業フォルダ（G:\マイドライブ\00_SOLID_STOCK_BOARD\作業フォルダ）およびバックアップ保存フォルダ（G:\マイドライブ\00_SOLID_STOCK_BOARD\バックアップ保存）を作成。
+    - G:\マイドライブ\00_AI-SEARCH\ の直近半年分（2026-06-15以降）を読み取り専用で精査・要約し、6カテゴリ・22件の .md ノート（01_これからやること・計画 〜 06_暮らし・将来・投資メモ）および比較インポート用軽量JSON（SOLID_STOCK_BOARD_BACKUP_20261215_初期整理版.json）を生成・検証完了。
+    - 全期間（2026-03-22〜12-15）精査へ拡張し、8カテゴリ・30件（投資・趣味・自分史を独立整理）へ再構成＆JSON再生成・検証完了。
+
+- 2026/12/15 (A4 PRINT STUDIO モーダル実装＆印刷機能刷新):
+  - 【SOLID STOCK BOARD】(https://github.com/soroeru-afk/SOLID-STOCK-BOARD):
+    - AI Studio最新ZIP（■-solid-stock-board.zip）をPWA設定保護（固有Manifest ID 'solid-stock-board-app'・初回90%展開・theme-color動的同期）の上でマージ・デプロイ:
+      - src/lib/kvStore.ts: 印刷設定の永続化キー STORAGE_KEYS.PRINT_SETTINGS（'solid-stock-print-settings-v1'）追加。
+      - src/index.css: A4用紙プレビューおよびモーダル用 .print-* スタイル群（#ffffff/#111111、外枠ライン、余白ガイド、2段組縦罫線）を追加。
+      - src/components/PrintPreviewModal.tsx: A4 PRINT STUDIO モーダル本体（厳密改ページ＆2段組分割、01 AUTO FIT 1〜4枚フィット、用紙向き・余白・タイポグラフィ・ズーム、隠し <iframe> による白背景・黒文字専用印刷/PDF保存）を実装。
+      - src/components/EditorPane.tsx: 下部印刷ボタンを PrintPreviewModal（printModalOpen）へ接続。
+      - 型チェック（tsc --noEmit）・本番ビルド（vite build）通過、origin/main へプッシュ完了（コミット: fffd796）。
+
+- 2026/12/15 (A4 PRINT STUDIO プレビュー表示印刷対応):
+  - 【SOLID STOCK BOARD】(https://github.com/soroeru-afk/SOLID-STOCK-BOARD):
+    - AI Studio最新ZIP（■-solid-stock-board.zip）をPWA設定保護（固有Manifest ID 'solid-stock-board-app'・初回90%展開・theme-color動的同期）の上でマージ・デプロイ:
+      - src/lib/printRichRenderer.ts: プレビュー表示専用の印刷ブロック変換・改ページエンジンを新規追加（.md 装飾・チェックリスト・埋め込み画像・[VIDEO]/[YOUTUBE]枠表記、.txt visualMarks、.json整形、.htmlサニタイズ展開、ブロック＋テキスト二分探索改ページ対応）。
+      - src/components/PrintPreviewModal.tsx: 左ペインに「00 PRINT SOURCE (印刷内容)」切替（プレビュー表示 / 生テキスト）を追加し、画像事前計測・縦横比保持および隠し <iframe> 印刷時の <img> 読み込み完了待機を実装。
+      - src/components/EditorPane.tsx: ファイル形式・visualMarks・ローカル画像マップの受け渡し、およびエディタ表示モードに応じた初期印刷ソース自動選択を実装。
+      - 型チェック（tsc --noEmit）・本番ビルド（vite build）通過、origin/main へプッシュ完了（コミット: 761b2d3）。
+
+- 2026/12/15 (上書き保存通知・テーマ別単色マーク色・作業フォルダ接続プラグUI):
+  - 【SOLID STOCK BOARD】(https://github.com/soroeru-afk/SOLID-STOCK-BOARD):
+    - AI Studio最新ZIP（■-solid-stock-board.zip）をPWA設定保護（固有Manifest ID 'solid-stock-board-app'・初回90%展開・theme-color動的同期）の上でマージ・デプロイ:
+      - 上書き保存フィードバック（src/App.tsx / src/components/EditorPane.tsx / src/lib/i18n.ts）: ボタン＆Ctrl+S保存時にボタン緑チェック切替およびエディタ右下通知バナー（約2.2秒）表示。
+      - マーク「全単色」カラーのテーマ別設定（src/types/workspace.ts / src/lib/marks.tsx / src/components/ControlPanel.tsx / CategoryPane.tsx / ItemListPane.tsx）: monoMarkColorsByTheme による BLACK / GRAY / MONO 別単色カラー設定と「初期色」リセット時の保持対応。
+      - 作業フォルダ接続・解除・再接続案内＆プラグアイコン統一（src/components/ConnectedPlugIcon.tsx 新規 / App.tsx / ControlPanel.tsx / workspaceBootstrap.ts）: 「作業フォルダ接続中」＋「解除」2連ボタン、要再許可時の「再接続する」案内バー、システム設定タブ内の接続カードを追加。
+      - 型チェック（	sc --noEmit）・本番ビルド（ite build）通過、origin/main および A-App gitlink へプッシュ完了。
+
+- 2026/12/15 (作業フォルダ接続ボタンのコンパクト化・枠線色調整):
+  - 【SOLID STOCK BOARD】(https://github.com/soroeru-afk/SOLID-STOCK-BOARD):
+    - src/App.tsx: ヘッダー「作業フォルダー接続中」ボタンから横並びのフォルダ名表示を削除し幅を短縮（ツールチップでの確認は維持）、外枠色を order-[var(--btn-primary-bg)]（テーマ連動）へ変更（PWA設定保持）。
+    - 型チェック（	sc --noEmit）・本番ビルド（ite build）通過、origin/main および A-App gitlink へプッシュ完了。

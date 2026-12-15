@@ -1,4 +1,4 @@
-﻿進捗マップ／更新日時 2026-12-07 21:38 (月曜日)
+﻿進捗マップ／更新日時 2026-12-15 21:22
 =======================================================================
    00_【進行】_プロジェクト進捗マップ
 =======================================================================
@@ -53,9 +53,9 @@
 ------------------------------------------------------------------------
   ● 開発状態 : 🟢 最新機能反映・安定稼働 (v2最新データ同期完了)
   ● 優先度   : 💤 【低】
-  ● 最終更新 : 2026-12-07
+  ● 最終更新 : 2026-12-15
   ● 開発パス : SOLID-SQUARE-EDITOR/
-  ● PWA対応   : 🟢 完了 (キャッシュv110更新・PWA化済み)
+  ● PWA対応   : 🟢 完了 (キャッシュv113更新・PWA化済み)
   ● 次のアクション / 主要未完了タスク :
      1. バックアップJSONインポート時の「タブマージ＆移動マネージャー（TabMergeModal）」実装完了。
      2. 左右デュアル比較・ワンタッチ切替（localStorage保存）・文字サイズ可変調整（10-24px）・選択枠ズレ防止・スクロールバーテーマ同期を完了。
@@ -65,7 +65,8 @@
      6. 新テーマ2種追加（GRAY / MONO）による全8テーマ化（上4・下4配置）、全テーマ共通サイドバースクロール幅統一完了。
      7. A4印刷レイアウトエディタ＆プレビュー（PrintPreviewModal、複数ページ自動改ページエンジン・2/3/4ページフィットプリセット・ページ番号表示：v103〜v105）完了。
      8. Markdown分割プレビュー正式対応（marked+dompurify HTML変換描画、ヘッダーMD PREVIEWボタン独立配置）、CLEANERパネル新設（HTML除去/MD除去/空白・改行整理/一括クリーン＋文字数変化表示）、EN | JP表記切替ボタン追加、HTML/OFF・HTML/ON貼り付けモード明確化完了。
-     9. フッター6ボタン並び順変更（COPY → CLEAR → PRINT → OPEN → OVERWRITE → SAVE AS）、確認ダイアログOKボタンのGRAY/MONOテーマ白抜き文字(#ffffff)修正、PWA Service Workerキャッシュ（v110）更新・GitHub Pagesデプロイ完了。
+     9. フッター6ボタン並び順変更（COPY → CLEAR → PRINT → OPEN → OVERWRITE → SAVE AS）、確認ダイアログOKボタンのGRAY/MONOテーマ白抜き文字(#ffffff)修正完了。
+     10. IndexedDBストレージ移行（src/storage/idbStore）・外部ファイルD&Dインポート・文字コード自動判定（v112）に続き、フッター全6ボタンへのLucideアイコン統一配置（Copy/Eraser/Printer/Upload/Save/Folder）＆CSS整列共通化（.footer .action-btn）、PWA Service Workerキャッシュ（v113）更新・GitHub Pagesデプロイ完了。
 
 ========================================================================
 【No.15】 SOLID K-NAVIGATOR (株式ポートフォリオ管理)
@@ -144,6 +145,19 @@
   2. デスクトップショートカットをChromeの不安定なLevelDB App ID依存から、ダイレクトURL指定起動（`--app="https://soroeru-afk.github.io/SOLID-BOOKMARK-LINK-MANAGER/"`）へ更新。他アプリの起動状態に一切干渉されず、常に100%確実に本物のBOOKMARK LINK MANAGERが独立ウィンドウで立ち上がる環境を完全確立。
 ========================================================================
 
+【No.17】 SOLID STOCK BOARD (アイデア・制作管理ワークベンチ)
+------------------------------------------------------------------------
+  ● 開発状態 : 🟢 PWA構築＆GitHub Pages公開完了 / 🔵 事務所PC引き継ぎ：Drive内ログ精査＆シンプル統合運用設計
+  ● 優先度   : 🔥 【高】
+  ● 最終更新 : 2026-12-15 01:30
+  ● 開発パス : SOLID-STOCK-BOARD/ (https://github.com/soroeru-afk/SOLID-STOCK-BOARD)
+  ● PWA対応   : 🟢 完了 (固有Manifest ID: solid-stock-board-app / 初回90%ワイド展開 / theme-color動的同期 / チャットログ自動整形機能統合済み)
+  ● 次のアクション / 事務所PC引き継ぎ事項 :
+     ※ 詳細メモ: G:\マイドライブ\00_AI-SEARCH\00_AIエージェント専用\20261215_0130_- SOLID STOCK BOARD_PWA構築完了および運用整理引き継ぎメモ.txt
+     1. Drive内 G:\マイドライブ\00_AI-SEARCH\（約3,751ファイル）の既存ログ・自作ファイルを【原本無傷・読み取り専用】で精査し、SOLID STOCK BOARD向けのコピー再構成データを作成。
+     2. カテゴリーを増やしすぎないシンプル構成（6〜7枠想定：約20個の自作ツール更新・追加修正メモ／企画・Kindle／画像・アーカイブ／音楽・ストーリー／AI基盤／投資／暮らし・将来計画）に絞り込む。
+     3. 出力方式は「軽量JSON（solid-stock-board-backup-v1・media:[]）→ 比較インポート」または「ローカル作業フォルダへ .md 直接書き出し」から選択。まず事務所での方針確認後に実行する。
+========================================================================
 ■ 2. 開発完了・安定稼働プロジェクト一覧 (PWA化および完了状態)
 ========================================================================
 【No.04】 AIエージェント（ファイル仕分け）
@@ -928,6 +942,204 @@
 
 ▼ 00. SOLID DESKTOP IMAGE VIEWER (デスクトップ・イメージビューアー)
 ------------------------------------------------------------------------
+【進行】 (2026-12-13 20:50)
+[x] JSON出力・JSON読込ボタン表記の統一 (src/components/CategoryExplorer.tsx / src/App.tsx):
+- 一括編集（置換パターン欄）およびサイドバー下部 GENERAL タブ（システム設定・置換パターン欄）のエクスポート／インポートボタン表記を「JSON出力 / JSON読込」（英語表示：EXPORT JSON / IMPORT JSON）へ統一。
+
+【進行】 (2026-12-13 20:11)
+[x] PWA環境JSON書き出しファイル名欠落対策（showSaveFilePicker優先）＆ローカル日時入りファイル名対応 (src/lib/systemConfig.ts / CategoryExplorer.tsx / App.tsx):
+1. 【PWA環境でファイル名が空になる問題への対策】
+   - showSaveFilePicker を優先利用して保存ダイアログへ推奨ファイル名を確実に引き継ぎ（非対応・iframe時は遅延URL解放フォールバック、キャンセル時は保存通知抑制）。
+2. 【日時・時刻入りのわかりやすいファイル名へ変更】
+   - formatLocalFileTimestamp によりローカル年月日時分秒を付与：
+     ・置換パターン書き出し: ImageViewer_Pattern_YYYY-MM-DD_HHMMSS.json
+     ・システム設定書き出し: ImageViewer_SystemConfig_YYYY-MM-DD_HHMMSS.json
+
+【進行】 (2026-12-13 19:49)
+[x] フルスクリーン枠外クリック誤閉鎖防止＆一括編集（BATCH RENAME）強化＆システム設定JSONバックアップ実装:
+1. 【フルスクリーン表示の枠外クリック誤閉鎖を防止 (src/App.tsx)】
+   - フルスクリーン表示時、画像枠外の背景余白クリックでビューアやプロンプト画面が閉じないよう修正（マウス操作は右上「×」ボタンのみで閉鎖）。
+2. 【一括編集（BATCH RENAME）の操作性・置換機能強化 (src/components/CategoryExplorer.tsx / src/lib/systemConfig.ts)】
+   - 「未分類を先頭」表示（初期ON）＆グループ折りたたみ／全展開・全閉機能を追加（未分類がある場合は既存フォルダーを閉じた状態で開始）。
+   - 左側「変更前」白文字枠付きボックス整理＆文字列選択またはグリップD&Dで置換前欄へ直接セット可能（「先頭記号のみ抽出」ボタン付き）。
+   - 記号パレット（＋半角スペース初期ON）＆「置換前→置換後」パターン登録・保存・呼び出し・削除機能を追加。
+3. 【システム設定・置換パターンのJSON保存／復元 (src/App.tsx / src/lib/systemConfig.ts)】
+   - 置換パターン単体JSONに加え、GENERALタブ内に画像等を含まない軽量「システム設定・置換パターン (.JSON)」のエクスポート／インポート機能を新設。
+
+【進行】 (2026-12-10 20:47)
+[x] エクスプローラー「A→Z（名前昇順） / Z→A（名前降順）」自然順ソートボタン追加 (src/components/CategoryExplorer.tsx):
+1. 【A→Z / Z→A ボタン配置と動作仕様】
+   - 既存の「↑↓ 反転」ボタン右隣に「A→Z」および「Z→A」ボタンを追加。
+   - 未選択時は現在フォルダー内の全フォルダー＆全データセットを名前順（昇順/降順）に並べ替えて保存。
+   - 2件以上選択時はチェックを入れた項目のみを対象に、未選択項目の位置（スロット）を保ったまま自然順ソート（大文字小文字区別なし・数値 1, 2, 10 順）で並べ替え、IndexedDB ＆左サイドバー表示順へ即時反映。
+
+
+
+【進行】 (2026-12-10 16:05)
+[x] Prompt Inspector リサイズ枠サイズの維持・保存＆開き直し時中央リセット対応:
+1. 【リサイズ枠サイズ維持＆表示位置中央リセット (PromptInspectorModal.tsx)】
+   - 右下リサイズハンドルで変更したモーダル幅・高さ（modalSize）を閉じ直し・別画像切替時にも維持。
+   - 表示位置（dragOffset）は維持せず、開き直すたびに中央から表示されるよう調整。
+2. 【ブラウザ・PWA永続化と画面枠内自動収まり】
+   - 変更後のサイズを localStorage（promptInspectorModalSize）へ自動保存し、再起動後も維持。
+   - ウィンドウ縮小時も画面からはみ出さないよう表示枠内へ自動調整。
+   - ヘッダー右上リセットアイコン（<RotateCcw />）押下時は初期サイズ（980×650）＆中央位置へ戻り、保存サイズもクリア。
+3. 【仕様書同期・ビルド検証】
+   - AGENTS.md 同期、TS/Viteビルド・Playwright検証・GitHub Pagesデプロイ完了。
+
+【進行】 (2026-12-10 15:42)
+[x] Prompt Inspector（画像プロンプト詳細解析＆簡易編集モーダル）実装＆初期画像サイズ 375px 変更:
+1. 【Prompt Inspector（画像プロンプト・詳細解析モーダル）】
+   - フルスクリーン画面右側のダウンロードボタン直上のアイコン（または I キー）から開閉可能。
+   - PNG / JPEG / WebP の内部メタデータを直接読み込み、Stability Matrix / A1111 / Forge / ComfyUI / SwarmUI / NovelAI 等のポジティブ・ネガティブプロンプトおよび生成パラメータ（Model / Sampler / Steps / CFG Scale / Seed / 解像度・容量）を表示。
+2. 【モーダル操作・表示機能 (PromptInspectorModal.tsx)】
+   - ヘッダーのドラッグ移動（見切れ防止付き）、ヘッダークリックでのバー折りたたみ／展開、右下ハンドルでのリサイズ、開き直し時の位置リセットに対応。
+   - 左側にプロンプト編集・閲覧エリア、右側に生成情報サイドバーを配置（サイドバーワンタッチ非表示対応）。
+   - WHITEBOARD モード（テキストエリアのみ白背景・黒文字、テーマ変更時も維持）を搭載。
+3. 【簡易 Prompt Mixer・コピー機能】
+   - ポジティブ単体 / ネガティブ単体 / ALL（Negative prompt: 直前に破線区切り挿入）/ RAW DATA のワンクリックコピー。
+   - 縦横変換（カンマ区切り1行ずつ縦リスト⇔元の横並び）切替＆そのままコピー対応。
+   - 強調倍率操作（+0.1 / -0.1、+( ) / -( )、選択箇所の ( ) 消去、全体の ( ) 全消去、UNDO / RESET）および強調部分の緑色ハイライト表示。
+4. 【一覧画面の初期サイズ変更】
+   - SQUARE / MASONRY / UNIFORM / LIST のデフォルト画像サイズを 140px から 375px に変更。
+5. 【防衛規定の保持・ビルド検証】
+   - DB_VERSION = 12、PWA固有ID、meta[name="theme-color"] 動的同期、sidebarPosition 永続化を保持し、TS/Viteビルド・Playwright検証・GitHub Pagesデプロイ完了。
+
+【進行】 (2026-12-10 02:54)
+[x] UI非表示設定の自動保存・再現・プルダウン即時プレビュー＆フローティングバー連携実装 (src/App.tsx):
+1. 【UI非表示設定の自動保存と再現（LocalStorage永続化）】
+   - TOP HEADER / DATA BANK BAR / SEARCH & SIZE BAR / SIDEBAR / FRAME (BORDERS) のON・OFF組み合わせを savedUiPreset として自動保存。
+   - 一度通常表示へ戻しても、次回 UI ボタンやショートカット（U / テンキー *）で保存済みレイアウトをそのまま再現。
+2. 【プルダウン設定パネルと即時プレビューの両立】
+   - DATA BANK BAR・SEARCH & SIZE BAR・SIDEBAR・FRAME の切替時に画面へ即時プレビューしつつ設定を保持。TOP HEADER を OFF にしてもメニュー操作を継続でき、UI ボタン押下で一括適用。
+3. 【上部フローティング操作バーとの同期】
+   - ヘッダー非表示中のフローティングバーからの切替も保存設定へ同期し、HEADER ボタンで一時表示しても元の非表示設定を保持。
+
+【進行】 (2026-12-10 02:09)
+[x] ヘッダー1段固定・タイトル保護・言語切替（EN/JP）移設＆テーマ配置調整 (src/App.tsx):
+1. 【ヘッダーの1段固定とタイトル保護】
+   - ヘッダー高さを1行（40px）で固定し、ウィンドウ幅を狭めてもボタンやスライダーの2段折り返しを防止。
+   - 左側タイトル領域を独立（shrink-0 / sidebarWidth連動minWidth）させ、ツール類がタイトルやサイドバー側へ侵入せず右側からはみ出た分のみ自然に隠れる構造へ刷新。
+2. 【言語切替ボタン（EN / JP）の移設・小型化とテーマ配置調整】
+   - EN / JP ボタンを小型化し、タイトル下の「v1.1.0 OS」右側（サイドバー上の領域）へ移設。
+   - テーマプルダウンを STOCK ボタン寄りの右側ツール群へ整列配置。
+
+【進行】 (2026-12-10 01:32)
+[x] フローティング操作バー＆ヘッダー「UI非表示」スプリットボタンの視認性・操作性改善 (src/App.tsx / src/index.css):
+1. 【フローティング操作バー（UI非表示時の右上パネル）の視認性改善】
+   - バー内の各ボタン（HEADER / BANK / SEARCH / SIDE / 枠あり / 折りたたみ矢印）を通常パネル同様の立体枠・背景色・明瞭な文字色へ統一し、ON時は反転色で判別容易に改善。
+   - コンパクト全画面ボタンの幅とアイコンサイズ・線幅を拡張。
+   - バー全体の外枠・区切り線・SIZEラベル・スライダーのコントラストを補強し、BLACK / TRUE BLACK / MOCHA / LIGHT 含む全テーマで見やすい配色へ調整。
+2. 【ヘッダー「UI非表示」スプリットボタンの視認性・操作性向上】
+   - EyeOffアイコン横に「UI」テキストを追加し、ボタン幅およびプルダウン矢印ボタン幅を広げてクリック性を向上。
+
+【進行】 (2026-12-09 10:02)
+[x] クリーン表示「枠なし(FRAME)」標準化・フルスクリーン/別窓ボタン移設・GAP初期値0px化:
+1. 【クリーン表示時のデフォルト「枠なし」化（isFramelessMode / FRAMEオプション）】
+   - クリーン表示（EyeOff / U / テンキー *）移行時は、外枠・余白・画像枠線を消した「写真だけの一覧」を標準とし、拡張版 SHOW UI バーおよびスプリット型目隠しメニュー内の FRAME（枠あり）トグルで外枠を戻せるよう実装。
+2. 【フルスクリーンボタンの右端配置と別窓ボタンの移設】
+   - 最上段ヘッダーの一番右端にフルスクリーンボタンを配置し、タイトル〜SIZEスライダー間の余白を確保。
+   - 「別窓で開く」ボタンは、最下部ステータスバーの ENGINE IDLE 横へ小型アイコンとして移設。
+3. 【GAP（隙間）初期値の 0px 化】
+   - SQUARE / MASONRY / UNIFORM における初期の隙間設定を 24px から 0px に変更。
+4. 【防衛規定の保持・検証】
+   - DB_VERSION = 12、PWA固有ID、meta[name="theme-color"] 動的同期、sidebarPosition 永続化を保持し、TS/Viteビルド・Playwright検証・GitHub Pagesデプロイ完了。
+
+【進行】 (2026-12-09 00:55)
+[x] 「最低2列」維持の SIZE 上限自動拡張＆実表示サイズ（px）正確な数値表示対応 (src/App.tsx):
+1. 【「最低2列」を保ったまま SIZE 上限を自動拡張】
+   - 一覧エリアの実横幅と GAP から「ちょうど2列が収まる最大サイズ（twoColMaxScale）」を自動算出し、従来の 750px 固定上限を解除。
+   - 最上段ヘッダーの SIZE スライダーおよびクリーン表示時の SHOW UI 拡張バー内ミニ SIZE スライダーの双方を 2列最大サイズまで拡張（SCATTER モード時は 1200px まで拡張）。
+2. 【1列への崩れ防止（2列下限ガード）＆実表示サイズ（px）一致】
+   - スライダー最大時でも SQUARE / UNIFORM / MASONRY・サイズ別区切り・検索結果一覧が1列に落ちず「最大2列並び」を維持。
+   - サイドバーやUI表示切替で横幅が変化した際も自動で追従し、スライダー横の数値（displayedScalePx）も実際の描画サイズと一致。
+
+【進行】 (2026-12-09 00:22)
+[x] クリーン表示（全UI一括非表示）拡張＆拡張版「SHOW UI」フローティングバー＆UI表示コントロールスプリットボタン実装 (src/App.tsx):
+1. 【クリーン表示（全UI一括非表示）の拡張】
+   - EyeOff / U / テンキー* で、最上段ヘッダー＋04 DATA BANKSバー＋パンくず＋検索/サイズ抽出バー＋サイドバー＋最下部ステータス行を一括非表示化し、一覧表示エリアを最大化（EDITモード起動中は04 DATA BANKS編集アクション行を自動維持）。
+2. 【拡張版「SHOW UI」フローティングバー（クリーン表示中に右上出現）】
+   - SHOW UI（全復元）ボタンに加え、HEADER / BANK / SEARCH / SIDE の段階別ON/OFFトグル、クイックSIZEミニスライダー（60px〜750px・アンカー追従対応）、最小幅への折りたたみボタン（> / <）を実装。
+3. 【最上段ヘッダー側「UI表示コントロール」スプリットボタン】
+   - 左側アイコンで全UI一括非表示、右端矢印（v）から各UIの個別ON/OFF・HEADER ONLY MODE・RESTORE ALL UI・HIDE ALLを実行可能に改善。
+
+【進行】 (2026-12-08 23:41)
+[x] お気に入り枠の上限拡大（15枠）・専用フォルダー自動紐付け・誤操作防止シンプル化 (src/App.tsx / CategoryTree.tsx / CategoryExplorer.tsx):
+1. 【上限を 5枠 → 15枠 へ拡大 (MAX_FAVORITE_SLOTS = 15)】
+   - 入れ替えモーダル、残り枠表示、サイドバー・エクスプローラーのツールチップ表記をすべて 15枠対応へ統一。
+2. 【専用「お気に入りフォルダー」の自動紐付け・固定化（リネーム追従）】
+   - 既存のお気に入りフォルダー（または格納先）を自動認識して favoriteFolderId としてID管理・永続化（未作成時のみ初回自動作成）。
+   - サイドバーからフォルダー名を変更しても追従し、新規作成お気に入りセットや ★ FAVORITES 自動生成分は必ず専用フォルダー配下に作成。
+3. 【誤操作防止のためのシンプル化＆復元専用プルダウン】
+   - ポップアップから完全削除（ゴミ箱）ボタンおよび一般データセット追加プルダウンを撤去し、完全削除はサイドバー／エクスプローラー側へ統一。
+   - EDITモード内で メイン切替（★）・リネーム（鉛筆）・UNSLOT / 外す・新規作成（連番サジェスト付き）に整理し、専用フォルダー内の UNSLOT 済みセットのみ復元プルダウンを表示。
+
+【進行】 (2026-12-08 22:23)
+[x] お気に入りプルダウン内での新規作成・既存リスト追加・各枠編集（メイン変更/リネーム/外す/完全削除）＆安全制御実装 (src/App.tsx):
+1. 【プルダウン内からの新規お気に入り作成（[+ 新規] / 編集モード内フォーム）】
+   - 登録枠が5つ未満の際、ポップオーバー右下 [+ 新規] または [編集] モード内フォームから即座に新規お気に入りリストを作成して5枠へ追加可能（連番候補名「お気に入り 004」等を全選択セット、SLOTSポップオーバーからは自動チェック）。
+2. 【既存リストの枠への追加（編集モード内セレクト）】
+   - 編集モード中（5枠未満）にサイドバー階層順の「+ 既存リストを枠に追加...」プルダウンから既存リストを選択して枠へ追加可能。
+3. 【各枠の編集（メイン変更・名前変更・枠から外す・完全削除）】
+   - [編集]/[完了] トグルにより、★クリックでのメイン変更、鉛筆クリックでのインラインリネーム、外す（枠解除のみ）、ゴミ箱（インライン確認バー付きリスト本体完全削除・閲覧中リスト削除時の安全な一覧復帰）に対応。
+4. 【操作・キーボードの安全性調整】
+   - ポップオーバー表示中の Esc キーがフルスクリーンまで同時に閉じないようキャプチャ制御（入力/確認キャンセル→ポップオーバーのみ閉じる）。<select> 操作中のショートカット誤反応も防止。
+
+【進行】 (2026-12-08 21:58)
+[x] 「SEND TO...」プルダウンのカテゴリー階層・並び順のサイドバー一致化 (src/App.tsx):
+1. 【サイドバーと同一の深さ優先走査順への並び替え (sendToGroups)】
+   - ルートカテゴリーをサイドバー表示順（orderIndex 順）に走査し、子カテゴリーを再帰的に処理した上で各カテゴリー直下のデータセットを整列。
+   - 未分類（ルート直下）のデータセットは末尾へ配置（表示中の activeDatasetId は除外）。
+2. 【プルダウン内の見出し（optgroup）グループ化表示】
+   - カテゴリーが存在する場合は <optgroup> で 📁 親フォルダー > 子フォルダー の見出しごとに整理表示し、ルート直下データセットは末尾の「── ALL IMAGE DATA (ルート / 未分類) ──」グループへ集約。
+
+【進行】 (2026-12-08 02:26)
+[x] 新フォーメーション UNIFORM（均等トリミング表示）実装 (src/App.tsx / src/components/stock/types.ts):
+1. 【新フォーメーション UNIFORM の追加】
+   - 異なる比率が混在するフォルダー／カテゴリーでもカスタムソート順を崩さず、すべてのサムネイルを同一縦横比枠に揃えて一覧表示（拡大・フルスクリーン時は元比率で全体表示）。
+   - MASONRY同様の 1fr 均等フル幅レイアウトを採用し、画面端まで隙間なく整列。EDITモードでのカスタム並び替え（D&D）にも対応。
+2. 【縦横比のハイブリッド設定（AUTO / FIXED）】
+   - AUTO（中間値）: 画像比率から枠サイズを自動算出（「バランス（幾何平均）」／「中央値（多数派寄り）」の2方式切替）。
+   - FIXED（指定比率）: 1:1 / 4:3 / 3:2 / 16:9 / 3:4 / 2:3 / 9:16 / 4:5 プリセットおよび 0.40〜2.40 スライダーで任意比率へ統一。
+3. 【トリミング基準位置（CROP POSITION）＆クイックストック連携】
+   - TOP / UPPER / CENTER / BOTTOM / LEFT / RIGHT の6方向から切り抜き基準位置を指定可能。
+   - 各設定は自動保存され、クイックストックへの記録・復元にも完全対応。
+
+【進行】 (2026-12-08 01:23)
+[x] お気に入り機能拡張（最大5枠管理・メイン指定・複数重複登録）＆ボタン/スプリットUI統一:
+1. 【お気に入りデータセットの最大5枠登録・入れ替え・メイン指定 (src/App.tsx / CategoryTree.tsx / CategoryExplorer.tsx)】
+   - サイドバー・エクスプローラーから最大5枠までお気に入りデータセットを登録可能（localStorage永続化、既存単一設定の自動移行、削除済みID自動除外＆メイン自動繰り上げ対応）。
+   - 5枠上限時に6つ目をクリックすると「お気に入り枠の入れ替え（最大5つ）」モーダルが開き、差し替え枠およびメイン設定可否を選択可能。
+   - MAIN バッジおよび SET MAIN 操作で、ワンクリック★の登録先メインお気に入りを閲覧中でも即座に切り替え可能。
+2. 【チェックボックスによる複数お気に入りへの重複登録】
+   - カード右上・リスト行・フルスクリーン右上のスプリットボタン（★ | ▾）の ▾ から、登録済み最大5枠への重複登録・個別解除が可能（登録枠数バッジ表示）。
+   - 複数選択（EDITモード）ツールバーにも [SLOTS ▾] を追加し、チェックした複数のお気に入り枠へ一括コピー可能。
+3. 【ボタン形状・プルダウンUIの統一（デザイン調整）】
+   - お気に入りボタンとプルダウン矢印を縦区切り線付きのスプリット枠（★ | ▾）へ統合し、フルスクリーン右上・カード右上ボタン群を角丸四角（rounded-md）＋透過ガラス調へ統一。
+
+【進行】 (2026-12-08 00:19)
+[x] フォルダーカバー画像選択モーダルの階層ドリルダウン方式化＆URLメモリ解放最適化 (src/components/CategoryExplorer.tsx):
+1. 【開いた直後は「直下の階層一覧」のみを表示（全画像の一括読み込みを廃止）】
+   - 上位フォルダーで SET COVER を開いた際、配下全画像の一括取得を廃止し、直下の「サブフォルダー一覧」と「データセット（リスト）一覧」のみを瞬時に表示。
+2. 【パンくずナビ＆「戻る」ボタンによる階層移動】
+   - モーダル上部に [← 戻る] ボタンと階層パンくずを追加し、サブフォルダー〜データセット間を自由に行き来可能に改善。
+   - 検索欄も階層表示中は「フォルダー・セット名の絞り込み」、セット選択後は「画像名の絞り込み」として動的に機能。
+3. 【セット選択時のみ画像読込＆URLメモリ解放の徹底】
+   - データセット選択時のみそのセット内の画像を読み込み、フォルダー側・データセット側双方のカバー選択モーダルで事前URL生成＋遅延読み込み（loading="lazy"）に統一。
+   - 階層を戻った際やモーダルを閉じた際に URL.revokeObjectURL で確実にメモリを解放。
+
+【進行】 (2026-12-07 23:39)
+[x] 画像サイズ・アスペクト比率の自動判定・範囲サイズ抽出・サイズ別区切り表示（SPLIT BY SIZE）実装:
+1. 【サイズ・比率の自動判定とプリセット対応 (src/lib/sizeUtils.ts / src/lib/db.ts)】
+   - 比率（RATIO: 1:1、16:9、9:16、7:4、9:7、19:13、12:5 等SDXLプリセット含む整数比＋代表解像度併記）と解像度（PIXEL）の切替に対応。
+   - 未計測画像の width/height をバックグラウンドで軽量計測し、IndexedDB（updateImageDimensionsBatch）へ永続保存。
+2. 【検索範囲（Search Scope）横の「範囲サイズ抽出」ボタン】
+   - 検索範囲横の [範囲サイズ抽出]（SIZE EXTRACT (SCOPE)）ボタンから、scanImageSizesInScope による軽量メタデータ走査でサイズ・比率一覧を集計表示。
+   - 該当サイズボタンをクリックしてデータベースから直接取り出し（getImagesByIds）、Masonry やフルスクリーンで閲覧可能（未計測画像が残っている範囲のみ [未計測を解析] ボタンを表示）。
+3. 【1画面で段差なく見られる「サイズ別区切り（SPLIT BY SIZE）」＆単一サイズ抽出】
+   - 検索バー下のサイズバーに [サイズ別区切り] ボタンと該当サイズ・比率ボタン群を配置。
+   - 個別ボタンクリックで単一サイズ／比率へ絞り込み。ALL 選択時に [サイズ別区切り] をONにすると、サイズ／比率ごとの折りたたみ可能な見出しバーで区切り、各セクション内でMasonry列をリセットして段差を解消。
+
 【進行】 (2026-11-28 11:42)
 [x] 新テーマ3種（WHITE / COOL GRAY / GRAY）追加＆テーマ並び順統一（PAPERをMOCHA直下へ移動）:
 1. 【新テーマ3種の追加と配色・UI完全連動 (src/index.css / src/App.tsx / src/components/TopHeader.tsx)】
@@ -1776,6 +1988,12 @@ px tsc --noEmit（型チェック0エラー）の完全通過、ならびにPlay
 
 ▼ 23. SOLID LOGO & TYPOGRAPHY CREATOR (ロゴ＆タイポグラフィックリエイター)
 ------------------------------------------------------------------------
+  【完了】進捗 (2026-12-14 20:48)
+    [x] マークの左右反転機能（AI MARK / IMAGE パネルに ON/OFF ボタン・リセットボタン追加、縁取り含め 2D・3D 反映、保存・履歴対応）を統合完了。
+    [x] マークの回転機能（中心基準 -180°〜+180° スライダー、-90°/-45°/+45°/+90°/180° プリセットボタン、リセットボタン、2D・3D 反映、保存・履歴対応）を統合完了。
+    [x] 3D背景色の切り替え・カスタマイズ（白・グレー・黒のワンクリックボタン＋カスタムカラーピッカー、カメラ視点リセットなしのリアルタイム UPDATE_BG 反映、保存・書き出し対応）を統合完了。
+    [x] 既存の公式アイコン機能・meta theme-color 動的連動・PWAワイドサイズ展開を保持し、Service Worker 1.0.10 へ更新、本番ビルド確認（13.19s）、ならびに GitHub（origin/main 64456a4 / A-App gitlink）への同期・プッシュ完了。
+
   【完了】進捗 (2026-12-02 23:38)
     [x] リロード時に一瞬 PEPER テーマが表示されてから選択テーマ（LIGHT 等）に切り替わるテーマフラッシュ現象を修正（index.html <head> 内同期スクリプトによる data-theme・初期背景色即時適用、App.tsx uiTheme 初期化時同期および useEffect 内初期背景色クリア）。
     [x] Service Worker キャッシュ 
@@ -1817,6 +2035,23 @@ avicon.ico, pwa-icon.jpg を生成・適用）。
 
 ▼ 12. Stable Diffusion & Stability Matrix
 ------------------------------------------------------------------------
+  【完了】進捗 (2026-12-10 09:26)
+    [x] 事務所PC（Stability Matrix / ComfyUI Inference）へ、自宅環境と同一の Lightning 高速生成モデル2種を導入完了：
+        1. DreamShaperXL_Lightning.safetensors (6,939,220,250 bytes) → C:\StabilityMatrix\Data\Models\StableDiffusion\
+        2. sdxl_lightning_4step_lora.safetensors (393,854,592 bytes) → C:\StabilityMatrix\Data\Models\Lora\
+    [x] ComfyUI (extra_model_paths.yaml) および Stability Matrix Inference との共有パス配置・safetensors ヘッダー整合性確認済み。
+    [x] Inference プロジェクト3種（.smproj：C:\StabilityMatrix\Data\Projects\）の設定確認・自宅同期用記録完了（いずれも Prompt・NegativePrompt 空／HiresFix OFF／Seed ランダムで保存済み）：
+        - DreamShaperXL_Lightning.smproj : Steps 10 / CFG Scale 1.5 / 832x1216 / Sampler euler_ancestral / Scheduler normal
+        - NovaRealityXL.smproj           : Steps 21 / CFG Scale 5.0 / 832x1216 / Sampler euler_ancestral / Scheduler normal
+        - SDXL.smproj                    : Steps 21 / CFG Scale 5.0 / 832x1216 / Sampler euler_ancestral / Scheduler normal
+  【完了・共有基盤構築】進捗 (2026-12-10 17:34)
+    [x] Google Drive 共有専用フォルダを作成し、1号機・2号機・事務所PC共通で入れ替え共有できる初期値プロジェクト3種（添付最新設定準拠）を配備：
+        保存先: G:\マイドライブ\00_AI-SEARCH\00_AIエージェント専用\06_画像生成関連\Stability Matrix\Projects（共有用）\
+        - DreamShaperXL_Lightning.smproj : Steps 8  / CFG Scale 1.50 / 1152x896 / Euler Ancestral / Normal / HiresFix・Upscaler OFF
+        - NovaRealityXL.smproj           : Steps 20 / CFG Scale 5.00 / 832x1216 / Euler Ancestral / Normal / HiresFix・Upscaler OFF
+        - SDXL.smproj                    : Steps 20 / CFG Scale 5.00 / 832x1216 / Euler Ancestral / Normal / HiresFix・Upscaler OFF
+    [x] 同フォルダ内に1クリック入れ替え用バッチ（1_DriveからこのPCへ取り込む.bat / 2_このPCの変更をDriveへ保存.bat・CP932）を配置し、1号機（C:\StabilityMatrix\Data\Projects\）へ反映完了。
+
   【完了】進捗 (2026-09-20 11:52)
     [x] 1号機のreForge（Stability Matrix）環境へ、PC2号機のLoRA構成（add-detail-xl, sd_xl_offset, SDXL_FILM_PHOTOGRAPHY, SweatyRealism）および密着/絡み/体位制御LoRA 3種（French_Kiss, Intimate_Kiss, Couples_Intimate_Pose）の計7ファイルをダウンロード・配置完了。
     [x] 保存先: C:\StabilityMatrix\Data\Models\Lora（reForgeパッケージ models/Lora と自動同期）。
@@ -2052,6 +2287,10 @@ avicon.ico, pwa-icon.jpg を生成・適用）。
 
 ▼ 03. Solid Square Editor (ソリッドスクエア・エディター)
 ------------------------------------------------------------------------
+  【完了】進捗ログ (2026-12-15 21:22)
+    [x] フッターアクションバー全6ボタンへの Lucide アイコン配置（src/App.tsx: COPY=Copy / CLEAR=Eraser / PRINT=Printer / OPEN=Upload / OVERWRITE=Save / SAVE AS=Folder、サイズ13統一・英語ラベル維持）
+    [x] フッターボタン整列スタイルのCSS共通化（src/editor.css: .footer .action-btn へ display: inline-flex / align-items: center / justify-content: center / gap: 6px を統合し、全6ボタンの間隔・中央揃えを均一化）
+    [x] PWAキャッシュ（Service Worker: CACHE_NAME）を v113 へ更新し、GitHub Pagesデプロイ完了（commit: 35f7ca0）
   【完了】進捗ログ (2026-12-07 21:38)
     [x] CONFIRM DIALOG（確認ダイアログ）の OK ボタン文字色修正（GRAY #1f1f1f / MONO #111111 テーマ時に背景と同化して読めなかった現象を、activeTheme === 'gray' || activeTheme === 'mono' の場合のみ #ffffff 白抜き文字に切り替え、その他テーマは #000 を維持することで解消）
     [x] PWAキャッシュ（Service Worker: CACHE_NAME）を v110 へ繰り上げ、GitHub Pagesデプロイ完了（commit: f5e0531）
@@ -3126,6 +3365,19 @@ pm run deploy 成功、最新JS: index-Cjce_bVS.js、CSS: index-iIiafuhL.css）
       - GitHub Pagesデプロイ完了（
 pm run deploy 成功、最新JS: index-WzWuq5zY.js、CSS: index-iIiafuhL.css）
       - 親リポジトリ submodule link 更新完了（コミット: 2c354c0）
+  - **4桁カンマ数字の分割修正・無音停止対策・スペースキー一時停止/再開対応 (2026-12-11 13:38)**:
+    - **4桁カンマ数字の分割・分断修正（全音声エンジン対応）**:
+      - 読み上げ専用の数字連結処理（`normalizeNumbersForSpeech`）を追加し、`1,569円` や `12,345,678円` などの3桁区切り数字を音声側のみ連続桁へ変換して読み上げ（画面表示・編集欄・履歴のカンマ表記および非数値カンマは保持）。
+      - ローカル Edge-TTS 先頭チャンク分割（`findProtectedPunctIndex`）でも3桁区切り数字内の半角・全角カンマを区切り文字として誤分割しないよう保護。
+    - **音声エンジンの無音停止対策**:
+      - Haruka / Ichiro 等（`window.speechSynthesis`）: 開始待機猶予を非Google音声 `3000ms`・Google音声 `3500ms` に設定し、発声開始失敗やエラー時の自動リトライ（最大2回＋次チャンクフォールバック）と発声前の `paused` 解除を追加。アイドル状態での不要な `cancel()` と遅延キャンセル誤爆を抑止（`cancelSpeechSynthesisIfActive`）。
+      - 七海 / 啓太（ローカル Edge-TTS）: `pointerdown` / `keydown` / `touchstart` による `AudioContext` 事前解除に加え、`AudioContext` が `suspended` のままだった場合は波形を WAV Blob 化して `HTMLAudioElement` でフォールバック再生（`audioBufferToWavBlob` / `playLocalBlobAudio`）。
+    - **スペースキーでの一時停止／再開対応**:
+      - 「再生中」または「一時停止中」にスペースキーで即座に一時停止／再開を切替可能に（テキスト入力欄・URL入力欄・プルダウン操作中やボタンフォーカス時の二重反応を抑止）。
+    - **成果物**:
+      - GitHub個別リポジトリ: `https://github.com/soroeru-afk/SOLID-TTS-CLIPBOARD-READER.git`（コミット: `646dd85`）
+      - GitHub Pagesデプロイ完了（`npm run deploy` 成功、最新JS: `index-Ce1BuGBX.js`、CSS: `index-CLYPdRke.css`）
+      - 親リポジトリ submodule link 更新完了（コミット: `0b60e27`）
 
 
 
@@ -3627,7 +3879,7 @@ pm run build 通過後、-SOLID-STUDIO-AI-SEARCH の main ブランチ（76e5f6d
     - `初回セットアップ.bat`（CP932）の `[3/4]` へデスクトップショートカット **`Superwhisper 音声トリガー再起動.lnk`**（`wscript.exe` → `再起動.vbs`、アイコン `shell32.dll,238`）の自動作成を追加し、テスト検証完了。
     - Drive 共有マスター `Superwhisper_VoiceTrigger.zip` および `20261207_Superwhisper_VoiceTrigger_完全安定動作版(1・2号機共通マスター).zip` の両方を最新安定版へ同期済み。
     - 完了ログ `20261207_1026_- Superwhisper_VoiceTrigger_事務所同期・CoreAudio同期・開始ワード拡張・再起動ショートカット標準化完了.txt` を出力済み。
-    - **【自宅PC向け申し送り】**: 自宅PCへ戻ったら最新 ZIP を展開して `初回セットアップ.bat` を実行（またはデスクトップへ `Superwhisper 音声トリガー再起動.lnk`（アイコン `shell32.dll,238`）を作成して再起動）すれば、事務所PCと完全同一環境（5系統開始ワード＋除外ガード＋CoreAudio同期＋再起動ショートカット）になる。
+    - **【自宅PC向け申し送り】**: 自宅PCへ戻ったら最新 ZIP を展開して `初回セットアップ.bat` を実行（またはデスクトップへ `Superwhisper 音声トリガー再起動.lnk`（アイコン `shell32.dll,238`）を作成して再起動）すれば、事務所PCと完全同一環境（最新版は4語開始ワード「ロックオン／スタンバイ／ボイスオン／マイクオン」＋スピーカー再生中ガード＋CoreAudio同期＋再起動／停止ショートカット）になる。
   - **[2026-12-07 10:46] 「ボイス」→「ボイスオン」変更＆文字起こし完了待機上限 20秒化（共有マスター同期）**:
     - 読み上げ中の単体「ボイス」での誤起動を解消するため、開始ワードおよび特化文法 (`"ボイス オン"`) を **`ボイスオン`**（救済：`ボイス音` / `ぼいすおん`）へ変更。
     - 実測で文字起こし完了まで 10.20秒かかったケースにより確認待ち移行前にタイムアウトし「送信」が無効化されていた問題を解消するため、`WAIT_FOR_PASTE_TIMEOUT` を `10.0秒 → 20.0秒` へ延長し、`CONFIRM_SEND_WORDS` に `投信` / `とうしん` / `増進` / `ぞうしん` / `そうし` を補強。
@@ -3650,7 +3902,7 @@ pm run build 通過後、-SOLID-STUDIO-AI-SEARCH の main ブランチ（76e5f6d
   - 旧 `voice_trigger.py` (PID `7268`) を停止し、Drive 最新マスター（`Superwhisper_VoiceTrigger.zip` 2026-12-07 14:00版）を `C:\Users\soroe\A-App\Superwhisper_VoiceTrigger` へ上書き展開（`EdgeTTS_LocalServer` は全8ファイル SHA256 一致・最新確認済、Superwhisper カスタムモード6種もコマンド除外ルール適用済を確認）。
   - デスクトップへ `C:\Users\soroe\OneDrive\デスクトップ\Superwhisper 音声トリガー再起動.lnk`（`wscript.exe` → `再起動.vbs`、アイコン `shell32.dll,238`）を作成。
   - `%APPDATA%\Antigravity\User\keybindings.json` へ `ctrl+alt+f12` (`antigravity.agentSidePanel.focus`) を登録。
-  - `再起動.vbs` で起動し、`voice_trigger.log` にて5系統開始ワード（`ロックオン / 録音 / ウィスパー / スタンバイ / ボイスオン`）・`状態自動同期 : 有効 (CoreAudio)`・`UIオートフォーカス: 有効 (Windows UIA)`・`入力欄アシスト : 有効 (http://127.0.0.1:5056)`・`【待機中】` 到達（PID `5760`）、および `127.0.0.1:5056/poll` と `127.0.0.1:5055/health` の正常応答を確認。
+  - `再起動.vbs` で起動し、`voice_trigger.log` にて当時の5系統開始ワード（※2026-12-08に「録音／ウィスパー」を廃止し現在は **`ロックオン / スタンバイ / ボイスオン / マイクオン`** へ移行済み）・`状態自動同期 : 有効 (CoreAudio)`・`UIオートフォーカス: 有効 (Windows UIA)`・`入力欄アシスト : 有効 (http://127.0.0.1:5056)`・`【待機中】` 到達（PID `5760`）、および `127.0.0.1:5056/poll` と `127.0.0.1:5055/health` の正常応答を確認。
 - **[2026-12-07 18:50] Superwhisper_VoiceTrigger 2号機PC デスクトップ停止ショートカット作成完了**:
   - デスクトップへ `C:\Users\soroe\OneDrive\デスクトップ\Superwhisper 音声トリガー停止.lnk`（`wscript.exe` → `停止.vbs`、アイコン `shell32.dll,27`）を作成。
   - `停止.vbs` での完全停止（稼働プロセス 0 件）および `再起動.vbs` での再起動復帰（`【待機中】` 到達、`127.0.0.1:5056/poll` `200 OK`）を検証完了。
@@ -3663,3 +3915,260 @@ pm run build 通過後、-SOLID-STUDIO-AI-SEARCH の main ブランチ（76e5f6d
   - `初回セットアップ.bat`（CP932）へデスクトップ `Superwhisper 音声トリガー停止.lnk`（`shell32.dll,27`）自動作成を追加し、Drive 共有マスター 2種（`Superwhisper_VoiceTrigger.zip` / `20261207_Superwhisper_VoiceTrigger_完全安定動作版(1・2号機共通マスター).zip`）を更新済み。
   - 検証: `py_compile` 合格・単体テスト（ホイール開始→2回目キャンセル `esc`・手動 `F1` 停止→確認待ち→送信）合格・実機 `127.0.0.1:5056/poll` `200 OK` 確認。
   - **【1号機同期用メモ】**: 1号機でも Drive の最新 `Superwhisper_VoiceTrigger.zip` を上書き展開し、`初回セットアップ.bat`（または `再起動.vbs` ＋デスクトップ停止ショートカット追加）を実行すれば 2号機と完全同一仕様（第10項追記済み）になります。
+  - **[2026-12-08 08:43] Superwhisper_VoiceTrigger 事務所PC（RTX-NO2PC）へ2号機19:00改修分（②③）を同期完了**:
+    - Drive 最新マスター Superwhisper_VoiceTrigger.zip から C:\Users\soroe\Documents\A-App\Superwhisper_VoiceTrigger\ へ同期展開（デスクトップ停止ショートカットは対象外のまま維持）。
+    - マウスホイール2回目押し即キャンセル（WHEEL_STOP_CANCELS = True）・手動 F1 停止後の確認待ち移行（send_f1=False）・CONFIRM_IME_EDIT_GUARD_SECONDS = 60.0・確認待ちクリック期限延長を含め、py_compile および全 9 テスト合格を確認済み（旧プロセス PID=16808 停止完了）。
+  - **[2026-12-08 19:08] Superwhisper_VoiceTrigger 誤爆防止強化（開始ワード3語化＋特化二重チェック厳格化＋CoreAudioスピーカー再生中自動ガード）**:
+    - 実機ログ調査（`voice_trigger.log` 17:36〜17:43）にて動画再生中の誤起動4回すべてが `「録音」(特化)`、累計でも `(特化)` 側が22/31回と判明したため、以下の3層誤爆対策を `voice_trigger.py` へ実装：
+      1) **開始ワード3語絞り込み＆曖昧救済削除**: `START_WORDS` / `_CMD_GRAMMAR_WORDS` を **`ロックオン`・`スタンバイ`・`ボイスオン`** の3系統に統一（誤爆しやすい `録音`・`ウィスパー` および短い部分一致救済 `ロック`・`録`・`ロッカー`・`六甲`・`六今` を削除）。
+      2) **`(特化)` 認識の単独発火禁止（二重チェック厳格化）**: `_handle_cmd_grammar` の `is_final` 単独許可を廃止し、`STATE_IDLE` / `STATE_CONFIRM_WAIT` ともに通常認識側の音一致（`_std_matches_homophone`）が伴う場合のみ発火するよう変更。
+      3) **CoreAudio スピーカー出力監視ガード（`SpeakerOutputMonitor`）**: Windows WASAPI `IAudioMeterInformation` でアクティブな再生エンドポイントを30ms間隔監視（しきい値 `0.0015` / 余韻 `0.85s`）し、動画や読み上げ・口パク音声がスピーカーから出ている間は音声起動を自動ブロック（ホイール押し・`F1` は常時有効、確認待ちは `0.45s` 未満の短い効果音 `ピコッ` 等を除外）。
+    - 検証・同期: `py_compile` 合格・全6単体テスト合格（3語絞り込み／特化二重チェック／タイミング状態遷移／生CoreAudio起動停止）、`起動.vbs` 再起動後の `voice_trigger.log` で `開始ワード : ロックオン, スタンバイ, ボイスオン`・`再生中誤爆ガード: 有効 (CoreAudio出力監視)`・`127.0.0.1:5056/poll` `200 OK` を確認済み。共有マスター ZIP 2種（`Superwhisper_VoiceTrigger.zip` / `20261208_Superwhisper_VoiceTrigger_完全安定動作版(1・2号機共通マスター).zip`）更新済み。
+  - **[2026-12-08 19:19] ステレオBGM環境での「ロックオン／ボイスオン／スタンバイ」反応感度チューニング**:
+    - 原因調査（`voice_trigger.log` 19:12〜19:16）にて、ステレオBGM下で通常認識が `ロックオン` を `録音`、`ボイスオン` を `ボイス村／ボイス論／ボイス版／ボストン／ボーイさん`、`スタンバイ` を `三代／九産大` と出力し厳格な二重チェックに弾かれていた点、および特化文法に `"ロック 音"` `"ボイス 音"` `"ボイス おん"`（Vosk実語彙）が未登録だった点を特定。
+    - 対策: 1) `_CMD_GRAMMAR_WORDS` へ Vosk 語彙検証済みの分割音表記（`ロック オン / ロック 音 / ろっく おん / ボイス 音 / ボイス おん / スタン バイ`）を追加。2) `_CMD_START_HOMOPHONES` で特化認識一致時に上記実測揺れ（`録音`, `ボイス村`, `ボストン`, `三代` 等）での即時照合を許可（単独では絶対発火しない安全設計を維持）。3) `is_final` 時に `[unk]` が1個以下かつ通常文が10文字以下の単発呼びかけなら確定許可（長文動画独白の誤爆は遮断）。4) `SPEAKER_CONFIRM_MIN_ACTIVE_SEC` を `0.45s → 1.0s` へ引き上げ、Superwhisper 完了通知音による確認待ち中の誤反応・ログ通知を解消。
+    - 検証・同期: 実モデル読み込みテスト・全4テスト・`py_compile`・`起動.vbs` 再起動（PID 18084 / `127.0.0.1:5056/poll` `200 OK`）・マスター ZIP 2種検証完了。
+  - **[2026-12-08 19:30] 開始ワードへ「マイクオン（Mic on）」を追加**:
+    - 小声・滑舌の相性テストのため、既存の3語（`ロックオン`・`スタンバイ`・`ボイスオン`）を残したまま4語目として **`マイクオン`** を追加（`使い方メモ.txt` 同期済み）。
+    - Vosk 実辞書検証済みの `マイク オン / マイク 音 / マイク おん` を特化文法へ組み込み、通常認識側が `マイコン` / `マイク` 等と聞き違えた場合も特化認識一致時のみ救済する構成を適用（単独では誤爆させない設計）。
+    - 検証・同期: `py_compile` 合格・実モデル確認・`起動.vbs` 再起動（PID 3160 / `127.0.0.1:5056/poll` `200 OK`）・マスター ZIP 2種更新＆整合性検証完了。
+  - **[2026-12-08 19:50] 開始ワード4語化（「録音／ウィスパー」廃止→「マイクオン」追加）関連ログ・ドキュメント統一完了**:
+    - 実機テストにて `マイクオン`（`マイコン` 寄りの軽い発声含む）が7回連続で一発起動したことを確認し、「とりあえずこの構成で運用」方針確定。
+    - Drive 上の関連ログ・引き継ぎ手順（`20261207_0036_- ...txt` / `20261207_1026_- ...txt` 第11項追記 / 進捗マップ申し送り箇所）で旧「録音」「ウィスパー」表記を新仕様（`ロックオン／スタンバイ／ボイスオン／マイクオン`）へ統一し、完了ログ `20261208_1949_- Superwhisper_VoiceTrigger_開始ワード再編・マイクオン追加・スピーカー再生ガード完了.txt` を出力。
+    - `voice_trigger.py` 内の旧「ウィスパー」向け分岐コメント整理、`py_compile`・マスター ZIP 2種（`Superwhisper_VoiceTrigger.zip` / `20261208_Superwhisper_VoiceTrigger_完全安定動作版(1・2号機共通マスター).zip`）・進捗マップ（Drive＆`A-App/data/`）同期完了。
+  - **[2026-12-08 19:56] GRTX-NO3（自宅PC）へ 2026-12-08 19:50 最新マスター同期完了**:
+    - Drive 最新マスター `Superwhisper_VoiceTrigger.zip` を `C:\Users\soroe\A-App\Superwhisper_VoiceTrigger\` へ展開（`voice_trigger.py` 123,945 bytes / `使い方メモ.txt` 6,690 bytes）、`py_compile` 合格。
+    - `pythonw.exe`（PID: `19356`）常駐起動・35秒継続稼働・`voice_trigger.log` にて開始4語（`ロックオン, スタンバイ, ボイスオン, マイクオン`）・`再生中誤爆ガード: 有効 (CoreAudio出力監視)`・`状態自動同期: 有効 (CoreAudio)`・`UIオートフォーカス: 有効 (Windows UIA)`・`http://127.0.0.1:5056/poll` `200 OK` を確認済み。
+
+  - **[2026-12-09 08:23] RTX-NO2PC（事務所PC）へ 2026-12-08 19:50 最新マスター同期完了**:
+    - Drive 最新マスター `Superwhisper_VoiceTrigger.zip` を `C:\Users\soroe\Documents\A-App\Superwhisper_VoiceTrigger\` へ展開（`voice_trigger.py` 123,945 bytes / `使い方メモ.txt` 6,690 bytes、`vosk-model-small-ja-0.22` は維持）、`py_compile` 合格。
+    - 旧プロセス（PID: `4536`）停止後、WMI経由の `再起動.vbs` により `pythonw.exe`（PID: `20836`）で常駐再起動し、`voice_trigger.log` にて開始4語（`ロックオン, スタンバイ, ボイスオン, マイクオン`）・`再生中誤爆ガード: 有効 (CoreAudio出力監視)`・`状態自動同期    : 有効 (CoreAudio)`・`UIオートフォーカス: 有効 (Windows UIA)`・`【待機中】` 到達、および `http://127.0.0.1:5056/poll` `200 OK` を確認済み。
+
+  - 【AI検索版 v3.10.17 ＆ Gemini版 fix45(14.6.18.45)：AI免責文言の画面非表示＆読み上げ・保存ログ除外対応】(2026-12-08):
+    - 金融・医療・法律関連などで必ず出力される「AI の回答には間違いが含まれている場合があります。」「〜に関するアドバイスについては、専門家にご相談ください。」「詳細」等の免責文言を3層で完全カット：
+      1) 画面表示: 本文を絶対に巻き込まない厳格判定（15〜220文字・見出し/リスト/コード不含・免責文言のみ一致）で画面から非表示化（hideAIDisclaimers / hideGeminiDisclaimers）。
+      2) 読み上げ除外: 全文読み上げ・段落クリック読み上げ・自動読み上げすべてから除外。
+      3) 保存ログ除外: ローカル保存・Googleドライブ保存のテキストからも完全除外。
+    - 成果物（Googleドライブ正マスター＆ローカル同期＆_確定版配信自動更新対応・構文検証済み）:
+      - G:\マイドライブ\00_AI-SEARCH\00_AIエージェント専用\05_Tampermonkey\---------- Google検索AIモード コントロールパネル v3.10.17 ＜AI免責文言非表示＆読み上げ・保存除外対応版＞-3.10.17.txt
+      - G:\マイドライブ\00_AI-SEARCH\00_AIエージェント専用\05_Tampermonkey\---------- GeminiManager_v14618 ＜AI免責文言非表示＆読み上げ・保存除外対応版＞-14.6.18fix45.txt
+      - G:\マイドライブ\00_AI-SEARCH\00_AIエージェント専用\05_Tampermonkey\_確定版配信\GoogleAISearchManager.user.js (v3.10.17)
+      - G:\マイドライブ\00_AI-SEARCH\00_AIエージェント専用\05_Tampermonkey\_確定版配信\GeminiManager.user.js (v14.6.18.45)
+    - ステータス: 【動作確認OK】カオルさま実機確認完了（AI検索版 v3.10.17 / Gemini版 v14.6.18.45 ともに自動更新後、免責文言の非表示・読み上げ除外ともに正常動作を確認 2026-12-08）。
+
+  - 【Superwhisper_VoiceTrigger (voice_trigger.py)：録音中の誤停止・誤キャンセル根絶アップデート】(2026-12-10):
+    - 原因特定（実ログ検証）: 話している途中に突然画面が閉じる現象の主因として、①コマンド特化認識（16語制限文法）が確定(is_final)時に通常認識との照合なしで即実行していたため、関係ない会話や「ん」等を「キャンセル」「送信」「ストップ」へ誤分類してEsc/F1を発火していた点、②_STD_HOMOPHONESに「でした」「でし」「とっ」「そうし」「キャン」等の日常会話頻出語が混入していた点を特定。
+    - 修正内容:
+      1) _handle_cmd_grammar の録音中・確認待ち双方の is_final 判定でも、通常認識側の直近/部分テキスト（_std_matches_homophone）との二重照合を必須化し、通常認識でコマンド音が聞こえていない誤分類を100%ブロック。
+      2) 日常語誤爆ワード（「でした」「でし」「とっ」「てし」「消し」「そうし」「キャン」）を削除し、「トップ/とっぷ」等の短縮救済語も [unk] 混入時は単発発話のみ許可する安全ガードを追加。
+    - 成果物: C:\Users\soroe\Documents\A-App\Superwhisper_VoiceTrigger\voice_trigger.py ＆ Googleドライブ正マスター Superwhisper_VoiceTrigger.zip 同期・テスト検証済み。
+  - 【Superwhisper_VoiceTrigger (voice_trigger.py)：待機中「おいしそうだよねー」誤起動修正】(2026-12-10):
+    - 原因特定（実ログ検証）: 「おいしそうだよねー」(8文字)や「王者ねー」(4文字)といった短い雑談時に、特化認識が「ボイスオン」へ誤分類した際、_can_trigger_cmd_start 内の「通常認識が10文字以下なら中身を問わず起動する」無条件抜け道(len(std_ref)<=10)と「帽子」等の緩い同音リストがバッティングし誤起動していた。
+    - 修正: 10文字以下の無条件通過ルートを撤廃し、通常認識側に別の日本語が入っている場合は同音照合一致時のみ起動許可へ厳格化（「帽子」「ボーイさん」「ボストン」も削除）。テスト・GDrive ZIP同期完了。
+  - **[2026-12-10 17:55] GRTX-NO3（自宅PC・2号機）へ 2026-12-10 最新マスター同期完了**:
+    - Drive 最新マスター `Superwhisper_VoiceTrigger.zip`（2026-12-10 11:19版、`voice_trigger.py` 125,296 bytes）を `C:\Users\soroe\A-App\Superwhisper_VoiceTrigger\` へ同期展開し、`py_compile`・実モデル全4テスト・`起動.vbs` 常駐再起動・`http://127.0.0.1:5056/poll` `200 OK` を確認済み。
+
+  - 【AI検索版 v3.10.22 / Gemini版 fix50(14.6.18.50) / ChatGPT版 fix56(14.6.18.56)：自動読み上げ安定化＆Haruka・Ichiroカンマ数字分割修正】(2026-12-11):
+    - Haruka/Ichiroの4桁カンマ分割（「1,569円」が「1」「569円」に分断）を全3スクリプトで修正:
+      1) 音声再生入口（speak / startSpeechSession）限定で3桁区切りカンマを連結する gaiNormalizeNumbersForSpeech / normalizeNumbersForSpeech を実装（画面表示およびDrive/ローカル保存テキストの「1,569円」表記は完全保持）。
+      2) チャンク分割（gaiSplitChunks / splitSpeechChunks）の読点分割正規表現（subRegex）で数字内カンマ（1,569 / 12,345,678 等）を区切り文字扱いしないよう保護（抑揚ONでも分割されない）。
+    - 自動読み上げ（AI検索版・Gemini版）および各音声再生エンジンの安定化:
+      1) AI検索版: URL/タイトル監視が質問送信5秒以降に誤ってアーム解除・既存スナップショット上書きしていたデグレードを解消（popstateのみ解除し、AIモード内で質問待機中は保持）。F5手動リロード時は必ず解除し、10文字以上の短いAI回答も拾えるよう getAIContentElements(minLen) を拡張。
+      2) AI検索版・Gemini版共通: 質問入力検知窓を15秒→5分へ拡大（beforeinput/paste/compositionend/submit対応＋送信後入力クリア検知保険追加＋/gem/等遷移許可＋停止ボタン生成状態連動）。待機タイムアウトを180秒（生成中・文字伸長中は延長）へ拡張。
+      3) 全3スクリプト音声エンジン共通: speechSynthesis（Haruka/Ichiro含む）の開始待機を3000〜3500msへ拡大し、一時停止・エラー時に非Google音声も最大2回自動リトライ回復＋paused解除を実装。ローカルEdge音声（七海/啓太）は操作ジェスチャー時のAudioContext事前解除とsuspended時のWAV Blob <audio>フォールバックを追加。
+    - 成果物（_確定版配信・GDrive .txt・ローカル .txt SHA256完全一致・5055配信確認済み）:
+      - GoogleAISearchManager.user.js (v3.10.22 / sha256: ddeb3292d8fe...)
+      - GeminiManager.user.js (v14.6.18.50 / sha256: de7992da01f3...)
+      - ChatGPTManager.user.js (v14.6.18.56 / sha256: 0bb64b7b255d...)
+
+  - 【Superwhisper_VoiceTrigger ＆ Tampermonkey全3種：録音中の途中終了誤爆解消＋読み上げ音声一時停止/再開（ストップ／再開）実装】(2026-12-11):
+    - 途中終了誤爆の完全解消（Superwhisper自体のタイムアウトではなく voice_trigger.py 側のF1誤送信が原因であることを実ログ・meta.jsonで特定）:
+      1) 「一時停止」「自動送信」等の複合語末が終了ワードに一致しないよう _END_COMPOUND_EXCLUDES を新設。
+      2) 「トップ／とっぷ」等の短縮救済語(_SHORT_HOMOPHONE_GUARD)のlen>8抜け道を廃止し、特化[unk]なし＆単独発話のみ許可へ厳格化（会話中の「クリップボードマネージャーの方も」等での[終了検知]を根絶）。
+      3) 特化側コマンド後続に[unk]がある途中発話を除外し、END_WORD_HOLD_SECONDS を 0.65秒→1.25秒へ拡大（確定is_final時は即終了を維持）。
+    - Tampermonkey 読み上げの音声一時停止・再開連携（5056ブリッジ拡張＋専用Vosk認識 _tts_cmd/_tts_std）:
+      1) AI検索版(v3.10.23) / Gemini版(v14.6.18.51) / ChatGPT版(v14.6.18.57) の /poll にタブ別 tts 状態(playing/paused/idle)と本文セルフガード(guard)を送信し、読み上げ中に「ストップ／一時停止」で一時停止、一時停止中に「再開／つづき」で再開可能に実装（AI本文内のストップ高・一時停止での自爆停止を自動防止）。
+    - 検証・同期: test_voice_trigger.py 合格、verify_fixes.js (v3.10.23 / fix51 / fix57 SHA256一致＆5055配信) 合格、起動.vbs で常駐再起動＆voice_trigger.log【待機中】＋5056/poll応答確認、Drive ZIP 2種（Superwhisper_VoiceTrigger.zip / 20261211_...完全安定動作版）同期完了。
+
+  - 【Tampermonkey 全3種（v3.10.24 / fix52 / fix58）＆ VoiceTrigger：複数回一時停止・再開完全安定化＋動画口パク再追従修復】(2026-12-11):
+    - 2回目以降の停止→再開失敗の根絶:
+      1) speechSynthesis（Haruka/Ichiro/Google）の pause()/resume() によるWindows Chrome固着を廃止し、文字位置保存＆clean cancel＋境界からの再発声方式へ刷新。
+      2) ローカルEdge-TTS（七海/啓太）の actx.suspend() を廃止し、再生秒数オフセット記録＋srcNode停止＆再開始（AudioContextはrunning常時維持）へ刷新。
+      3) voice_trigger.py 側の連続再生中のVoskビーム定期リフレッシュ（8秒間隔）＆「トップ／とっぷ」補助とブラウザ側35ms高速同期＋バックグラウンド再生タブ監視を実装。
+    - 動画口パク追従の修復（Space・音声共通）:
+      1) GAI版・Gemini版の utter.onstart/onboundary および checkTimer へ playAvatarVideo/gaiPlayAvatarVideo 復帰処理を追加（チャンク跨ぎ再開時の無動作を解消）。
+      2) ended時先頭復帰＆muted自動フォールバック再生を共通化。
+    - 検証: test_voice_trigger.py・verify_fixes.js・起動.vbs再起動・5055/5056実配信・Drive ZIP同期すべて完了。
+
+  - 【VoiceTrigger ＆ Tampermonkey 全3種（v3.10.25 / fix53 / fix59）：読み上げ一時停止ワードへ「停止／止める／止めて」追加＆誤反応対策】(2026-12-11):
+    - 言いやすい停止ワード拡張（VoiceTrigger側 _TTS_CMD_GRAMMAR_WORDS ＋ _match_tts_pause_word）:
+      1) 「ストップ」「一時停止」に加え「停止」「ていし」「止める」「とめる」「止めて」（Vosk分割の「止め て」含む）でも読み上げ一時停止が可能に。再開ワードは「再開／続き／つづき」を維持。
+      2) 通常認識側の最終単語トークン完全一致＆カテゴリ照合を必須化し、「まとめて」「認めて」「求める」「再生停止」等の一般語誤反応を完全防止。Superwhisper録音中側(STOP_ONLY_WORDS)には混ぜず録音中の安定性も維持。
+      3) Tampermonkey全3種の selfGuard 正規表現も拡張（本文内の「停止／止める／止めて」読み上げによる自爆停止を防止）。
+    - 検証・同期: test_voice_trigger.py・verify_fixes.js・起動.vbs常駐再起動(5056)・5055配信・Drive ZIP 2種同期完了。
+
+  - 【VoiceTrigger：Superwhisper録音終了ワード（確認待ち）へも「止める／止めて」を追加＋単語単位誤爆防止】(2026-12-11):
+    - 既存の「停止／ていし／ストップ／すとっぷ」に加え、Superwhisper録音停止用 STOP_ONLY_WORDS・_CMD_GRAMMAR_WORDS・_STD_HOMOPHONES[STOP] へ「止める／とめる／止めて（止め て）」を追加。
+    - _END_COMPOUND_EXCLUDES および単語単位トークン照合により「まとめる／認める／求める／まとめて／認めて／受け止める／受け止めて」等の会話中誤停止を完全除外（静止猶予 1.25秒も維持）。
+    - 検証・同期: test_voice_trigger.py・起動.vbs常駐再起動(5056)・Drive ZIP 2種（Superwhisper_VoiceTrigger.zip / 20261211固定マスター）同期完了。
+  - **[2026-12-11 18:00] GRTX-NO3（自宅PC）へ 2026-12-11 最新マスター同期完了**:
+    - Drive 最新マスター `Superwhisper_VoiceTrigger.zip`（2026-12-11 13:26版、`voice_trigger.py` 143,507 bytes / `使い方メモ.txt` 7,189 bytes）を `C:\Users\soroe\A-App\Superwhisper_VoiceTrigger\` へ上書き展開し、`py_compile` 合格。
+    - `pythonw.exe`（PID: `5552`）常駐再起動・35秒以上継続稼働、`voice_trigger.log` の終了ワード拡張（`止める, とめる, 止めて`）・`【待機中】` 到達、`127.0.0.1:5056/poll` `200 OK`、および `127.0.0.1:5055` からの Tampermonkey 全3種最新版（`14.6.18.53` / `14.6.18.59` / `3.10.25`）配信を確認済み。
+  - **[2026-12-11 18:15] Tampermonkey 読み上げ音声停止の反応感度改善＆「黙って」追加（1・2号機共通マスター同期）**:
+    - 原因修正（`voice_trigger.py`）:
+      1) スピーカー再生中に「ストップ」と言った際、特化認識に `[unk]` が先行して付いた場合や通常認識が `...トップ` になった場合に厳格条件が弾いていた問題を修正（文末判定＋語尾一致化）。
+      2) 読み上げ一時停止ワードへ **「黙って」**（`_TTS_CMD_GRAMMAR_WORDS` へ `黙って` / `黙っ て`）を追加し、`使い方メモ.txt` へ追記。
+      3) Tampermonkey ポーリング保持期限を `2.2秒 → 4.5秒` へ延長（バックグラウンドタブ遅延による途中リセット防止）、再開（「再開」「再会」「続き」）照合・10秒ビーム更新条件・`/tts-status` 診断エンドポイント＆ `[TTS連携]` 状態ログを追加。
+    - 検証・同期: `py_compile` 合格・TTS単体テスト16件全合格・`pythonw.exe`（PID `6304`）再起動・`/tts-status` 確認・Drive マスター ZIP 2種＆進捗マップ同期完了。
+  - **[2026-12-12 00:50] 1号機（NEXT-G2025）へ 2026-12-11 最新マスター同期完了**:
+    - Drive 最新マスター `Superwhisper_VoiceTrigger.zip`（2026-12-11 18:14版、`voice_trigger.py` 146,903 bytes / `使い方メモ.txt` 7,207 bytes）を `C:\Users\soroe\A-App\Superwhisper_VoiceTrigger\` へ同期展開し、`py_compile`・終了ワード誤爆ガード＆TTS一時停止/再開（「黙って」「止める」「止めて」「停止」「ストップ」「再開」）全3テスト合格を確認済み。
+    - `起動.vbs` 再起動（`pythonw.exe`）、`voice_trigger.log` での新停止ワード＆`【待機中】` 到達、`127.0.0.1:5056/poll` / `/tts-status` `200 OK`、および `127.0.0.1:5055` からの Tampermonkey 最新3種（`GeminiManager` `14.6.18.53` / `ChatGPTManager` `14.6.18.59` / `GoogleAISearchManager` `3.10.25`）配信を確認済み。
+
+- 2026/12/11:
+  - 【SOLID BLOCKPOSE STUDIO BGM+】:
+    - BLOCK / HUMAN モデル統合とポーズライブラリ共通化:
+      - 共通ポーズ（POSES）および旧localStorageデータ自動移行処理を実装。
+      - ブロックモデルの片面バイザー化（+Z正面）により前後方向をHUMANと統一。
+      - 標準6ポーズのカスタマイズおよび初期値復元（Reset to Default）に対応。
+    - ポーズ編集・リピート機能の強化:
+      - 関節リミット（Joint Limit）ON/OFF切替、ポーズ複製（Duplicate）、左右反転（mirrorPoseAngles）を追加。
+      - ポーズライブラリ各カードに選択リピート用チェックボックスを配置、左右交互ループ（Mirror Loop）トグルを追加。
+      - ポーズエディタ内17関節項目・操作ボタンの日本語辞書（jaDict）完全対応。
+    - 回転・フォーメーション・向き制御:
+      - 自動回転の逆回転（Reverse Rotation）共有対応、フォーマットチェンジ切替間隔スライダー（0.5s〜30.0s）を追加。
+      - モデルの向きモード（FRONT / ORBIT / OUT / IN）および角度微調整（-180°〜+180°）をBlockPerson / HumanPerson双方の滑らかなrotationYスプリング補間で実装。
+    - 動きの補間（連動SYNC ＋ ソフト⇔キビキビ 0%〜100%連続スライダー）:
+      - サイクル間隔に合わせてMAX姿勢まで到達する時間ベース補間（getPoseSpringConfig）および旧形式自動変換を実装。
+    - モーションプリセット（Motion Preset）機能:
+      - 標準4種（DEFAULT / RING RUN / SQUAT LOOP / SLOW SHOWCASE）＋カスタムプリセットの登録・上書き・削除を実装。
+      - localStorage自動保存、JSONエクスポート/インポート、PWA <meta name="theme-color"> 動的同期を維持・統合。
+    - 型チェック（tsc --noEmit）・本番ビルド（Vite）エラー0で通過、個別リポジトリ（origin/main）および親リポジトリ（A-App gitlink）へプッシュ完了。
+
+- 2026/12/11 (PWA更新分):
+  - 【SOLID BLOCKPOSE STUDIO BGM+】:
+    - モデルの向き「自動回転（SPIN）」追加＆回転速度（0.1x〜10.0x）調整スライダーへ変更。
+    - デフォルト（標準）モーションプリセットの初期値調整（0.60s / 15% / カメラ4.0x）。
+    - 標準プリセット（「リング疾走」「屈伸ループ」「ゆったり鑑賞」）の名前変更・上書き保存・初期値リセット対応（「デフォルト（標準）」は基準値保護）。
+    - 初期ポーズ調整（RUNNING: 左脚+43°・右脚-89° / SITTING: 上半身前傾+43°）。
+    - 上部HUD FORMATIONタブに高さ（Height: -1.50〜+2.00）追加、影の長さ（Shadow Length）下限を 0 まで拡張。
+    - POSE SETTING パネル配置整理（自動回転を自動サイクル直下、フォーマットチェンジをランダムポーズ直下、オプション設定にシネマティックビュー格納）。
+    - POSE LIBRARY リピート対象に「選択のみ（✓）／除外指定（×・打ち消し線）」切替スイッチと解除ボタンを追加（localStorage・モーションプリセット・JSON入出力対応）。
+    - 型チェック（tsc --noEmit）・本番ビルド（Vite）通過、個別リポジトリ（origin/main）および親リポジトリ（A-App gitlink）へプッシュ完了。
+
+- 2026/12/11 (カメラ投影中心オフセット対応):
+  - 【SOLID BLOCKPOSE STUDIO BGM+】:
+    - カメラ投影中心オフセット（THREE.PerspectiveCamera.setViewOffset）の実装:
+      - 3Dキャンバスは全幅100%固定のまま（WebGL再生成・リサイズ負荷ゼロ・モデル拡大縮小ゼロ）、左/右サイドバー開閉状態および幅に応じて投影中心だけを自動シフトし、空きエリア中央へ配置（閉時は clearViewOffset() で画面中央）。
+      - サイドバー側のCSSアニメーション（0.24s / cubic-bezier(0.16, 1, 0.3, 1)）と完全同期した毎フレーム補間、境界ドラッグ幅調整時の即時追従、リサイズ/全画面切替時の自動再同期を実装。
+    - 型チェック（tsc --noEmit）・本番ビルド（Vite）通過、個別リポジトリ（origin/main）および親リポジトリ（A-App gitlink）へプッシュ完了。
+
+- 2026/12/12:
+  - 【SOLID BLOCKPOSE STUDIO BGM+】:
+    - サンプル曲専用タブ（「サンプル / SAMPLES」）の新設:
+      - 通常の「プレイリスト / PLAYLISTS」とタブ分離し、ユーザープレイリストを保ったまま内蔵サンプル曲を独立再生・ビジュアル連動可能に（従来の Add Samples / Casa Bossa Nova を削除）。
+    - サンプル曲の追加・並び替え（全6曲）:
+      - Midnight Promenade / Arrival at the Grand Plaza / The Velvet Curtains Rise / After the Last Call（新規）/ Last Train to Alexanderplatz（新規）/ Outfoxing (MDN Sample) の6曲を配置（GitHub Pages配信用の相対パス ./assets/aistudio/ 補正済み）。
+    - 自動サイクルと自動回転の連動切り替え（「サイクル連動 / Cycle Sync」）:
+      - POSE SETTING の Auto Turn 横に「サイクル連動」ボタンを追加し、自動サイクルON/OFFやBGM再生・停止に連動して Auto Turn を自動切替可能に（永続化・JSON入出力対応）。
+    - 型チェック（tsc --noEmit）・本番ビルド（Vite）通過、個別リポジトリ（origin/main）および親リポジトリ（A-App gitlink）へプッシュ完了。
+
+- 2026/12/12 (集団体操プリセット＆Spinトグル対応):
+  - 【SOLID BLOCKPOSE STUDIO BGM+】:
+    - デフォルトモーションプリセットに「集団体操（GROUP EXERCISE / default-group-exercise）」を追加（SLOW SHOWCASE直下、spiral・hero・ランダム・spin 3.8x・自動回転 1.2x、名前変更・上書き・リセット対応）。
+    - 「モデルの向き（Model Facing）」の「自動回転（Spin）」ボタンをトグル動作化（Spin選択中に再クリックで「正面（Front）」に戻り自動回転を解除）。
+    - 型チェック（tsc --noEmit）・本番ビルド（Vite）通過、個別リポジトリ（origin/main）および親リポジトリ（A-App gitlink）へプッシュ完了。
+
+- 2026/12/12 (DARK・BLACK・REDテーマ配色刷新＆視認性調整):
+  - 【SOLID BLOCKPOSE STUDIO BGM+】:
+    - DARKテーマ: アクセントカラーをブルーグレー（#6D84A3）へ変更、選択ボタン文字/アイコンを #0A0B0D に。下地背景 #0B0C0D、手前セクションカード #14161A の階層構造へ刷新。
+    - BLACKテーマ: アクセントカラーを白（#FFFFFF）へ変更、アクティブ要素内の文字/アイコン・ロゴ内パーツを黒（#000000）に統一。
+    - REDテーマ: スライダーレール（#632323）・つまみ（#C43434）・BGM進捗バーの視認性向上、BGM音量下余白調整、ON時スイッチ外枠＆つまみの白（#FFFFFF）化、ポージングモデルデフォルト色を深紅（#6D0303）へ変更。
+    - PWA <meta name="theme-color"> 動的同期（DARK時 #0B0C0D 等）および全永続化設定を維持。
+    - 型チェック（tsc --noEmit）・本番ビルド（Vite）通過、個別リポジトリ（origin/main）および親リポジトリ（A-App gitlink）へプッシュ完了。
+
+- 2026/12/13:
+  - 【SOLID BLOCKPOSE STUDIO BGM+】:
+    - 内蔵サンプルBGM（SAMPLES）の刷新（全6曲）:
+      - ジャズ系3曲を削除し、テクノ・トランス系3曲（Seven Miles Above / Clear Morning Tide / Slow Glide to Dawn）を新規追加（After the Last Call / Last Train to Alexanderplatz / Outfoxing とあわせて全6曲構成、GitHub Pages配信用相対パス ./assets/aistudio/ 補正済み）。
+    - ポーズセッティング・ポーズライブラリーのUI／レイアウト整理:
+      - 「関節リミット」をポーズライブラリー最上部へ移動し、コンパクトな丸型ピル形状「ON / OFF」スイッチ（全6テーマ対応）へ変更。
+      - 「モデルの自動回転」を「左右交互」の下へ独立配置（ON時のみ回転速度 0.1x〜10.0x スライダー＆1.0xリセット表示）、「モデルの向き」を正面・回転方向・外向き・内向きの4ボタンへ整理。
+      - 「オプション設定」折りたたみ枠を廃止し、「シネマティックビュー」を直接配置。
+    - 型チェック（tsc --noEmit）・本番ビルド（Vite）通過、個別リポジトリ（origin/main）および親リポジトリ（A-App gitlink）へプッシュ完了。
+
+- 2026/12/13 (集団体操IIプリセット追加・RING RUN更新・言語表示修正):
+  - 【SOLID BLOCKPOSE STUDIO BGM+】:
+    - デフォルトモーションプリセットに「集団体操 Ⅱ（GROUP EXERCISE II）」を追加（Standing / 0.40s / 連動15% / ランダムON / 左右交互ON / 関節リミットON / Circle Lv.5 間隔2.0 / 正面 / カメラ自動回転 2.8x）。
+    - 「リング疾走（RING RUN）」のデフォルト数値を更新（0.40s / 鋭さ20% / カメラ回転速度2.8x）。
+    - EN/JP言語切替時のプリセット名表示を修正（過去の上書き保存データ由来の名前ズレを自動補正し、JP/EN双方で正しく切り替わるよう改善）。
+    - 型チェック（tsc --noEmit）・本番ビルド（Vite）通過、個別リポジトリ（origin/main）および親リポジトリ（A-App gitlink）へプッシュ完了。
+- 2026/12/14:
+  - 【SOLID STOCK BOARD】(https://github.com/soroeru-afk/SOLID-STOCK-BOARD):
+    - PWA化標準仕様の適用・GitHub Pages配信構成を完了:
+      - ite.config.ts: Web App Manifest の id を相対指定 './' から固有ID 'solid-stock-board-app' へ修正（同一オリジンPWA相互衝突・上書き防止規定準拠）。
+      - src/pwaWindowResize.ts / src/main.tsx: デスクトップPWA初回起動時の約90%ワイドサイズ自動展開ロジック（3段階リトライ・ppinstalled リセット対応）を組み込み。
+      - src/App.tsx: BLACK / GRAY / MONO テーマ切替に応じた <meta name="theme-color"> 動的同期を追加。
+      - .github/workflows/deploy.yml: Node 22 + Vite本番ビルドによる GitHub Pages 自動デプロイワークフローを追加。
+      - 型チェック（	sc --noEmit）・本番ビルド（ite build、Service Worker / Manifest 生成含む）通過、origin/main へプッシュ完了（コミット: 169401）。
+
+- 2026/12/15:
+  - 【SOLID STOCK BOARD】(https://github.com/soroeru-afk/SOLID-STOCK-BOARD):
+    - AI Studio最新ZIP（チャットログ自動整形機能）をPWA保護の上でマージ・デプロイ:
+      - src/lib/textTools.ts: 5段階ローカル処理のチャットログ自動整形エンジン ormatChatLog を追加。
+      - src/components/EditorPane.tsx: 選択範囲／全文切替・Undo/Redo・書式マーク位置補正対応、上部ツールバーへの CHAT ボタン追加。
+      - src/components/ControlPanel.tsx / src/lib/i18n.ts: 「03. テキスト整形」へ CHAT（日英対応）ボタンを追加（選択維持 onMouseDown 対応）。
+      - 型チェック（	sc --noEmit）・本番ビルド（ite build）通過、origin/main および A-App gitlink へプッシュ完了。
+
+- 2026/12/15 (起動時エディター即時表示・前回状態復元):
+  - 【SOLID STOCK BOARD】(https://github.com/soroeru-afk/SOLID-STOCK-BOARD):
+    - AI Studio最新ZIPの起動時ワークスペース事前読み込み・復元機能をPWA保護の上でマージ・デプロイ:
+      - src/lib/workspaceBootstrap.ts / src/main.tsx: Reactマウント前にワークスペース・カテゴリ・ノート一覧を事前読み込みし、初回描画フレームからエディター本体が即時表示されるよう改善。
+      - src/lib/kvStore.ts / src/App.tsx: LAST_SELECTION による前回開いていたカテゴリ・ノート復元および空フォルダ自動回避を実装。
+      - src/components/EditorPane.tsx: isLoadingWorkspace 判定を追加し、読み込み中の未選択カード一瞬表示を抑止。
+      - 型チェック（	sc --noEmit）・本番ビルド（ite build）通過、origin/main および A-App gitlink へプッシュ完了。
+
+- 2026/12/15 (HTMLプレビュー・音声読み上げ・カスタムカラー・縦書き修正等の最新マージ):
+  - 【SOLID STOCK BOARD】(https://github.com/soroeru-afk/SOLID-STOCK-BOARD):
+    - AI Studio最新ZIP（■-solid-stock-board.zip）をPWA設定保護（固有Manifest ID 'solid-stock-board-app'・初回90%展開・theme-color動的同期）の上でマージ・デプロイ:
+      - HTMLプレビュー表示＆.html新規作成対応、設定内「全データクリア」機能追加。
+      - カテゴリー名・メモタイトルの文字サイズ調整およびフォント「メイリオ（Meiryo）」追加。
+      - タイトル編集時の巻き戻り不具合修正、マークカラー「全単色」カスタムカラー対応。
+      - ハイブリッド音声読み上げ機能追加（ローカル Edge-TTS 七海／啓太＋Web Speech API、設定＞音声設定タブ、スペースキー一時停止/再開、プレビュークリック位置からの途中読み上げ）。
+      - GRAYテーマ（白板OFF）プレビュー背景を #EDEDED へ調整、縦書きプレビュー上部見切れ＆ジャンプボタン（最初へ/最後へ）修正。
+      - 型チェック（tsc --noEmit）・本番ビルド（vite build）通過、origin/main へプッシュ完了（コミット: a6edd53）。
+
+- 2026/12/15 (運用フォルダ構築＆直近半年分AI-SEARCH初期まとめ作成):
+  - 【SOLID STOCK BOARD】(運用環境: G:\マイドライブ\00_SOLID_STOCK_BOARD):
+    - PC3台同期用の作業フォルダ（G:\マイドライブ\00_SOLID_STOCK_BOARD\作業フォルダ）およびバックアップ保存フォルダ（G:\マイドライブ\00_SOLID_STOCK_BOARD\バックアップ保存）を作成。
+    - G:\マイドライブ\00_AI-SEARCH\ の直近半年分（2026-06-15以降）を読み取り専用で精査・要約し、6カテゴリ・22件の .md ノート（01_これからやること・計画 〜 06_暮らし・将来・投資メモ）および比較インポート用軽量JSON（SOLID_STOCK_BOARD_BACKUP_20261215_初期整理版.json）を生成・検証完了。
+    - 全期間（2026-03-22〜12-15）精査へ拡張し、8カテゴリ・30件（投資・趣味・自分史を独立整理）へ再構成＆JSON再生成・検証完了。
+
+- 2026/12/15 (A4 PRINT STUDIO モーダル実装＆印刷機能刷新):
+  - 【SOLID STOCK BOARD】(https://github.com/soroeru-afk/SOLID-STOCK-BOARD):
+    - AI Studio最新ZIP（■-solid-stock-board.zip）をPWA設定保護（固有Manifest ID 'solid-stock-board-app'・初回90%展開・theme-color動的同期）の上でマージ・デプロイ:
+      - src/lib/kvStore.ts: 印刷設定の永続化キー STORAGE_KEYS.PRINT_SETTINGS（'solid-stock-print-settings-v1'）追加。
+      - src/index.css: A4用紙プレビューおよびモーダル用 .print-* スタイル群（#ffffff/#111111、外枠ライン、余白ガイド、2段組縦罫線）を追加。
+      - src/components/PrintPreviewModal.tsx: A4 PRINT STUDIO モーダル本体（厳密改ページ＆2段組分割、01 AUTO FIT 1〜4枚フィット、用紙向き・余白・タイポグラフィ・ズーム、隠し <iframe> による白背景・黒文字専用印刷/PDF保存）を実装。
+      - src/components/EditorPane.tsx: 下部印刷ボタンを PrintPreviewModal（printModalOpen）へ接続。
+      - 型チェック（tsc --noEmit）・本番ビルド（vite build）通過、origin/main へプッシュ完了（コミット: fffd796）。
+
+- 2026/12/15 (A4 PRINT STUDIO プレビュー表示印刷対応):
+  - 【SOLID STOCK BOARD】(https://github.com/soroeru-afk/SOLID-STOCK-BOARD):
+    - AI Studio最新ZIP（■-solid-stock-board.zip）をPWA設定保護（固有Manifest ID 'solid-stock-board-app'・初回90%展開・theme-color動的同期）の上でマージ・デプロイ:
+      - src/lib/printRichRenderer.ts: プレビュー表示専用の印刷ブロック変換・改ページエンジンを新規追加（.md 装飾・チェックリスト・埋め込み画像・[VIDEO]/[YOUTUBE]枠表記、.txt visualMarks、.json整形、.htmlサニタイズ展開、ブロック＋テキスト二分探索改ページ対応）。
+      - src/components/PrintPreviewModal.tsx: 左ペインに「00 PRINT SOURCE (印刷内容)」切替（プレビュー表示 / 生テキスト）を追加し、画像事前計測・縦横比保持および隠し <iframe> 印刷時の <img> 読み込み完了待機を実装。
+      - src/components/EditorPane.tsx: ファイル形式・visualMarks・ローカル画像マップの受け渡し、およびエディタ表示モードに応じた初期印刷ソース自動選択を実装。
+      - 型チェック（tsc --noEmit）・本番ビルド（vite build）通過、origin/main へプッシュ完了（コミット: 761b2d3）。
+
+- 2026/12/15 (上書き保存通知・テーマ別単色マーク色・作業フォルダ接続プラグUI):
+  - 【SOLID STOCK BOARD】(https://github.com/soroeru-afk/SOLID-STOCK-BOARD):
+    - AI Studio最新ZIP（■-solid-stock-board.zip）をPWA設定保護（固有Manifest ID 'solid-stock-board-app'・初回90%展開・theme-color動的同期）の上でマージ・デプロイ:
+      - 上書き保存フィードバック（src/App.tsx / src/components/EditorPane.tsx / src/lib/i18n.ts）: ボタン＆Ctrl+S保存時にボタン緑チェック切替およびエディタ右下通知バナー（約2.2秒）表示。
+      - マーク「全単色」カラーのテーマ別設定（src/types/workspace.ts / src/lib/marks.tsx / src/components/ControlPanel.tsx / CategoryPane.tsx / ItemListPane.tsx）: monoMarkColorsByTheme による BLACK / GRAY / MONO 別単色カラー設定と「初期色」リセット時の保持対応。
+      - 作業フォルダ接続・解除・再接続案内＆プラグアイコン統一（src/components/ConnectedPlugIcon.tsx 新規 / App.tsx / ControlPanel.tsx / workspaceBootstrap.ts）: 「作業フォルダ接続中」＋「解除」2連ボタン、要再許可時の「再接続する」案内バー、システム設定タブ内の接続カードを追加。
+      - 型チェック（	sc --noEmit）・本番ビルド（ite build）通過、origin/main および A-App gitlink へプッシュ完了。
+
+- 2026/12/15 (作業フォルダ接続ボタンのコンパクト化・枠線色調整):
+  - 【SOLID STOCK BOARD】(https://github.com/soroeru-afk/SOLID-STOCK-BOARD):
+    - src/App.tsx: ヘッダー「作業フォルダー接続中」ボタンから横並びのフォルダ名表示を削除し幅を短縮（ツールチップでの確認は維持）、外枠色を order-[var(--btn-primary-bg)]（テーマ連動）へ変更（PWA設定保持）。
+    - 型チェック（	sc --noEmit）・本番ビルド（ite build）通過、origin/main および A-App gitlink へプッシュ完了。
