@@ -2144,6 +2144,9 @@ avicon.ico, pwa-icon.jpg を生成・適用）。
 
 ▼ 02. SUPER FOLDER LOG VIEWER (フォルダログビューアー)
 ------------------------------------------------------------------------
+  【完了】進捗 (2026-12-17 02:40)
+    [x] サイドバー「選択」モードからの一括操作（移動先... ボタン）およびファイル右クリック操作パネルの初期モードを「ショートカット」に変更（Sidebar.tsx のみ更新、他画面・タブ切替・ボタン表記等は従来通り維持）。
+    [x] 先祖返り防止マージ（main.tsx の initPwaInitialWindowSize、theme.ts の meta theme-color 動的同期維持）、PWAキャッシュ更新（sw.js v3.7.21）、本番ビルド（npm run build）成功確認、独立リポジトリ（origin/main）および親リポジトリへのプッシュ完了。
   【完了】進捗 (2026-12-07 09:43)
     [x] ローカル Edge-TTS 音声エンジンへの一時停止・再開機能（pauseLocalEdgeTts / resumeLocalEdgeTts / waitWhileLocalPaused / 状態購読）を追加（src/localEdgeTts.ts）。
     [x] Spaceキーによる一時停止／再開トグル（IME・編集モード・入力フォーカス・長押しガード＆キャプチャフェーズ制御）、ブラウザ標準 Web Speech API ポーズ・チャンク位置復元再開対応、およびツールバー「一時停止 / ▶ 再開」ボタン（#pause-audio-btn）実装（MainContent.tsx / index.css）。
