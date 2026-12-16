@@ -2817,6 +2817,27 @@ avicon.ico, pwa-icon.jpg を生成・適用）。
            - IndexedDB/safeStorage移行・ErrorBoundary（v1.2.8）、新PWAアイコン＆manifest（v1.2.9）、タイムスタンプ保護マージ、OverallImportModal、エディター二層構文ハイライト同期、全テーマ動的theme-color同期を100%保持。
            - PWAキャッシュを v1.3.0 へ更新、Vite本番ビルド検証（5.42s / 0エラー）成功、独立リポジトリ (SOLID-SQUARE-PROMPT-MIXER-) への GitHub (main) プッシュ完了 (commit 396369d)。
 
+  【完了】進捗 (2026-12-16 12:00)
+    [x] 2モード化（人物 / 物体と空間）・ミキサー共通化・UI調整大型アップデート（v1.3.1）：
+        1. 【「人物」と「物体と空間」の2モード分離・独立管理】
+           - サイドバー最上部に [人物 / CHARACTER] と [物体と空間 / OBJECT & SPACE] の切替タブを新設。
+           - パーツ一覧、カテゴリー、セクション名・表示順、マスター/ネガティブ/プロンプトメモ、ミキサー組み合わせプリセット、エディタータブ、選択ID、Undo/Redoを両モードで完全独立管理。
+           - 「物体と空間」モードにフィギュア・伝統工芸品・盆栽・インテリア・風景向け初期構成・サンプルを配置。
+        2. 【「パーツ選択」と「プロンプトミキサー」の共通化（マスター一本化）】
+           - セクション・カテゴリー・パーツ管理を「パーツ選択」側に一本化し、プロンプトミキサーは選択中モードのパーツをリアルタイム読込して組み合わせ合成する専用画面へ刷新（「パーツ編集」ボタンから遷移、ネガティブ属性の自動振り分け、旧独立ミキサーデータの重複チェック付き取り込みバナーを実装）。
+        3. 【モード間データ移動・エクスポート/インポート対応】
+           - パーツ・カテゴリー・マスター/ネガティブ/メモの一括操作から相手側モードへの移動に対応。
+           - 個別エクスポートの対象モード限定＆ファイル名 [人物] / [物体と空間] 付与。
+           - データ・ドライブの「選択中のモードのみ」と「全体」2種類のバックアップおよび OverallImportModal 自動判別・内訳表示に対応。
+        4. 【UI・レイアウト・操作性・ガタつき対策】
+           - プロンプトメモ選択時の Negative Prompt エリア・移動ツールバー非表示化。
+           - 色設定ボタンをヘッダー上部へ1つに集約、プルダウン表示時の横幅固定制御、「全て削除」をデータ・ドライブ最下部のデータ削除エリアへ集約。
+           - ミキサー開閉ボタン追加＆初期全閉・中カテゴリー開閉状態と展開レベル（Lv.0-Lv.2）のモード別保持。
+           - コントロールパネルのスクロールバー0px化（.thin-scrollbar）、境界線ドラッグハンドル1px化、サイドバー極細2pxスクロールバー（.sidebar-scrollbar）＆常時確保による横幅ガタつき解消。
+        5. 【先祖返り完全防衛】
+           - PWA初回90%ウィンドウ展開（pwaWindowResize.ts）、IndexedDB/safeStorage（v1.2.8）、新PWAアイコン＆manifest（v1.2.9）、7テーマ順＆PINK削除＆RED文字改善（v1.3.0）、全テーマ動的theme-color同期を100%保持。
+           - PWAキャッシュを v1.3.1 へ更新、tsc型チェック＆Vite本番ビルド（4.65s / 0エラー）成功、独立リポジトリ (SOLID-SQUARE-PROMPT-MIXER-) への GitHub (main) プッシュ完了。
+
 ▼ SOLID MOVIE MAKER
 ------------------------------------------------------------------------
   【完了】進捗 (2026-10-02 08:46)
@@ -4206,3 +4227,10 @@ pm run build 通過後、-SOLID-STUDIO-AI-SEARCH の main ブランチ（76e5f6d
       - エディタ最小幅保証（src/App.tsx / src/components/EditorPane.tsx）: 最小幅 630px 固定・内側クリップ・横スクロール（overflow-x-auto）対応および左右リサイザー最大幅クランプを実装。
       - サイドバー「05. 検索・置換」連動改善（src/components/ControlPanel.tsx / src/components/VisualTextEditor.tsx / src/components/EditorPane.tsx）: FIND/REP 欄へのコピー扱いテキストD&D入力対応、全表示モードでの薄いハイライト＋巡回フォーカス（data-hit-index / 1/5 表示）、Undo対応の連続置換・全置換を実装。
       - 型チェック（	sc --noEmit）・本番ビルド（ite build）通過、origin/main および A-App gitlink へプッシュ完了。
+
+- 2026/12/16 (スクロールバー細線化＆ホワイトボード時・HTMLプレビュー配色統一):
+  - 【SOLID STOCK BOARD】(https://github.com/soroeru-afk/SOLID-STOCK-BOARD):
+    - リモート最新（75d8133）へ同期後、AI Studio最新ZIP（■-solid-stock-board.zip）をPWA設定保護（固有Manifest ID 'solid-stock-board-app'・初回90%展開・theme-color動的同期）の上でマージ・デプロイ:
+      - src/index.css: scrollbar-width / scrollbar-color を @supports not selector(::-webkit-scrollbar) 内に限定し、Chrome/Edge/PWA で矢印なしフラット 5px 幅の細スクロールバーへ統一（タイトル下段差の解消）。
+      - src/components/EditorPane.tsx / src/components/MarkdownPreview.tsx / src/index.css: ホワイトボード表示枠（data-whiteboard="true"）および HTML プレビュー（iframe内）のスクロールバー色を #F5F6F7（トラック）/ #DCDFE4（つまみ、ホバー #C4C9D0）へ統一し、BLACK/GRAY/MONO 全テーマでの視認性とコントラストを調整。
+      - 型チェック（tsc --noEmit）・本番ビルド（vite build）通過、origin/main へプッシュ完了（コミット: bc71170）。
