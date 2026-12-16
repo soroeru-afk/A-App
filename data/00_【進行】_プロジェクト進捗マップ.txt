@@ -2860,6 +2860,19 @@ avicon.ico, pwa-icon.jpg を生成・適用）。
     [x] TypeScript型チェック（npx tsc --noEmit）および Vite本番ビルド検証（10.67s / 0エラー）成功、独立リポジトリ (SOLID-SQUARE-PROMPT-MIXER-) への GitHub (main) プッシュ完了。
     [x] 親リポジトリ (A-App) の gitlink 更新・進捗マップ追記・プッシュ完了。
 
+【完了】進捗 (2026-12-16 23:33)
+    [x] Shift+クリック範囲一括選択（全5箇所） ＆ エディター上部モード表示追加（v1.3.3）：
+        1. 【「Shift+クリック」による範囲一括選択（ここからここまで）の実装】
+           - パーツ選択（VariationColumn.tsx）、プロンプト設定：マスター／ネガティブ（MasterColumn.tsx）、プロンプトメモ（MemoColumn.tsx）、パーツ比較インポート画面（PartComparisonImportModal.tsx）、プロンプト比較インポート画面（PromptComparisonImportModal.tsx）の全5箇所のチェックボックスに Shift+クリック範囲選択を実装。
+           - 最初の項目クリック後、Shift+クリックで表示順に沿った連続範囲の一括チェック／解除および「→ 物体と空間」一括移動が可能。ツールチップガイドも追加。
+        2. 【エディター上部ヘッダーへのモード表示追加（PreviewColumn.tsx）】
+           - エディター上部の「プロンプトエディタ」「自動最適化」横に、現在のモードを示すインジケーター（人物モード / 物体と空間モード、英語UI：CHARACTER MODE / OBJECT & SPACE MODE）を新設。
+           - モード切替に応じて配色・コントラストが連動反転し、編集中のワークスペースを即座に判別可能。
+        3. 【先祖返り絶対防衛】
+           - pwaWindowResize.ts によるPWA初回起動ワイドサイズ展開、動的 <meta name="theme-color"> 同期、importGuard 誤混入ブロック、safeStorage キー保全を100%保持し、PWAキャッシュを v1.3.3 へ更新。
+    [x] TypeScript型チェック（npx tsc --noEmit）および Vite本番ビルド検証（6.37s / 0エラー）成功、独立リポジトリ (SOLID-SQUARE-PROMPT-MIXER-) への GitHub (main) プッシュ完了。
+    [x] 親リポジトリ (A-App) の gitlink 更新・進捗マップ追記・プッシュ完了。
+
 ▼ SOLID MOVIE MAKER
 ------------------------------------------------------------------------
   【完了】進捗 (2026-10-02 08:46)
