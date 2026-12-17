@@ -2876,6 +2876,19 @@ avicon.ico, pwa-icon.jpg を生成・適用）。
     [x] TypeScript型チェック（npx tsc --noEmit）および Vite本番ビルド検証（6.37s / 0エラー）成功、独立リポジトリ (SOLID-SQUARE-PROMPT-MIXER-) への GitHub (main) プッシュ完了。
     [x] 親リポジトリ (A-App) の gitlink 更新・進捗マップ追記・プッシュ完了。
 
+  【完了】進捗 (2026-12-17 12:48)
+    [x] Dark・Black テーマ文字視認性改善 ＆ 濃色テーマ時「プロンプト設定」「プロンプトメモ」枠内白背景・黒文字（白枠 / PAPER）切り替え機能実装（v1.3.4）：
+        1. 【Dark・Black テーマの通常時サイドバー文字色改善】
+           - src/index.css の .theme-dark の --text-dim を #6D7F94 → #D5E0EC、.theme-black の --text-dim を #737373 → #DCDCDC へ調整し、暗い背景上でも未選択項目やタブ文字が明瞭に読める視認性を確保。
+        2. 【濃色テーマ時のカード枠内「白枠（PAPER）」切り替え機能】
+           - 濃色テーマ（DARK / BLACK / NAVY / RED）選択時のみ、「プロンプト設定」「プロンプトメモ」上部ツールバー（インポート左隣）へ「白枠 / PAPER」トグルボタンを表示。
+           - ON/OFF 状態は両画面で共有され、safeStorage（ui_sidebar_card_paper_mode）へ永続保存。
+           - ON 時は各カード背景を白（ネガティブ設定は薄赤 bg-red-50）、文字色を黒〜濃灰（#09090b / #27272a / #3f3f46）、マークアイコン色を濃色（#334155）に自動調整し、選択中カードを内側濃色枠線＋右上黒インジケーターで判別可能に。
+        3. 【先祖返り完全防衛】
+           - pwaWindowResize.ts によるPWA初回90%ウィンドウ展開、動的 <meta name="theme-color"> 同期、IndexedDB/safeStorage キー保全を100%保持し、PWAキャッシュを v1.3.4 へ更新。
+    [x] TypeScript型チェック（npx tsc --noEmit）および Vite本番ビルド検証（5.32s / 0エラー）成功、独立リポジトリ (SOLID-SQUARE-PROMPT-MIXER-) への GitHub (main) プッシュ完了 (commit 07ba505)。
+    [x] 親リポジトリ (A-App) の gitlink 更新・進捗マップ追記・プッシュ完了。
+
 ▼ SOLID MOVIE MAKER
 ------------------------------------------------------------------------
   【完了】進捗 (2026-10-02 08:46)
@@ -4272,3 +4285,29 @@ pm run build 通過後、-SOLID-STUDIO-AI-SEARCH の main ブランチ（76e5f6d
       - src/index.css: scrollbar-width / scrollbar-color を @supports not selector(::-webkit-scrollbar) 内に限定し、Chrome/Edge/PWA で矢印なしフラット 5px 幅の細スクロールバーへ統一（タイトル下段差の解消）。
       - src/components/EditorPane.tsx / src/components/MarkdownPreview.tsx / src/index.css: ホワイトボード表示枠（data-whiteboard="true"）および HTML プレビュー（iframe内）のスクロールバー色を #F5F6F7（トラック）/ #DCDFE4（つまみ、ホバー #C4C9D0）へ統一し、BLACK/GRAY/MONO 全テーマでの視認性とコントラストを調整。
       - 型チェック（tsc --noEmit）・本番ビルド（vite build）通過、origin/main へプッシュ完了（コミット: bc71170）。
+
+- 2026/12/17 (Markdownビジュアル編集モード＆コピペ操作改善):
+  - 【SOLID STOCK BOARD】(https://github.com/soroeru-afk/SOLID-STOCK-BOARD):
+    - AI Studio最新ZIP（■-solid-stock-board.zip）をPWA設定保護（固有Manifest ID 'solid-stock-board-app'・初回90%展開・theme-color動的同期）の上でマージ・デプロイ:
+      - src/lib/markdownVisual.ts / src/components/MarkdownVisualEditor.tsx（新規追加）: Markdownブロック／インライン相互変換パーサー・シリアライザーおよび contentEditable ビジュアルエディタ本体（IME保護、クリック／ドラッグ選択・空マークコピー対応、トリプルクリック／ペースト整合性修正、チェックリスト・メディア・縦書き/横書き・白板対応）。
+      - src/types/workspace.ts / src/App.tsx / src/lib/i18n.ts / src/index.css / src/components/EditorPane.tsx: [ ビジュアル | ソース ] 切替UI（初期値: ビジュアル）、書式ボタン連動、検索置換・CHAT整形連動、HTML含有 .md の安全ソースフォールバックを実装。
+      - 型チェック（	sc --noEmit）・本番ビルド（ite build）通過、origin/main および A-App gitlink へプッシュ完了。
+
+- 2026/12/17 (ビジュアル編集モード重複タイトル非表示＆モード間整合性統一):
+  - 【SOLID STOCK BOARD】(https://github.com/soroeru-afk/SOLID-STOCK-BOARD):
+    - AI Studio最新ZIP（■-solid-stock-board.zip）をPWA設定保護の上でマージ・デプロイ:
+      - src/lib/markdownVisual.ts: splitSuppressedTitlePrefix / mergePrefixAndVisibleBlocks を追加し、ソース上の # タイトル を保持したまま描画対象から重複先頭H1を一時切り分け。
+      - src/components/MarkdownVisualEditor.tsx / src/components/EditorPane.tsx: 横書きビジュアル編集中・分割（ビジュアル）時の重複H1非表示および表示ブロック基準のインデックス連動・プレビュー側との整合性統一を実装。
+      - 型チェック（	sc --noEmit）・本番ビルド（ite build）通過、origin/main および A-App gitlink へプッシュ完了。
+
+- 2026/12/17 (サイドバーUNDO/REDOボタンの日本語化):
+  - 【SOLID STOCK BOARD】(https://github.com/soroeru-afk/SOLID-STOCK-BOARD):
+    - src/components/ControlPanel.tsx: 「04. 履歴・区切り線」内の UNDO / REDO ボタンを dict.undoBtn / dict.redoBtn（日本語UI時「戻る」「進む」、英語UI時「UNDO」「REDO」）およびツールチップ対応へ変更。
+    - 型チェック（	sc --noEmit）・本番ビルド（ite build）通過、origin/main および A-App gitlink へプッシュ完了。
+
+- 2026/12/17 (プロンプト設定／プロンプトメモ コントロールパネルUI統一・マークプルダウン化):
+  - 【SOLID SQUARE PROMPT MIXER】(https://github.com/soroeru-afk/SOLID-SQUARE-PROMPT-MIXER-):
+    - リモート最新（ec04369）へ同期後、AI Studio最新ZIP（■-solid-square-prompt-mixer-v2.zip）をPWA設定保護（base:'./'・固有Manifest ID 'solid-square-prompt-mixer-app'・初回90%展開・theme-color動的同期）の上でマージ・デプロイ:
+      - src/components/MemoColumn.tsx: 未選択（0件）でもコントロールパネルを常時表示に変更し、チェック時のガクつきを解消。
+      - src/components/MasterColumn.tsx / src/components/MemoColumn.tsx: 横並びだったマークボタンを1つのプルダウンメニューに統合し、マーク適用・解除時もチェックボックス選択を維持。各ボタンの高さ・余白・ラベル表記（移動先「物体」／「人物」、選択解除「解除」）を1行レイアウトへ整理。
+      - 型チェック（tsc --noEmit）・本番ビルド（vite build）通過、origin/main へプッシュ完了（コミット: 5ec3ea6）。
