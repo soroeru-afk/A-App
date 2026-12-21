@@ -1,4 +1,4 @@
-﻿進捗マップ／更新日時 2026-12-20 20:50
+﻿進捗マップ／更新日時 2026-12-20 23:14
 =======================================================================
    00_【進行】_プロジェクト進捗マップ
 =======================================================================
@@ -86,8 +86,21 @@
 ------------------------------------------------------------------------
   ● 開発状態 : 🟢 最新機能反映・安定稼働 (テーマシステム共通化・ヘッダーテーマ連動修復・Folder Manager機能拡充)
   ● 優先度   : 🔥 【高】
-      ● 最終更新 : 12/20
+      ● 最終更新 : 12/22
   ● 開発パス : SOLID-BOOKMARK-LINK-MANAGER/
+        ● 最新アップデート内容 (2026-12-22):
+       - 【比較インポート抽出漏れ修正・白系テーマ視認性改善・別窓ボタン＆テーマ順整理】
+         1. ストックリスト「比較インポート」の抽出漏れ修正: 空の `stock_root` と実体のある `ストックリスト` が混在していても配下全項目が正しく比較・表示され、スコープ切替時に選択件数もリセットされるよう修正（`ImportComparisonModal.tsx`, `App.tsx`）。
+         2. Light / Gray / Paper テーマでのフォルダーアイコン視認性修正: 白背景テーマで「保存」横・STOCKメニュー内のアイコンや枠線が白く溶ける不具合を解消（`Sidebar.tsx`）。
+         3. ヘッダー右端に「別窓で開く」ボタン追加＆テーマ選択プルダウンの並び順整理（`LIGHT → GRAY → BLACK → NAVY → PAPER → RED → PINK`）（`Header.tsx`）。
+         4. 防衛規定厳守: `main.tsx` のPWA初回ワイド展開（`initPwaInitialWindowSize`）、`IconModal`、動的 `<meta name="theme-color">`、Antigravity直結タイトル取得、固有Manifest IDを100%保持。
+         5. 成果物: コミット `e290498`（本番ビルド検証・GitHub Pagesデプロイ完了）
+        ● 最新アップデート内容 (2026-12-20 夜):
+       - 【保存先フォルダー記憶・直接書き込み機能（File System Access API + IndexedDB）】
+         1. `src/utils/folderExport.ts` 新設: `showDirectoryPicker` で選択した保存先フォルダハンドルを IndexedDB（`solid_bookmark_fs`）に永続保存し、書き込み権限確認・取得のうえ `stocklist_backup_〜.json` を直接書き込めるよう実装。
+         2. `src/App.tsx`: 保存実行時、未指定なら初回フォルダ選択＆記憶して即保存、指定済みなら記憶先へ直接保存する動作へ更新（指定変更・解除ハンドラも追加）。動的 `<meta name="theme-color">`・`IconModal`・PWA初回90%展開・`titleFetcher` 等の保護ロジックは100%維持。
+         3. `src/components/Sidebar.tsx`: ストックリスト上部「保存」横にフォルダ指定ボタン（指定済み時はアクセント表示＋ツールチップ）を追加し、下部「STOCK」メニュー内にも現在の保存先名と「指定 / 変更」「解除」ボタンを配置。
+       - コミット: `46411ec`（親リポジトリ gitlink: `da51f72`）
         ● 最新アップデート内容 (2026-12-20):
        - 【アプリアイコン刷新（案E：極限シンプル・大型リンクシンボル）＆案B保管】
          1. SOLID PROMPT LAUNCHER 準拠の黒背景＋丸角白枠（rx=72）と太めリンクシンボル（案E）で `icon.svg`・PWA各種PNG・`maskable`（14%余白）・`favicon.ico`・`.ico`・`専用アイコン保管庫` 一式を刷新。
@@ -4622,3 +4635,76 @@ pm run build 通過、個別リポジトリ（7a99026 / origin/main）へプッ�
       - src/components/ControlPanel.tsx / EditorPane.tsx / VisualTextEditor.tsx / MarkdownVisualEditor.tsx / lib/markdownVisual.ts / index.css / lib/i18n.ts: 「05. 検索・置換」へ 全体 / 選択範囲 トグル、非フォーカス時の選択範囲視覚ハイライト保持、通常・ソース・Markdownビジュアル全モード対応の範囲限定「次へ／置換／全置換」（$1等リテラル置換対応）を実装。
       - src/App.tsx / lib/i18n.ts: ヘッダー右側へ28×28px「全体リロードボタン」（実行前 lushPendingSave 確定保存・エラー時中断・連打防止スピナー）を追加。
       - 型チェック（	sc --noEmit）・本番ビルド（ite build）通過、origin/main・A-App gitlink・ 3-1_自作ツール一覧\SOLID_STOCK_BOARD.md を同期更新完了。
+- 2026/12/20 21:45 (一覧カードの幅いっぱい追従・1列表示切替・超スリムランチャー幅縮小対応):
+  - 【SOLID PROMPT LAUNCHER】:
+    - `card_grid.py`: 固定カード幅＋中央余白方式を廃止し、選択サイズ（`XS〜XL`）を最小目標幅として列数を決めた上でカードをキャンバス左右端いっぱいへ均等伸縮（フレックス追従）するレイアウトへ刷新（両端の空き余白を完全解消）。
+    - `card_grid.py` / `app.py`: サイドバーおよびツールバー右端へ **`1列`**（`1COL`）表示ボタンを追加。幅いっぱい1列表示（`300px`超時は元画像高画質ロード＆高さ上限キャップで複数枚視認）を1クリック切替可能（`last_grid_size` 保存対応）。
+    - `app.py` / `storage.py`: 最小ウィンドウ幅制限を **`350px`**（サイドバー収納時）まで緩和し、ツールバー（2段／アイコン短縮）・パラメーター表示・ドロップ設定群のレスポンシブ折返しレイアウトと **`⚙ 上書き設定 ▲/▼`** 折りたたみバー（サマリー表示付き）を実装。Stability Matrix 横へ細長いランチャー帯として無理なく並置可能に改善。
+    - テスト5種全通過（`test_responsive_flex` / `test_preview_sync` / `test_compact_picker` / `test_sidebar_collapse` / `test_size_reset_steps_cfg`）および Drive マスターZIP同期完了。
+- 2026/12/20 22:15 (ステータス移動・サイドバースリム化＆境界ドラッグ調整・ダブルクリックプレビュー対応):
+  - 【SOLID PROMPT LAUNCHER】:
+    - 右側一覧の上部スペースを圧迫していた複数行ステータス案内（`lbl_status`）を右パネル上部から撤去し、左サイドバー下端へ移動。狭幅時はモデルバッジも `🧠 モデル名` の1行表示へ省略してカード表示領域を拡大。
+    - サイドバーの既定幅をスリム化（`XL` 時 `418px` → **`297px`**）し、境界にドラッグ調整可能な縦スプリッター（`sidebar_sash`・ダブルクリックで初期幅リセット・`sidebar_width` 保存）を追加。
+    - `card_grid.py`: 画像カード本体への **ダブルクリック**（`<Double-Button-1>`）で直接別窓プレビューを開く操作を追加（`☆`/`✎`/`🖼` アイコン領域は誤発火ガード）。
+    - 全6テストスイート通過および Drive マスターZIP同期完了（`84148 bytes`, `17 entries`）。
+- 2026/12/20 22:35 (上書き設定4枠グループ化・HiresFix／Upscaler区切り線追加):
+  - 【SOLID PROMPT LAUNCHER】:
+    - `app.py`: 上書き設定（`drop_opts_body`）内の全10項目を4つの薄枠カードグループ（① `モデル`＋`サイズ`／② `枚数`＋`Seedランダム`／③ `Steps`＋`CFG`／④ `1.HiresFix`＋`2.Upscaler`）へ整理し、`1.HiresFix` と `2.Upscaler` の間にも1px区切り線（`_addon_sep`）を追加（`NAVY`／`GRAY` 両テーマ同期）。
+    - 狭幅（縦折り返し）時・広幅（横並び）時のどちらでも同一の4グループ境界が維持され、狭幅時の続き行（`枚`＋`Seedランダム`、`HiresFix`/`Upscaler` 詳細）には控えめなインデントを付与してはみ出しゼロ（最小幅 `360px` 維持）を実現。
+    - 視覚キャプチャ検証（`capture_groups.py`）および全6テストスイート再実行通過後、Drive マスターZIP同期完了。
+- 2026/12/20 22:42 (1号機PCへ2号機最新マスター反映・入替完了):
+  - 【SOLID PROMPT LAUNCHER】:
+    - Google Drive共通マスター（`02_ツール＆アプリ（ローカル単体版）\SOLID-PROMPT-LAUNCHER.zip` / 2026-12-20 22:34版・`84582 bytes`・17ファイル）を1号機 `C:\Users\soroe\A-App\SOLID-PROMPT-LAUNCHER\` へ展開し、既存の `data/`（`library.json` 142件・`config.json`・`thumbnails/`・`drag_cache/`）を無傷で完全保持したまま最新版へ入替完了。
+    - `py_compile` 全ファイル通過、実データコピー環境での `1COL`・ドロップ設定折りたたみ・狭幅最小幅（`350×560`）・ダブルクリックプレビュー動作検証、および `起動.vbs` サイレント起動を確認完了。
+- 2026/12/21 13:45 (並び順切替・複数選択・カスタム並べ替え機能追加):
+  - 【SOLID PROMPT LAUNCHER】:
+    - `storage.py`: 並び順モード（`custom` カスタム順 / `name` 自然名前順 / `date` 画像作成・更新日時順 / `shape` 形・縦横比順）および複数カード一括操作（`reorder_items` スロット維持並べ替え・`delete_items`・`move_items_category`・`toggle_pins`）を実装（すべて `library.json`/`config.json` 内で完結し、元画像ファイルには一切干渉しない）。
+    - `card_grid.py`: `Ctrl+クリック`・`Shift+範囲選択`・`☑ 複数` 選択モード（トグルクリック中は誤ドラッグ抑止・サムネイル右下 `[✓]` バッジ＆アクセント枠表示）を追加。
+    - `app.py`: カード一覧直上にレスポンシブな並替・移動バー（`[カスタム][名前][作成][形]` ＋ `[☑ 複数]` ＋ `[全選択][解除]` ＋ `[⤒ 一番上][↑][↓][⤓ 一番下]`）を追加。右クリックメニューも複数選択の一括移動・お気に入り・カテゴリー移動・リスト削除に対応。
+    - 全7テストスイート（`test_sort_multiselect.py` 含む）通過・視覚検証完了後、20261221共通マスターZIP同期完了。
+- 2026/12/21 14:16 (1号機PCへ2号機最新マスター反映・並び順/複数選択版へ更新完了):
+  - 【SOLID PROMPT LAUNCHER】:
+    - Google Drive共通マスター（`02_ツール＆アプリ（ローカル単体版）\SOLID-PROMPT-LAUNCHER.zip` / 2026-12-21 13:44版・`90905 bytes`・17ファイル）を1号機 `C:\Users\soroe\A-App\SOLID-PROMPT-LAUNCHER\` へ展開し、既存の `data/`（`library.json` 306件・`config.json`・`thumbnails/`・`drag_cache/`）を無傷で完全保持したまま最新版へ更新完了。
+    - `py_compile` 全ファイル通過、実データ（306件）コピー環境での並び順切替（`custom`/`name`/`date`/`shape`）・`☑ 複数` 選択モード・複数カード移動（一番上移動）テスト、および `起動.vbs` サイレント起動を確認完了。
+- 2026/12/21 17:52 (MONOライトテーマ追加・テーマ切替プルダウン化):
+  - 【SOLID PROMPT LAUNCHER】:
+    - `themes.py` / `size_picker.py` / `card_grid.py`: ご提示のライトモノクロームUI（コンクリート系グレー `#d4d4d4`/`#dfdfdf`/`#f7f7f7` ＋ 濃墨黒アクセント `#1f1f1f` ＋ `#8c8c8c` 細枠）を忠実に再現した新テーマ **`MONO`** を追加（スクロールバー、チェックバッジ、Lightning警告色、Inspector見出し、サイズピッカー色まで全テーマ統一キーで高コントラスト化）。
+    - `app.py`: サイドバー右上の `NAVY` / `GRAY` 2ボタン切替を 1枠枠付きのコンパクトなトグルプルダウン（`opt_theme`: `■ NAVY` / `■ GRAY` / `■ MONO`）へ変更。全 `CTkOptionMenu` のドロップダウン文字色・背景ホバー色もライトテーマ対応で調整。
+    - 新規テスト `test_mono_theme.py` および全8テストスイート通過・実画面キャプチャ確認後、20261221共通マスターZIP同期完了。
+- 2026/12/21 19:08 (テーマ切替スプリットボタン化・プレビュー「全面」表記統一):
+  - 【SOLID PROMPT LAUNCHER】:
+    - `app.py`: テーマ切替UIをスプリット式トグル＋プルダウン（`[■ MONO | ▾]`：`btn_theme_cycle` クリックで `NAVY→GRAY→MONO` 順送り切替、`▾` の `btn_theme_menu` クリックでメニュー直接選択）へ改良。
+    - `preview_window.py` / `README.md`: 別窓プレビューのフルスクリーン切替表記を `⛶ 全体`（`F11: 全体`）から **`⛶ 全面`**（`F11: 全面`）へ統一。
+    - 全8テストスイート再実行通過（`test_mono_theme.py` スプリット＆`⛶ 全面` 検証含む）後、20261221共通マスターZIP同期完了。
+- 2026/12/21 19:16 (複数選択一括カテゴリー移動・一括削除ボタン追加):
+  - 【SOLID PROMPT LAUNCHER】:
+    - `app.py`: 並替・選択バー（`sort_reorder_bar`）に明示的な一括操作群 **`sr_batch_wrap`**（件数表示＋ **`📂 移動`** ／ **`🗑 削除`** ボタン）を追加。
+    - **`📂 移動`**（`_open_batch_move_menu`）から既存カテゴリーおよび `+ 新しいカテゴリーを作成して移動...` を1クリック選択可能（別カテゴリーへ移って一覧から消えた選択IDの自動整理にも対応）。
+    - **`🗑 削除`**（`_delete_selected_batch`）から確認ダイアログ付きで選択カードを一括削除可能（※元の画像ファイルはPC上に完全保持）。
+    - 広幅1段・中幅2段・狭幅 `360px`（`XL`）3段のレスポンシブ配置と実画面キャプチャ・全8テストスイート通過を確認し、20261221共通マスターZIP同期完了。
+- 2026/12/21 19:40 (複数選択トグル・選択解除キャンセルの明確化):
+  - 【SOLID PROMPT LAUNCHER】:
+    - `app.py`: 複数選択ボタンの紛らわしい中間状態（`☑ 2件` の黒表示）を廃止し、**`☐ 複数選択`（通常OFF）⇄ `☑ 選択中`（ON・単一再クリックで通常モードへ整理復帰）** の2状態へ明確化。
+    - `app.py`: 選択解除ボタンを **`✕ 選択解除`**（狭幅 `✕ 解除`）へ変更し、複数選択中や複数チェック時は目立つハイライト表示＋1クリックで「選択クリア＋複数選択モード終了」まで同時完了するよう統一（`Esc` キーでの解除にも対応）。
+    - `MONO`／`GRAY` 両テーマでの実画面キャプチャ確認および全8テストスイート通過後、20261221共通マスターZIP同期完了。
+- 2026/12/21 20:05 (画像切替・選択変更時のボタン位置ブレ完全固定化):
+  - 【SOLID PROMPT LAUNCHER】:
+    - `app.py`: 選択枚数ラベル（`lbl_sel_count`）へ固定幅 `width=46`（`N件` 表記）を設定し、`btn_multi_select` の幅も ON/OFF 同幅に固定。さらに `_update_selection_controls` からの `width=` 再設定を撤去し、サイズ調整をウィンドウ幅変更時（`_apply_responsive_layout`）のみへ分離。
+    - `app.py`: 上部パラメーター欄の `lbl_selected_model` / `lbl_selected_sampler` / `lbl_drop_summary` をピクセル計測型1行省略（`_fit_single_line`・`wraplength=0`）へ変更し、長いモデル名や HiresFix 表示の有無による上下高さ変化も完全ゼロ化。
+    - 広幅・狭幅 `360px`（`XL`）両方で画像切替・複数選択ON/OFF・選択解除時の全10ボタン座標不変（0pxブレ）検証および全8テストスイート通過後、20261221共通マスターZIP同期完了。
+- 2026/12/21 20:24 (サイドバー下部ステータス欄の2行固定・上下ブレゼロ化):
+  - 【SOLID PROMPT LAUNCHER】:
+    - `app.py`: サイドバー下部のステータス欄（`lbl_status`）へ2行分の固定高さ（`_status_box_height` / `bottom_box.grid_rowconfigure(2, minsize=...)`・`anchor="nw"`）およびピクセル基準の最大2行省略処理（`_fit_status_two_lines`）を実装。
+    - 短い文言から長文ファイル名まで切り替えても、`drop_banner`・`cb_auto_cat`・カテゴリー一覧下端が `0px` ブレで完全に固定維持されることを `test_final_ux.py` および全8テストスイートで確認後、20261221共通マスターZIP同期完了。
+- 2026/12/21 20:42 (サイドバー下部ステータス欄の2行物理固定・特大×最狭幅での3行目溢れ完全解消):
+  - 【SOLID PROMPT LAUNCHER】:
+    - `app.py`: `bottom_box` へ固定高さ（`_bottom_box_height`）と `grid_propagate(False)` を設定し、`lbl_status` の自動折り返し（`wraplength=0`）を無効化して `_fit_status_two_lines` の安全幅（`sb_w - 46`）のみで最大2行改行するよう修正。
+    - 複数選択関連の3種のステータスメッセージ（通常モード・複数選択ON・件数選択中）を簡潔化し、「特大（XL）× 最狭サイドバー（297px）」条件でも3行目・4行目へ溢れず `bottom_box` の高さブレ（`0px`）が完全解消されることを `test_final_ux.py` および全8テストスイートで確認後、20261221共通マスターZIP同期完了。
+- 2026/12/21 21:58 (下部インスペクター・プロンプト部分選択コピー対応):
+  - 【SOLID PROMPT LAUNCHER】:
+    - `app.py`: 下部詳細パネルの `POSITIVE PROMPT` / `NEGATIVE PROMPT`（`txt_positive` / `txt_negative`）に `exportselection=False`・高視認選択色（`selectbackground` / `inactiveselectbackground`）・右クリックメニュー（`_build_prompt_context_menu`: 選択部分コピー/全体コピー/切取/貼付/全選択）・`Ctrl+A` / `Ctrl+C` 対応を実装。
+    - `_copy_textbox` がテキスト選択中は選択部分のみをコピーし、未選択時は従来どおり全体をコピーする挙動へ改善。さらに選択中はヘッダーボタン表示が固定幅のまま「選択コピー」（アクセント強調）へ連動切替されるようにし、新設 `test_prompt_partial_copy.py` を含む全9テストスイート通過後、20261221共通マスターZIP同期完了。
+- 2026/12/21 22:10 (1号機PCへ2号機最新マスター反映・MONOテーマ/一括操作/部分コピー版へ更新完了):
+  - 【SOLID PROMPT LAUNCHER】:
+    - Google Drive共通マスター（`02_ツール＆アプリ（ローカル単体版）\SOLID-PROMPT-LAUNCHER.zip` / 2026-12-21 21:58版・`96139 bytes`・17ファイル）を1号機 `C:\Users\soroe\A-App\SOLID-PROMPT-LAUNCHER\` へ展開し、既存の `data/`（`library.json` 306件・`config.json`・`thumbnails/`・`drag_cache/`）を無傷で完全保持したまま最新版へ更新完了。
+    - `py_compile` 全ファイル通過、実データ（306件）コピー環境でのテーマ順送り（`NAVY`→`GRAY`→`MONO`）・プロンプト部分選択コピー・プレビュー `⛶ 全面`・`✕ 選択解除` 動作検証、および `起動.vbs` サイレント起動を確認完了。
