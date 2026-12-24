@@ -1,4 +1,4 @@
-﻿進捗マップ／更新日時 2026-12-23 19:10 (水曜日)
+﻿進捗マップ／更新日時 2026-12-24 22:00 (木曜日)
 =======================================================================
    00_【進行】_プロジェクト進捗マップ
 =======================================================================
@@ -54,9 +54,9 @@
 ------------------------------------------------------------------------
   ● 開発状態 : 🟢 最新機能反映・安定稼働 (v2最新データ同期完了)
   ● 優先度   : 💤 【低】
-  ● 最終更新 : 2026-12-23
+  ● 最終更新 : 2026-12-24
   ● 開発パス : SOLID-SQUARE-EDITOR/
-  ● PWA対応   : 🟢 完了 (キャッシュv133更新・PWA化済み)
+  ● PWA対応   : 🟢 完了 (キャッシュv138更新・PWA化済み)
   ● 次のアクション / 主要未完了タスク :
      1. バックアップJSONインポート時の「タブマージ＆移動マネージャー（TabMergeModal）」実装完了。
      2. 左右デュアル比較・ワンタッチ切替（localStorage保存）・文字サイズ可変調整（10-24px）・選択枠ズレ防止・スクロールバーテーマ同期を完了。
@@ -70,7 +70,8 @@
      10. IndexedDBストレージ移行（src/storage/idbStore）・外部ファイルD&Dインポート・文字コード自動判定（v112）に続き、フッター全6ボタンへのLucideアイコン統一配置＆CSS整列共通化（v113）完了。
      11. 検索・置換の「全体 / 選択範囲」切替＆非連続複数選択、00 STATUS採番＆01 HISTORY独立、テーマ切替ヘッダー移設（v122）完了。
      12. 展開中タブの一括整理機能実装（OpenTabsModalによる一覧整理・Shift範囲選択・確認小窓・2段階削除確認：v125〜v126）完了。
-     13. OpenTabsModal拡充（各タブ行へのダイレクト削除[ゴミ箱]ボタン＆単体削除確認画面追加、Mono/Gray/Paperテーマ時プレビュー背景の純白#ffffff化、一覧スクロールバー10px常時表示化＆幅36px専用サイドレールのChevronsUp/ChevronsDown二重矢印ジャンプボタン化）、PWA Service Workerキャッシュ（v133）更新・GitHub Pagesデプロイ完了。
+     13. OpenTabsModal拡充（各タブ行ダイレクト削除[ゴミ箱]ボタン＆単体削除確認、Mono/Gray/Paperプレビュー背景純白#ffffff化、スクロールバー10px常時表示化＆幅36px専用サイドレールのChevronsUp/ChevronsDown二重矢印ジャンプボタン化：v131〜v133）完了。
+     14. タブの「ストックマーク（ピン）」機能追加（★SAVE/UPDATE横のピン切替ボタン化、タブバーST XX表示＆テーマ別ピン色最適化）＆「タブ整理」画面の新しいタブ順表示化・ストック一括/個別管理対応、PWA Service Workerキャッシュ（v138）更新・GitHub Pagesデプロイ完了。
 
 ========================================================================
 【No.15】 SOLID K-NAVIGATOR (株式ポートフォリオ管理)
@@ -175,16 +176,18 @@
 
 【No.17】 SOLID STOCK BOARD (アイデア・制作管理ワークベンチ)
 ------------------------------------------------------------------------
-  ● 開発状態 : 🟢 PWA構築＆GitHub Pages公開完了 / 🔵 事務所PC引き継ぎ：Drive内ログ精査＆シンプル統合運用設計
+  ● 開発状態 : 🟢 最新機能反映・安定稼働 (AI検索アーカイブネイティブ表示・目次パネル・フォルダD&D・YouTube埋め込み完了)
   ● 優先度   : 🔥 【高】
-  ● 最終更新 : 2026-12-15 01:30
+  ● 最終更新 : 2026-12-24 15:02
   ● 開発パス : SOLID-STOCK-BOARD/ (https://github.com/soroeru-afk/SOLID-STOCK-BOARD)
-  ● PWA対応   : 🟢 完了 (固有Manifest ID: solid-stock-board-app / 初回90%ワイド展開 / theme-color動的同期 / チャットログ自動整形機能統合済み)
-  ● 次のアクション / 事務所PC引き継ぎ事項 :
-     ※ 詳細メモ: G:\マイドライブ\00_AI-SEARCH\00_AIエージェント専用\20261215_0130_- SOLID STOCK BOARD_PWA構築完了および運用整理引き継ぎメモ.txt
-     1. Drive内 G:\マイドライブ\00_AI-SEARCH\（約3,751ファイル）の既存ログ・自作ファイルを【原本無傷・読み取り専用】で精査し、SOLID STOCK BOARD向けのコピー再構成データを作成。
-     2. カテゴリーを増やしすぎないシンプル構成（6〜7枠想定：約20個の自作ツール更新・追加修正メモ／企画・Kindle／画像・アーカイブ／音楽・ストーリー／AI基盤／投資／暮らし・将来計画）に絞り込む。
-     3. 出力方式は「軽量JSON（solid-stock-board-backup-v1・media:[]）→ 比較インポート」または「ローカル作業フォルダへ .md 直接書き出し」から選択。まず事務所での方針確認後に実行する。
+  ● PWA対応   : 🟢 完了 (固有Manifest ID: solid-stock-board-app / 初回90%ワイド展開 / theme-color動的同期 / VitePWA自動生成SW)
+  ● 次のアクション / 主要更新内容 :
+     1. AI検索アーカイブHTML（SOLID AI SEARCH ARCHIVER）のDOMParser安全抽出＆Reactネイティブ専用ビューア実装（ターン分割・各種コピーボタン・画像ライトボックス・テーマ/フォント/検索強調/Edge TTS連動・固定操作バー）。
+     2. 横並び独立スクロール「目次サイドパネル（PreviewTocPanel）」実装（HTMLターン目次＆Markdown見出し目次自動表示・左/右配置切替・文字サイズ10-24PX・ドラッグ/スライダー幅160-520PX調整）。
+     3. フォルダ単位Drag & Drop一括取り込み（サブフォルダ階層＆assets画像自動カテゴリ化・既存カテゴリ統合対応）。
+     4. キャンバス上部タイトル1行truncate＆クリック編集化、YouTube埋め込みプレイヤー表示、テーマ連動meta theme-color同期完了。
+     5. サブフォルダ親子関係・1px枝線コネクタ（├ / └）表示改善、目次スピーカーアイコン再生（初期表示ON）、役割別ボイス＆音量バランス調整（七海60%/啓太65%）実装完了。
+     6. カテゴリ階層移動（MOVEボタン＆モーダル、上下25%挿入/中央50%格納D&D、外部フォルダD&D格納先明確化、作成先プルダウン）、メモ一覧自然順ソート（NFKC+numeric:true・ソート順保存）、画像・メディア遅延読み込み（IntersectionObserver+lazy/async）実装完了。
 ========================================================================
 ■ 2. 開発完了・安定稼働プロジェクト一覧 (PWA化および完了状態)
 ========================================================================
@@ -2340,15 +2343,11 @@ avicon.ico, pwa-icon.jpg を生成・適用）。
 
 ▼ 03. Solid Square Editor (ソリッドスクエア・エディター)
 ------------------------------------------------------------------------
-  【完了】進捗ログ (2026-12-23 19:10)
-    [x] 展開中タブ一覧のスクロールバー常時表示化＆視認性向上（src/editor.css：scrollbar-width: thin / scrollbar-color を解除して overflow-y: scroll へ変更し自動非表示を解消、幅5px→10px拡大、トラック・境界線・つまみ明確化、mono専用配色追加）
-    [x] 上下ジャンプボタンを二重矢印アイコンへ統一（src/components/OpenTabsModal.tsx：単一三角矢印から ChevronsUp / ChevronsDown・線幅2.4 へ変更）
-    [x] PWAキャッシュ（Service Worker: CACHE_NAME）を v133 へ更新し GitHub Pages デプロイ完了（コミット: 6f7068e）
-  【完了】進捗ログ (2026-12-23 18:40)
-    [x] 各タブ行へのダイレクト削除（ゴミ箱）ボタン追加（src/components/OpenTabsModal.tsx / src/editor.css：「確認」ボタン下に縦並び配置、単体削除確認画面表示・未保存注意表示、モーダル維持＆チェック状態保持、light/paper/gray/mono時ホバー濃い赤#d93838ハイライト）
-    [x] Mono / Gray / Paper テーマでのプレビュー背景色純白化（src/editor.css：本文入りプレビュー欄の背景を純白#ffffff・不透明にし可読性向上、空タブ破線枠・他テーマ配色維持）
-    [x] 一覧の上端・下端ジャンプボタン（▲ / ▼）と専用サイドレール（幅36px・右端縦中央配置・1件以下時無効化）の追加
-    [x] PWAキャッシュ（Service Worker: CACHE_NAME）を v131 へ更新し GitHub Pages デプロイ完了（コミット: b1496ff）
+  【完了】進捗ログ (2026-12-24 22:00)
+    [x] 「タブ整理」画面の表示順を新しいタブ順へ変更（src/components/OpenTabsModal.tsx：新しいタブが上・古いタブが下、元タブ番号・範囲選択・検索・削除維持）
+    [x] タブの「ストックマーク（ピン）」機能追加（src/App.tsx / src/editor.css：★SAVE/★UPDATE横ボタンをアクティブタブ用ピン切替へ変更・未保存でも常時利用可＆自動保存、タブバー先頭ピン＋ST XX[78px固定幅収まり]、テーマ別視認性最適化[Light/Paper/Gray/Mono=アクセント色、Black/Navy/Red/Mocha=白#ffffff]）
+    [x] 「タブ整理」画面でのストック一括・個別管理対応（ストックタグ表示、一括「ストック付ける / ストック外す」、「ストックのみ」抽出、各行右ピンボタン＆小窓プレビュー個別切替）
+    [x] PWAキャッシュ（Service Worker: CACHE_NAME）を v138 へ更新し GitHub Pages デプロイ完了（コミット: b528f93）
   【完了】進捗ログ (2026-12-23 12:43)
     [x] ドキュメント管理アイコンボタンのツールチップ（title属性）およびステータス表示を「K-NAVIGATOR」から大文字「SQUARE EDITOR ドキュメント管理」へ修正
     [x] PWAキャッシュ（Service Worker: CACHE_NAME）を v126 へ更新し GitHub Pages デプロイ完了（コミット: 08af5b6）
@@ -4760,3 +4759,85 @@ pm run build 通過、個別リポジトリ（7a99026 / origin/main）へプッ�
     - HTML <table> および ARIA role=table/grid を検出し、SUPER FOLDER LOG VIEWER（markdownParser.ts / MarkdownView.tsx）がそのまま表として描画できる Markdown テーブル記法（| 列1 | 列2 | ＋ | --- | --- |）へ変換出力（セル内改行の単一スペース化・|→｜エスケープ・colspan補完・ネスト箇条書き維持・UIノイズ除去）。
     - Node VM E2Eテスト（ALL_3_TABLE_SAVE_TESTS_OK / Log Viewer 実パーサーでの2テーブル・6行解析確認）・Drive/_確定版配信・アーカイブ・進捗マップ同期完了。
   - 【2号機引継ぎメモ】: 2号機へ戻ったらTampermonkeyで「更新を確認」して 14.6.18.62 / 14.6.18.67 / 3.10.41 を適用すること（前段の3.10.33/fix61/fix66誤表記分は破棄・整理済み）。
+
+- 2026/12/24 (音声読み上げ時の日付・時刻単独行スキップ対応):
+  - 【SOLID STOCK BOARD】(https://github.com/soroeru-afk/SOLID-STOCK-BOARD):
+    - AI Studio最新ZIP（■-solid-stock-board.zip）をPWA設定保護（固有Manifest ID 'solid-stock-board-app'・初回90%展開 initPwaInitialWindowSize 復元・theme-color動的同期）の上でマージ・デプロイ:
+      - src/components/AiSearchArchivePreview.tsx / src/lib/aiSearchArchive.ts / src/components/EditorPane.tsx:
+        - 単独の日付・時刻行（「2026年7月14日」「10:28」「午後3:45」等）の画面表示は残しつつ data-tts-ignore="true" 付与および buildArchiveReadableFromTurns / extractAiSearchArchiveReadableText での除去により、全読み上げ経路で自動スキップ（文章内日付や16:9等は誤除外しない）。
+      - 型チェック（tsc --noEmit）・本番ビルド（vite build）通過、origin/main へプッシュ完了（コミット: 3c8430c）。
+
+- 2026/12/24 (ControlPanel 読み上げボイス表示欄の改善):
+  - 【SOLID STOCK BOARD】(https://github.com/soroeru-afk/SOLID-STOCK-BOARD):
+    - AI Studio最新ZIP（■-solid-stock-board.zip）をPWA設定保護（固有Manifest ID 'solid-stock-board-app'・初回90%展開・theme-color動的同期）の上でマージ・デプロイ:
+      - src/components/ControlPanel.tsx: 「七海」「啓太」の2択固定ボタンを廃止し、プルダウンで選択中の話者名（ツールチップ付き）を表示する単一表示ボックスへ変更（アーカイブ役割別ボイス・スライダー連動は維持）。
+      - 型チェック（tsc --noEmit）・本番ビルド（vite build）通過、origin/main へプッシュ完了（コミット: 863bd75）。
+
+- 2026/12/24 16:40 (Gemini新UI「lr26 / StyleX」完全両立パッチ v14.6.18.67 配信):
+  - 【GeminiManager】(fix67 / v14.6.18.67 / Drive `_確定版配信` & 127.0.0.1:5055 配信同期済み):
+    - 副垢(`YUMI NOW88`)等に先行ロールアウトされたGemini新StyleX UI（`body.lr26` / `section[data-test-id="model-response"]` / `[data-model-response-turn-id]` / `data-testid="chat-response-action-bar"`）と従来UI（`.model-response-text` / `message-content` / `model-response`）の完全両立に対応。
+    - `applyStyles` / `applyDomTextStyles`（文字サイズ・行間・太さ・フォント・文字色、操作バー除外）・`applyChatWidth`・`processMessages`（`.mgr_voice_bar` 挿入＋クリック読み上げ＋ストリーミング時最下部維持）・`getAutoReadResponseEls` / `isGeminiGeneratingNow`（`data-turn-status="settled"` 等判定）・`mgrCollectChatText` / `mgrCollectMarkdownWithTables`・`getChatScrollContainer`（`[data-has-overflow-y]`）・`runGeminiArchiver`（HTML保存＆画像抽出）まで全機能を新旧両UI対応化。
+    - Node VM による構文チェック（SYNTAX_OK）＋ `lr26`/Classic 両DOM検証（LR26_TESTS_OK / CLASSIC_REGRESSION_OK / LR26_ARCHIVER_OK）および `http://127.0.0.1:5055/scripts/GeminiManager.user.js` 配信SHA-256一致確認済み。
+    - [追記 v14.6.18.68 (fix68)]:
+      - 旧UI時代のスレッド枠線CSS（`a[href*="/app/"]:not(#mgrpanel a):not(header a):not([aria-label])`）を除去し、新 `lr26` UIでの不要な四角い枠線を解消。
+      - `detectGeminiSidebarElements`（`aside`/`nav`・上部新規作成リンク起点・拡大後幅`<=550px`追従）および `applySidebarWidth`（`<button>`・`h1..h4`・`label` まで拡張しつつ StyleX Material Symbols リガチャーを `fontFamily`/`aria-hidden` で保護）を強化。
+      - UI設定タブの「サイドバー文字サイズ」直下に **「サイドバー文字太さ」（`sbFontWeight` / `400〜800`・標準リセット付）** を追加。
+    - ※ 適用手順: 各Chromeプロファイル（副垢・本垢）のTampermonkeyで「更新を確認」→ `14.6.18.68` 更新後、Geminiページを再読み込み。
+
+- 2026/12/24 17:44 (Gemini新UI「lr26」複垢でのサイドバー文字サイズ未反映修正 v14.6.18.69):
+  - 【GeminiManager】(fix69 / v14.6.18.69 / Drive `_確定版配信` & 127.0.0.1:5055 配信同期済み):
+    - 複垢(`YUMI NOW88` 等)の Gemini 新 `lr26` UI で「ノートブック」「すべて」だけ大きくなり、上部メニュー（「チャットを新規作成」「ライブラリ」等）や「新しいノートブック」・スレッドタイトルの文字サイズ／太さが効かない原因を特定・解消。
+    - ① `el.closest(..., [aria-hidden="true"])` による一括スキップを廃止し、`aria-label` 重複防止のために `aria-hidden="true"` 化された可視メニュー・スレッドタイトルにも適用（アイコン専用クラス・小枠ASCIIリガチャー・PUA文字のみ除外）。
+    - ② `cs.fontFamily` の `/symbol|material\s*icon/i` 誤判定を修正し、StyleX でフォントフォールバックに `"Google Symbols"` を含む日本語ラベルを誤スキップしないよう改善。
+    - ③ `querySelectorAll` 限定タグ走査から再帰ツリー＋Open Shadow DOM 走査へ刷新し、CSS分割上段メニュー検出（`height >= 44` 左カラム判定）・`[data-mgr-sb-text="1"]` フォールバックCSS・`opened/aria-expanded` 属性監視を追加。
+    - Node VM 構文＋`lr26`/ShadowDOM再現検証（`ALL_GEMINI_FIX69_TESTS_OK`）・`_確定版配信`＆`A-App\data\05_Tampermonkey`同期・Live HTTP `5055` (`14.6.18.69`) 確認完了。
+
+- 2026/12/24 17:55 (Gemini新UI「lr26」サイドバー縦余白・行間修正＆チャット表示幅完全拡張 v14.6.18.70):
+  - 【GeminiManager】(fix70 / v14.6.18.70 / Drive `_確定版配信` & 127.0.0.1:5055 配信同期済み):
+    - ① サイドバー上段（「チャットを新規作成」周辺）に巨大な縦余白が発生していた原因を特定・修正（縦並び `flex-direction: column` 親配下の分割セクションにまで `flex-basis: <sbW>px` を付与したことで `flex-basis` が「高さ」として作用して縦に押し広がっていたバグを解消。親が横並び `flex-direction: row` の時のみ `flex-basis` を適用し、包含内側要素は `width: 100%` 維持＋サイドバー文字 `line-height` を `1.22` に詰めて行間を引き締め）。
+    - ② 複垢(`lr26` / StyleX UI)で「チャット表示幅」が効かない原因を解消（`max-inline-size` / `inline-size` の論理プロパティ上書き、`rich-textarea`・`user-query`・`[data-message-id]` 追加、スクロール境界 `[data-has-overflow-y]` および直親の CSS Grid `grid-template-columns` と左右過剰 `padding` 解除に対応）。
+    - Node VM 構文＋縦flex/Grid/`lr26`検証（`ALL_GEMINI_FIX70_TESTS_OK`）・`_確定版配信`＆`A-App\data\05_Tampermonkey`同期・Live HTTP `5055` (`14.6.18.70`) 確認完了。
+
+- 2026/12/24 18:40 (Gemini新UI「lr26」チャット表示幅725px上限突破 v14.6.18.71):
+  - 【GeminiManager】(fix71 / v14.6.18.71 / Drive `_確定版配信` & 127.0.0.1:5055 配信同期済み):
+    - 複垢(`lr26` UI)でチャット表示幅が725px以下に縮む一方で725px以上に広がらない現象（1500〜1600pxにならない問題）を解消。
+    - スクロール境界（`[data-has-overflow-y]` 等）以降・外側ラッパーまでの `max-width` / `max-inline-size` / `width` 制限解除、横並び2列CSS Grid（`48px 725px` 等）と`flex-basis: 725px`の自動アンロック、Shadow DOM親横断、およびサイドバー右端算出上限（`<= 560px`）・余白24px調整による1600pxフル拡張に対応。
+    - 1920px画面再現DOM（1500px拡張・650px縮小・リセット）検証（`ALL_GEMINI_FIX71_TESTS_OK`）・`_確定版配信`＆`A-App\data\05_Tampermonkey`同期・Live HTTP `5055` (`14.6.18.71`) 確認完了。
+
+- 2026/12/24 19:05 (Gemini新UI「lr26」実DOM診断によるarticle>div(708px)幅制限突破 v14.6.18.72):
+  - 【GeminiManager】(fix72 / v14.6.18.72 / Drive `_確定版配信` & 127.0.0.1:5055 配信同期済み):
+    - 複垢(`YUMI NOW88`)実DOMトレースから真因を特定：`article`（幅`1351px`）直下の `article > div` が `max-width: 708px; max-inline-size: 708px;` で止まっており、かつ外側シェル階層判定（`isInsideSidebar`）の安全化と `cwStyle` CSS の `[data-test-id="chat-container"] article > div` / `[data-test-id="chat-split-transcript-column"] article > div` 直接指定が必要だったことを確認。
+    - `cwStyle` と DOM走査 `seeds` の双方で `article > div`（および `[data-test-id="model-response"]` / `[data-testid="model-response"]` 両表記）を直接ターゲット化し、`isInsideSidebar` にチャット領域保護ガード・`seeds.forEach` 単位 `try/catch`・`seed` 自身への Grid/flex-basis 解除を追加。
+    - 実測DOMチェーン（`win=1691` / `1327px`拡張・`650px`縮小・リセット）検証（`ALL_GEMINI_FIX72_TESTS_OK`）・`_確定版配信`＆`A-App\data\05_Tampermonkey`同期・Live HTTP `5055` (`14.6.18.72`) 確認完了。
+  - 【実機確認OK (2026/12/24 19:18)】: 複垢(`YUMI NOW88` / `lr26` UI)実ブラウザ上にて、サイドバー文字サイズ(`17px`)・行間・幅(`340px`)およびチャット表示幅(`1500px`)の正常反映を確認完了。
+
+- 2026/12/24 19:45 (Gemini版 生成画像DLの公式Toolbar除外修正＆GM_download／診断強化 v14.6.18.73):
+  - 【GeminiManager】(fix73 / v14.6.18.73 / Drive `_確定版配信` & 127.0.0.1:5055 配信同期済み):
+    - `isExcl` が `[role="toolbar"]` を一括除外していたため、`🖼 生成画像DL` 時の公式「画像をダウンロード」ボタン検索まで弾かれていた不具合を修正（テキスト抽出用 `isExcl` と画像操作ボタン検索用 `isImageUiExcl` を分離）。
+    - 新UI(`lr26`) の `[data-testid="model-response"]` / `article` 対応および画像ラッパー多段への `PointerEvent`（`pointerenter`/`pointerover`/`pointermove`）＋`MouseEvent` ホバー発火・複数画像時の重複クリック防止（`WeakSet`）を実装。
+    - `fetchMediaData` / `detectMediaMime` を強化（`ftypavif`/`heic` 判定、強制 `Referer` なしのクリーン `GM_xmlhttpRequest` 先行試行、相対URL解決、`use-credentials` Canvas試行）＋ `@grant GM_download` 最終フォールバック追加＋失敗時の原因診断表示（HTTPステータス／HTML遷移等およびHTML保存時の埋込件数 `X/Y` 表示）を実装。
+    - Node VM E2Eテスト（`SYNTAX_OK` / `ALL_GEMINI_FIX73_TESTS_OK` 全5ケース通過）・`node --check`・`_確定版配信` ＆ `A-App\data\05_Tampermonkey` 同期・Live HTTP `5055` (`14.6.18.73` / SHA-256完全一致) 確認完了。
+
+- 2026/12/24 20:07 (Gemini生成画像 `blob:` CSP遮断の特定＆Canvas直接抽出によるHTML埋込・画像DL両対応 v14.6.18.74):
+  - 【原因特定（カオルさま実ブラウザコンソール診断）】:
+    - Geminiの生成画像（`generated-image > single-image > button > img` / 2048×2048）は `blob:https://gemini.google.com/...` で描画されており、`fetch(blobUrl)` を実行すると Gemini ページの `Content-Security-Policy (connect-src)` に遮断されて `blob読取失敗` になっていた。
+    - 一方で同要素に対する `<canvas>` の `drawImage(img)` + `toDataURL('image/png')` は同一オリジンのため汚染エラーなく `2048×2048` そのまま成功することを確認（従来コードは `blob:` 時に `fetch` 失敗で即 `return null` し `imgToDataCanvas` を通過していなかった）。
+  - 【GeminiManager】(fix74 / v14.6.18.74 / Drive `_確定版配信` & 127.0.0.1:5055 配信同期済み):
+    - `fetchMediaData` の `blob:` 分岐で `imgToDataCanvas(domImgEl, absUrl, false)` を最優先実行するよう変更し、CSPエラーを起こさず `HTML保存`・`フォルダ直保存`（SOLID STOCK BOARD向けBase64埋込）および `🖼 生成画像DL` の双方で生成画像を完全取得可能化（未完了画像時は `scrollIntoView` + `decode()/load` 待機付き）。
+    - クロスオリジン画像（`lh3.googleusercontent.com/gg/...` -> `lh3.google.com/rd-gg/...` `Access-Control-Allow-Origin: *` 遷移含む）ではページ内CORS `fetch` の前に `GM_xmlhttpRequest` を優先し、不要なコンソールCORSエラーとタイムアウト待ちを削減（`fetch` 側も `{ credentials: 'omit' }` を併用）。
+    - `isExcl` / `isContentImg` に `get-app-banner`・`chat-app-banners`・`sidenav-mavatar-footer`・`gstatic.com/lamda/images` 等を追加し、UIアイコン類の誤取得を防止。`_mrImg` に `generated-image, response-element` を追加。
+    - Node VM E2Eテスト（`SYNTAX_OK` / `ALL_GEMINI_FIX74_TESTS_OK` / `fix73`互換回帰テスト）・`node --check`・Drive／ローカル全4ファイル ＆ Live HTTP `5055` (`14.6.18.74` / SHA-256完全一致) 確認完了。
+
+- 2026/12/24 20:15 (Gemini版 オフスクリーン画像抽出対応＆添付除外件数／部分失敗診断強化 v14.6.18.75):
+  - 【GeminiManager】(fix75 / v14.6.18.75 / Drive `_確定版配信` & 127.0.0.1:5055 配信同期済み):
+    - `isVis` にて、`content-visibility: auto` 等で画面外にある読込済み `<img>`（`naturalWidth >= 48`）が `getBoundingClientRect() == 0x0` により上端ターンから除外される問題を修正（`imgToDataCanvas` の未完了読込待機も全URL種別へ拡張）。
+    - `saveBinaryToUser` でバイナリがある場合に巨大 `data:` URI ではなく `Blob` URL（8秒後解放・連続DL間隔 `350ms`）を使ってブラウザダウンロード安定化。
+    - `🖼 生成画像DL` の完了表示を厳密化：失敗がある場合は `✅` で隠さず `⚠ 一部保存 (X/Y件・未取得Z件:原因)` を表示し、`user-query` 側の自分の添付画像がある場合は `（自分の添付N件は対象外）` を明記するよう改善。
+    - Node VM E2Eテスト（`SYNTAX_OK` / `ALL_GEMINI_FIX75_TESTS_OK` / `ALL_GEMINI_FIX73_TESTS_OK`）・`node --check`・Drive／ローカル全4ファイル ＆ Live HTTP `5055` (`14.6.18.75` / SHA-256完全一致) 確認完了。
+
+- 2026/12/24 20:28 (Gemini版 HTML保存2×2ボタン整理＆ステータス上部表示版 v14.6.18.76):
+  - 【実機確認OK (fix75 HTML保存→SOLID STOCK BOARD)】: カオルさま実機にて、`フォルダ直保存` で書き出したGeminiスレッドHTML内に生成画像（2Dロゴ群含む）が正常埋込され、SOLID STOCK BOARD上で拡大表示・画像保存まで含めて問題なく閲覧できることを確認完了。
+  - 【GeminiManager】(fix76 / v14.6.18.76 / Drive `_確定版配信` & 127.0.0.1:5055 配信同期済み):
+    - ご要望に基づき「🖼 生成画像DL」ボタン（および未使用の `@grant GM_download` / `imagesOnly` 経路）を撤去し、「📥 HTML保存 / ☁️ フォルダ直保存」「🔓 プロンプト全展開 / 📁 保存先変更」のコンパクトな2×2配置へ整理。
+    - `archStatus`（進捗・完了ステータス表示欄）をパネル最下部から **1段目ボタン（HTML保存／フォルダ直保存）の直下** へ上寄せ移動し、未出力時は `display:none`、表示時は枠付きバッジで切れることなく視認できるよう改善。
+    - Node VM E2Eテスト（`SYNTAX_OK` / `ALL_GEMINI_FIX76_TESTS_OK`）・`node --check`・Drive／ローカル全4ファイル ＆ Live HTTP `5055` (`14.6.18.76` / SHA-256完全一致) 確認完了。
